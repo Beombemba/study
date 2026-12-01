@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T00:00:00Z",
+  "title": "Design System: ATP CBT",
+  "extensions": {
+    "colorMeta": {
+      "boeing-blue": { "role": "primary", "displayName": "Boeing Blue", "canonical": "#1D5FAD", "tonalRamp": ["#0A2240", "#103463", "#164C8C", "#1D5FAD", "#4A8EE0", "#93BBEE", "#C9DCF5", "#EAF1FB"] },
+      "boeing-blue-pressed": { "role": "primary", "displayName": "Boeing Blue Pressed", "canonical": "#174F92" },
+      "night-signal-blue": { "role": "primary", "displayName": "Night Signal Blue", "canonical": "#4A8EE0" },
+      "night-heading-blue": { "role": "primary", "displayName": "Night Heading Blue", "canonical": "#93BBEE" },
+      "day-heading-blue": { "role": "primary", "displayName": "Day Heading Blue", "canonical": "#164C8C" },
+      "night-correct": { "role": "secondary", "displayName": "Correct Green (night)", "canonical": "#43C08A", "tonalRamp": ["#0B3322", "#11523A", "#1C7F55", "#16804D", "#43C08A", "#86DBB5", "#C2EEDA", "#EAF8F1"] },
+      "night-warning": { "role": "secondary", "displayName": "Warning Red (night)", "canonical": "#F06A5D", "tonalRamp": ["#3D0F0B", "#6B1C16", "#B83227", "#C0352A", "#F06A5D", "#F6A39B", "#FAD3CF", "#FDEFED"] },
+      "night-caution": { "role": "secondary", "displayName": "Caution Amber (night)", "canonical": "#E8BC45", "tonalRamp": ["#2E2200", "#5A4200", "#8F6600", "#B88A1A", "#E8BC45", "#F1D58A", "#FBF0D0", "#FDF8EA"] },
+      "day-correct": { "role": "secondary", "displayName": "Correct Green (day)", "canonical": "#16804D" },
+      "day-warning": { "role": "secondary", "displayName": "Warning Red (day)", "canonical": "#C0352A" },
+      "day-caution": { "role": "secondary", "displayName": "Caution Bronze (day)", "canonical": "#8F6600" },
+      "day-caution-wash": { "role": "secondary", "displayName": "Caution Wash (day)", "canonical": "#FBF0D0" },
+      "night-binder": { "role": "neutral", "displayName": "Night Binder", "canonical": "#0A1424", "tonalRamp": ["#050B15", "#081120", "#0A1424", "#0D192C", "#0F1D32", "#132339", "#1C2F4A", "#28405F"] },
+      "night-sheet": { "role": "neutral", "displayName": "Night Sheet", "canonical": "#0D192C" },
+      "night-card": { "role": "neutral", "displayName": "Night Card", "canonical": "#0F1D32" },
+      "night-raised": { "role": "neutral", "displayName": "Night Raised", "canonical": "#132339" },
+      "night-tab-stock": { "role": "neutral", "displayName": "Night Tab Stock", "canonical": "#081120" },
+      "night-hover": { "role": "neutral", "displayName": "Night Hover", "canonical": "#16283F" },
+      "night-hairline": { "role": "neutral", "displayName": "Night Hairline", "canonical": "#1C2F4A" },
+      "night-rule": { "role": "neutral", "displayName": "Night Rule", "canonical": "#28405F" },
+      "night-ink": { "role": "neutral", "displayName": "Paper-White Ink", "canonical": "#E7ECF3" },
+      "night-ink-2": { "role": "neutral", "displayName": "Night Ink 2", "canonical": "#A6B4C8" },
+      "night-ink-3": { "role": "neutral", "displayName": "Night Ink 3", "canonical": "#7889A2" },
+      "day-desk": { "role": "neutral", "displayName": "Cool Grey Desk", "canonical": "#E6EBF1", "tonalRamp": ["#0D1626", "#435369", "#64758C", "#BDC9D8", "#D8E0EA", "#E6EBF1", "#F1F4F8", "#FFFFFF"] },
+      "day-page": { "role": "neutral", "displayName": "Manual Page White", "canonical": "#FFFFFF" },
+      "day-raised": { "role": "neutral", "displayName": "Day Raised", "canonical": "#F1F4F8" },
+      "day-tab-stock": { "role": "neutral", "displayName": "Day Tab Stock", "canonical": "#EDF1F6" },
+      "day-hover": { "role": "neutral", "displayName": "Day Hover", "canonical": "#F3F6FA" },
+      "day-hairline": { "role": "neutral", "displayName": "Day Hairline", "canonical": "#D8E0EA" },
+      "day-rule": { "role": "neutral", "displayName": "Day Rule", "canonical": "#BDC9D8" },
+      "day-ink": { "role": "neutral", "displayName": "Manual Ink", "canonical": "#0D1626" },
+      "day-ink-2": { "role": "neutral", "displayName": "Day Ink 2", "canonical": "#435369" },
+      "day-ink-3": { "role": "neutral", "displayName": "Day Ink 3", "canonical": "#64758C" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Cover title only." },
+      "headline": { "displayName": "Headline", "purpose": "Screen and document titles; 21px at <=420px." },
+      "numeral": { "displayName": "Chapter Numeral", "purpose": "Heavy heading-blue numeral on every chapter row." },
+      "question-number": { "displayName": "Question Number", "purpose": "Big Q number heading each question; 34px at >=860px." },
+      "title": { "displayName": "Title", "purpose": "Section heads (20px volume titles, 15px block heads)." },
+      "question": { "displayName": "Question", "purpose": "Question text, the largest reading size; 19px at >=860px." },
+      "body": { "displayName": "Body", "purpose": "Explanations; options run 15.5px / 1.65." },
+      "meta": { "displayName": "Meta", "purpose": "Counts, dates, secondary facts in ink-2." },
+      "label": { "displayName": "Label", "purpose": "Uppercase running heads and table heads; callout labels at 900 / 0.14em." }
+    },
+    "shadows": [
+      { "name": "sheet-edge", "value": "0 0 0 1px var(--bd)", "purpose": "Hairline ring separating the manual sheet from the desk." },
+      { "name": "focus-wash", "value": "0 0 0 3px var(--prim)", "purpose": "Soft blue ring on a focused input." }
+    ],
+    "motion": [
+      { "name": "ease-enter", "value": "cubic-bezier(.2,.7,.2,1)", "purpose": "fadeUp (6px rise) and scaleIn (0.98) at 0.28s for screen entry." },
+      { "name": "state-transition", "value": "0.15s", "purpose": "Background, border and colour changes on controls." },
+      { "name": "card-flip", "value": "transform .45s cubic-bezier(.4,0,.2,1)", "purpose": "Flash card 180deg flip." },
+      { "name": "chapter-flash", "value": "flash 1.6s ease-out", "purpose": "Blue wash fade on the chapter row targeted from the tab rail." },
+      { "name": "reduced-motion", "value": "0.01ms", "purpose": "All animation and transition collapse under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "compact", "value": "420px" },
+      { "name": "narrow", "value": "480px" },
+      { "name": "desktop", "value": "860px" },
+      { "name": "wide", "value": "1100px" },
+      { "name": "quiz-grid", "value": "1180px" }
+    ],
+    "themes": {
+      "attribute": "data-theme",
+      "values": ["night", "day"],
+      "default": "day on (hover:hover) and (pointer:fine) at >=860px, else night",
+      "storageKey": "v4_theme"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single action colour; every forward action.",
+      "html": "<button class=\"ds-btn-primary\">이어서 풀기</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:7px;padding:12px 18px;border-radius:4px;border:1px solid transparent;background:#1D5FAD;color:#fff;font-family:'Gothic A1',sans-serif;font-size:14px;font-weight:800;letter-spacing:-.01em;cursor:pointer;transition:background .15s,transform .1s}.ds-btn-primary:hover{background:#174F92}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:2px solid var(--pri,#4A8EE0);outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost-night",
+      "description": "Secondary action on card stock with a rule border.",
+      "html": "<button class=\"ds-btn-ghost\">처음부터</button>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;padding:12px 18px;border-radius:4px;border:1px solid var(--bd2,#28405F);background:var(--card,#0F1D32);color:var(--t,#E7ECF3);font-family:'Gothic A1',sans-serif;font-size:14px;font-weight:800;cursor:pointer;transition:background .15s,border-color .15s}.ds-btn-ghost:hover{background:var(--hover,#16283F);border-color:var(--pri,#4A8EE0)}.ds-btn-ghost:focus-visible{outline:2px solid var(--pri,#4A8EE0);outline-offset:2px}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input-night",
+      "description": "Login and search fields.",
+      "html": "<input class=\"ds-inp\" placeholder=\"아이디\">",
+      "css": ".ds-inp{width:100%;padding:13px 14px;border-radius:4px;border:1px solid var(--bd2,#28405F);background:var(--card,#0F1D32);color:var(--t,#E7ECF3);font-family:'Gothic A1',sans-serif;font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}.ds-inp::placeholder{color:var(--t3,#7889A2)}.ds-inp:focus{border-color:var(--pri,#4A8EE0);box-shadow:0 0 0 3px var(--prim,rgba(74,142,224,.13))}"
+    },
+    {
+      "name": "Segment Control",
+      "kind": "nav",
+      "refersTo": "segment-on",
+      "description": "Bordered strip; active segment fills Boeing Blue.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab on\">챕터</button><button class=\"ds-tab\">기록</button></div>",
+      "css": ".ds-tabs{display:inline-flex;border:1px solid var(--bd2,#28405F);border-radius:4px;overflow:hidden;background:var(--card,#0F1D32)}.ds-tab{padding:8px 14px;border:0;background:none;font-family:'Gothic A1',sans-serif;font-size:13px;font-weight:700;color:var(--t2,#A6B4C8);cursor:pointer;transition:background .15s,color .15s}.ds-tab+.ds-tab{border-left:1px solid var(--bd2,#28405F)}.ds-tab.on{background:#1D5FAD;color:#fff}.ds-tab:not(.on):hover{background:var(--hover,#16283F)}"
+    },
+    {
+      "name": "Caution Callout",
+      "kind": "card",
+      "refersTo": "callout",
+      "description": "Manual CAUTION block; WARNING and CORRECT swap the colour.",
+      "html": "<div class=\"ds-callout ds-caution\"><b>CAUTION</b>오답 노트에 <b>12</b>문제가 남아 있어요.</div><div class=\"ds-callout ds-warning\" style=\"margin-top:8px\"><b>WARNING</b>오답 · 정답은 3번</div>",
+      "css": ".ds-callout{border:1.5px solid var(--bd2,#28405F);border-radius:4px;padding:11px 14px;font-family:'Gothic A1',sans-serif;font-size:13.5px;line-height:1.6;color:var(--t,#E7ECF3);font-variant-numeric:tabular-nums}.ds-callout>b:first-child{font-size:11px;font-weight:900;letter-spacing:.14em;margin-right:8px}.ds-caution{border-color:var(--warn,#E8BC45);background:var(--warnm,rgba(232,188,69,.11))}.ds-caution>b:first-child{color:var(--warn,#E8BC45)}.ds-warning{border-color:var(--bad,#F06A5D);background:var(--badm,rgba(240,106,93,.11))}.ds-warning>b:first-child{color:var(--bad,#F06A5D)}"
+    },
+    {
+      "name": "Quiz Option",
+      "kind": "custom",
+      "refersTo": "option-night",
+      "description": "Answer row with index box; is-sel / is-ok / is-bad / is-dim states.",
+      "html": "<button class=\"ds-opt\"><span class=\"ds-opt-n\">1</span><span>Hydraulic system A</span></button><button class=\"ds-opt is-ok\"><span class=\"ds-opt-n\">2</span><span>Standby hydraulic</span></button><button class=\"ds-opt is-bad\"><span class=\"ds-opt-n\">3</span><span>System B</span></button><button class=\"ds-opt is-dim\"><span class=\"ds-opt-n\">4</span><span>PTU</span></button>",
+      "css": ".ds-opt{display:flex;align-items:flex-start;gap:14px;width:100%;margin-bottom:8px;padding:13px 14px;border-radius:4px;border:1px solid var(--bd2,#28405F);background:var(--card,#0F1D32);color:var(--t,#E7ECF3);text-align:left;font-family:'Gothic A1',sans-serif;font-size:15.5px;line-height:1.65;cursor:pointer;transition:border-color .15s,background .15s,opacity .2s}.ds-opt:hover{border-color:var(--pri,#4A8EE0);background:var(--hover,#16283F)}.ds-opt-n{min-width:28px;height:28px;border-radius:4px;border:1.5px solid var(--bd2,#28405F);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:var(--t2,#A6B4C8)}.ds-opt.is-sel{border-color:var(--pri,#4A8EE0);background:var(--prim,rgba(74,142,224,.13));font-weight:700}.ds-opt.is-sel .ds-opt-n{background:#1D5FAD;border-color:#1D5FAD;color:#fff}.ds-opt.is-ok{border-color:var(--ok,#43C08A);background:var(--okm,rgba(67,192,138,.11));font-weight:700}.ds-opt.is-ok .ds-opt-n{background:var(--ok-s,#1C7F55);border-color:var(--ok-s,#1C7F55);color:#fff}.ds-opt.is-bad{border-color:var(--bad,#F06A5D);background:var(--badm,rgba(240,106,93,.11))}.ds-opt.is-bad .ds-opt-n{background:var(--bad-s,#B83227);border-color:var(--bad-s,#B83227);color:#fff}.ds-opt.is-dim{opacity:.72}"
+    },
+    {
+      "name": "Chapter Row with Revision Bar",
+      "kind": "custom",
+      "refersTo": "numeral",
+      "description": "Ruled manual row: heavy numeral, name + meta, accuracy; amber revision bar when wrong answers remain.",
+      "html": "<div class=\"ds-chap-wrap\"><div class=\"ds-chap rev\"><span class=\"ds-cn\">7</span><span class=\"ds-cm\"><span class=\"ds-cnm\">Hydraulics</span><span class=\"ds-meta\">48문제 · <span style=\"color:var(--warn,#E8BC45)\">오답 5</span></span></span><span class=\"ds-cp warn\">72%</span></div><div class=\"ds-chap\"><span class=\"ds-cn\">8</span><span class=\"ds-cm\"><span class=\"ds-cnm\">Landing Gear</span><span class=\"ds-meta\">52문제</span></span><span class=\"ds-cp ok\">91%</span></div></div>",
+      "css": ".ds-chap-wrap{padding-left:16px;font-family:'Gothic A1',sans-serif;font-variant-numeric:tabular-nums;color:var(--t,#E7ECF3)}.ds-chap{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 6px 12px 0;border-bottom:1px solid var(--bd,#1C2F4A);cursor:pointer;transition:background .15s}.ds-chap:hover{background:var(--hover,#16283F)}.ds-chap.rev::before{content:'';position:absolute;left:-13px;top:0;bottom:0;width:3px;background:var(--warn,#E8BC45)}.ds-cn{font-size:24px;font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--prit,#93BBEE);text-align:right}.ds-cm{display:flex;flex-direction:column;gap:2px}.ds-cnm{font-size:15px;font-weight:700}.ds-meta{font-size:12.5px;color:var(--t2,#A6B4C8)}.ds-cp{font-size:15px;font-weight:900;min-width:44px;text-align:right}.ds-cp.ok{color:var(--ok,#43C08A)}.ds-cp.warn{color:var(--warn,#E8BC45)}.ds-cp.bad{color:var(--bad,#F06A5D)}"
+    },
+    {
+      "name": "Chapter Index Tab Rail",
+      "kind": "nav",
+      "refersTo": "chapter-tab-rail",
+      "description": "Edge tabs per chapter, tinted by accuracy (>=80 green, 60-79 amber, <60 red); names at >=1100px.",
+      "html": "<nav class=\"ds-rail\"><a class=\"ok\"><b>1</b></a><a class=\"warn\"><b>2</b></a><a class=\"bad\"><b>3</b></a><a><b>4</b></a><a class=\"ok\"><b>5</b></a></nav>",
+      "css": ".ds-rail{display:flex;flex-direction:column;width:40px;height:220px;background:var(--tab,#081120);border-left:1px solid var(--bd2,#28405F);font-family:'Gothic A1',sans-serif}.ds-rail a{flex:1;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:900;color:var(--t3,#7889A2);border-bottom:1px solid var(--bd,#1C2F4A);cursor:pointer;transition:background .15s,color .15s}.ds-rail a.ok{color:var(--ok,#43C08A);background:var(--okm,rgba(67,192,138,.11))}.ds-rail a.warn{color:var(--warn,#E8BC45);background:var(--warnm,rgba(232,188,69,.11))}.ds-rail a.bad{color:var(--bad,#F06A5D);background:var(--badm,rgba(240,106,93,.11))}.ds-rail a:hover{background:#1D5FAD;color:#fff}"
+    },
+    {
+      "name": "Running Head",
+      "kind": "custom",
+      "refersTo": "label",
+      "description": "Manual running head over a 2px Boeing-blue rule.",
+      "html": "<div class=\"ds-run\"><span>ATP CBT · Study Manual</span><span>member01</span></div>",
+      "css": ".ds-run{display:flex;justify-content:space-between;gap:12px;padding:14px 0 10px;font-family:'Gothic A1',sans-serif;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--t3,#7889A2);border-bottom:2px solid #1D5FAD}.ds-run span:last-child{letter-spacing:.06em}"
+    },
+    {
+      "name": "Keyboard Hint",
+      "kind": "custom",
+      "description": "Desktop keycap hint line under the question (hover devices >=860px).",
+      "html": "<div class=\"ds-kbd\"><kbd>1</kbd>–<kbd>4</kbd> 선택 · <kbd>←</kbd><kbd>→</kbd> 이동 · <kbd>Enter</kbd> 다음 · <kbd>S</kbd> 별표</div>",
+      "css": ".ds-kbd{font-family:'Gothic A1',sans-serif;font-size:12px;color:var(--t3,#7889A2);text-align:center}.ds-kbd kbd{font-family:inherit;font-size:11px;font-weight:800;color:var(--t2,#A6B4C8);background:var(--raised,#132339);border:1px solid var(--bd2,#28405F);border-bottom-width:2px;border-radius:4px;padding:1px 6px;margin:0 2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Flight-Crew Operations Manual",
+    "overview": "The question bank is set as an FCOM. Each 737 chapter is a manual chapter with a heavy numeral and an index tab on the page edge. A chapter you have answered wrongly carries an amber revision bar in the outer margin, the way a revised manual page carries a change bar. Feedback arrives as manual callouts: CAUTION for things to review, WARNING for a wrong answer, a green CORRECT block when you get it right. A running head across the top of every sheet names the manual and the reader (or the revision date on the cover). The screen should read like a document a pilot already trusts. It should not look like a game or a dashboard.\n\nThere are two scenes, and they get two material states of the same manual. Night is the navy-black binder (default on phones and narrow or touch screens): paper-white ink on deep navy, no large bright fields, and a brighter signal blue for focus and progress so it stays legible in a dark room. Day is a white manual page on a cool grey desk (default on hover-and-fine-pointer desktops at 860px and up). It runs ink-dark with Boeing blue at full strength. The reader can switch between them, and the choice is remembered.\n\nThe system is dense, flat and ruled. Structure comes from hairline rules, a 2px Boeing-blue rule under the running head and top bar, tabular figures and a heavy Gothic A1 weight scale. It never uses fills, gradients, glows or shadows. The question text is the product, so it gets the largest reading size and the most generous line height on any screen.",
+    "keyCharacteristics": [
+      "Two token sets on one structure: `[data-theme=night]` (navy binder) and `[data-theme=day]` (white page on grey desk).",
+      "Boeing blue is the only action colour. Green appears only for correct answers. Amber means CAUTION or weak, red means WARNING or wrong.",
+      "Gothic A1 throughout, 400 to 900, with tabular figures set on the body.",
+      "Corners are small and square-shouldered: 4px for controls, 6px for containers.",
+      "Hairline borders, 1.5px callout frames and 2px blue structural rules. No gradients, no glow.",
+      "Signature devices: the chapter index tab rail coloured by accuracy, revision bars, heavy chapter numerals, the running head and a docked resume bar."
+    ],
+    "rules": [
+      { "name": "The One Action Colour Rule", "body": "Anything you can press to move forward is Boeing Blue. No other hue fills a primary control.", "section": "colors" },
+      { "name": "The Earned Green Rule", "body": "Green means the answer was correct, or the accuracy is 80% or above. It is never used as a brand, success-banner or decoration colour.", "section": "colors" },
+      { "name": "The Manual Signal Rule", "body": "Amber is CAUTION (review owed, 60 to 79%) and red is WARNING (wrong, below 60%). The 80 / 60 thresholds drive the rail, the chapter percentages and the history chips alike.", "section": "colors" },
+      { "name": "The Dark Room Rule", "body": "Night stays navy end to end. No full-bleed white or bright fields appear in night, and white text sits only on Boeing Blue or the solid state fills.", "section": "colors" },
+      { "name": "The Heavy Numeral Rule", "body": "Chapter and question numbers are set at 900 with tight negative tracking and tabular figures. They are the visual anchors of the page, the way chapter numbers are in a manual.", "section": "typography" },
+      { "name": "The Tabular Figures Rule", "body": "`font-variant-numeric: tabular-nums` is set on body and buttons. Do not turn it off for any count, percentage or score.", "section": "typography" },
+      { "name": "The Reading First Rule", "body": "The question text is always the largest non-numeral text on the screen and never drops below 17px.", "section": "typography" },
+      { "name": "The Ruled Not Raised Rule", "body": "Separation is a 1px hairline, a 1.5px frame or a 2px blue structural rule. If something needs to feel separate, change the stock colour or add a rule. Do not add a drop shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** define every colour through the theme custom properties so night and day both resolve. A new surface must render correctly under `[data-theme=night]` and `[data-theme=day]`.",
+      "**Do** use Boeing Blue (the `--pri-s` role) for every primary action, and the signal-blue `--pri` role for focus, progress and selected borders.",
+      "**Do** colour accuracy with the 80 / 60 thresholds: green at 80% or above, amber from 60 to 79%, red below 60%.",
+      "**Do** report state as a manual callout (CAUTION / WARNING / NOTE / CORRECT) with a 1.5px frame and its wash.",
+      "**Do** set counts, percentages and numerals with tabular figures. Set chapter and question numerals at 900.",
+      "**Do** separate content with 1px hairlines and 2px blue structural rules, keeping corners at 4px (controls) and 6px (containers).",
+      "**Do** keep the question at 17px or larger with a line height of 1.8, and keep keyboard hints and full keyboard operation on desktop."
+    ],
+    "donts": [
+      "**Don't** use gradients, glows, coloured shadows or drop shadows for elevation. The only shadows are the 1px sheet ring and the 3px input focus wash.",
+      "**Don't** use green for anything except a correct answer or accuracy of 80% or above. Don't use amber or red decoratively.",
+      "**Don't** introduce a second action hue, or fill a primary control with anything other than Boeing Blue.",
+      "**Don't** put large bright fields in the night theme.",
+      "**Don't** wrap chapter rows in cards. Chapters are ruled manual rows with an index tab, not tiles.",
+      "**Don't** use emoji or glyph characters as UI icons. Icons are inline 2px-stroke SVG. Emoji inside question data render unchanged.",
+      "**Don't** introduce a second typeface. Gothic A1 covers display through label."
+    ]
+  }
+}
