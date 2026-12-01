@@ -5,36 +5,194 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0A1424">
 <title>ATP CBT - Study Group</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>(function(){var t=null;try{t=JSON.parse(localStorage.getItem('v4_theme'))}catch(e){}if(t!=='day'&&t!=='night'){t=(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>=860)?'day':'night'}document.documentElement.setAttribute('data-theme',t)})()</script>
 <style>
-:root{--bg:#0B0D13;--sf:#13161F;--raised:#1A1E2C;--card:#181C2A;--bd:#232840;--bda:#4E6AE6;--pri:#4E6AE6;--prig:rgba(78,106,230,.22);--prim:rgba(78,106,230,.10);--acc:#7C5CFC;--ok:#2DD4A0;--okm:rgba(45,212,160,.10);--bad:#F06464;--badm:rgba(240,100,100,.10);--warn:#F5B731;--warnm:rgba(245,183,49,.10);--t:#E6E9F0;--t2:#848BA2;--t3:#4E5468;--fn:'Noto Sans KR',-apple-system,sans-serif;--r:14px}
+/* ── ATP CBT · Flight-crew manual system ── night: binder · day: manual page ── */
+:root{--fn:'Gothic A1',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--r:6px;--rs:4px;--blue:#1D5FAD}
+:root,[data-theme=night]{color-scheme:dark;--bg:#0A1424;--sf:#0D192C;--raised:#132339;--card:#0F1D32;--bd:#1C2F4A;--bd2:#28405F;--bda:#2C68B8;--pri:#4A8EE0;--pri-s:#1D5FAD;--prit:#93BBEE;--prim:rgba(74,142,224,.13);--prig:transparent;--acc:#4A8EE0;--ok:#43C08A;--ok-s:#1C7F55;--okm:rgba(67,192,138,.11);--bad:#F06A5D;--bad-s:#B83227;--badm:rgba(240,106,93,.11);--warn:#E8BC45;--warnm:rgba(232,188,69,.11);--t:#E7ECF3;--t2:#A6B4C8;--t3:#7889A2;--tab:#081120;--hover:#16283F}
+[data-theme=day]{color-scheme:light;--bg:#E6EBF1;--sf:#FFFFFF;--raised:#F1F4F8;--card:#FFFFFF;--bd:#D8E0EA;--bd2:#BDC9D8;--bda:#1D5FAD;--pri:#1D5FAD;--pri-s:#1D5FAD;--prit:#164C8C;--prim:rgba(29,95,173,.08);--acc:#1D5FAD;--ok:#16804D;--ok-s:#16804D;--okm:rgba(22,128,77,.08);--bad:#C0352A;--bad-s:#C0352A;--badm:rgba(192,53,42,.07);--warn:#8F6600;--warnm:#FBF0D0;--t:#0D1626;--t2:#435369;--t3:#64758C;--tab:#EDF1F6;--hover:#F3F6FA}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg)}body{font-family:var(--fn);background:var(--bg);color:var(--t);min-height:100dvh;overflow-x:hidden;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
-button{font-family:var(--fn);cursor:pointer;border:none;background:none;color:inherit}input,textarea,select{font-family:var(--fn)}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-@keyframes scaleIn{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:scale(1)}}
+html{background:var(--bg)}
+body{font-family:var(--fn);background:var(--bg);color:var(--t);min-height:100dvh;overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+button{font-family:var(--fn);cursor:pointer;border:none;background:none;color:inherit;font-variant-numeric:tabular-nums}input,textarea,select{font-family:var(--fn);color:inherit}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--blue);color:#fff}
+input{caret-color:var(--pri)}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:3px}::-webkit-scrollbar-track{background:transparent}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
-.fu{animation:fadeUp .35s ease both}.si{animation:scaleIn .3s ease both}
-::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--bd);border-radius:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:12px;font-size:15px;font-weight:700;transition:all .15s;touch-action:manipulation}
-.bp{background:linear-gradient(135deg,var(--pri),var(--acc));color:#fff;box-shadow:0 4px 24px var(--prig)}
-.bg{background:var(--ok);color:#fff}.bgh{background:var(--raised);color:var(--t2);border:1px solid var(--bd)}
+@keyframes knowPop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes flash{0%{background:var(--prim)}100%{background:transparent}}
+.fu{animation:fadeUp .28s cubic-bezier(.2,.7,.2,1) both}.si{animation:scaleIn .28s cubic-bezier(.2,.7,.2,1) both}.know-pop{animation:knowPop .22s ease}
+.ico{width:18px;height:18px;flex-shrink:0;display:block}.ico-s{width:15px;height:15px}.ico-l{width:22px;height:22px}
+.num{font-variant-numeric:tabular-nums}
+.meta{font-size:12.5px;color:var(--t2);line-height:1.5}
+.ok-t{color:var(--ok)}.bad-t{color:var(--bad)}.warn-t{color:var(--warn)}.pri-t{color:var(--prit)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 18px;border-radius:var(--rs);border:1px solid transparent;font-size:14px;font-weight:800;letter-spacing:-.01em;line-height:1.2;transition:background .15s,border-color .15s,color .15s,transform .1s;touch-action:manipulation}
+.btn:active{transform:translateY(1px)}
+.bp{background:var(--pri-s);color:#fff}
+.bg{background:var(--pri-s);color:#fff}
+.bgh{background:var(--card);color:var(--t);border-color:var(--bd2)}
+.btn-warn{background:var(--card);color:var(--warn);border-color:var(--bd2)}
 .btn:disabled{opacity:.35;pointer-events:none}
-.tabs{display:flex;gap:4px;background:var(--sf);padding:4px;border-radius:12px}
-.tab{flex:1;padding:10px 12px;border-radius:9px;font-size:13px;font-weight:600;text-align:center;color:var(--t3);transition:all .15s}.tab.on{background:var(--pri);color:#fff}
-.inp{width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);color:var(--t);font-size:15px;outline:none;transition:border-color .15s}
-.inp:focus{border-color:var(--pri)}
-.err{margin-top:10px;padding:10px 14px;background:var(--badm);border-radius:10px;color:var(--bad);font-size:13px;font-weight:600;display:none}
-.loader{display:inline-block;width:18px;height:18px;border:2px solid var(--bd);border-top-color:var(--pri);border-radius:50%;animation:spin .6s linear infinite}
-.card-scene{perspective:1000px;width:100%;max-width:500px;margin:0 auto}
+.ib{width:38px;height:38px;border-radius:var(--rs);border:1px solid var(--bd2);background:var(--card);color:var(--t2);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s,color .15s,border-color .15s}
+.ib-s{width:34px;height:34px}
+@media (hover:hover){.bp:hover,.bg:hover{background:#174F92}.bgh:hover,.btn-warn:hover,.ib:hover{background:var(--hover);border-color:var(--pri);color:var(--t)}.btn-warn:hover{color:var(--warn)}}
+.tabs{display:inline-flex;border:1px solid var(--bd2);border-radius:var(--rs);overflow:hidden;background:var(--card)}
+.tab{white-space:nowrap;padding:8px 14px;font-size:13px;font-weight:700;color:var(--t2);display:flex;align-items:center;gap:6px;transition:background .15s,color .15s}
+.tab+.tab{border-left:1px solid var(--bd2)}.tab.on{background:var(--pri-s);color:#fff}
+.inp{width:100%;padding:13px 14px;border-radius:var(--rs);border:1px solid var(--bd2);background:var(--card);color:var(--t);font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}
+.inp::placeholder{color:var(--t3)}
+.inp:focus{border-color:var(--pri);box-shadow:0 0 0 3px var(--prim)}
+.err{margin-top:2px;padding:10px 12px;background:var(--badm);border:1px solid var(--bad);border-radius:var(--rs);color:var(--bad);font-size:13px;font-weight:700;display:none}
+.loader{display:inline-block;width:16px;height:16px;border:2px solid var(--bd2);border-top-color:var(--pri);border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle}
+/* manual page structure */
+.page{width:100%;max-width:820px;margin:0 auto;padding:0 20px}
+.run{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0 10px;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--t3);text-transform:uppercase;border-bottom:2px solid var(--blue)}
+.run span:last-child{color:var(--t3);letter-spacing:.06em}
+.h1{font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.25}
+.h2{font-size:17px;font-weight:900;letter-spacing:-.01em;display:flex;align-items:baseline;gap:10px}
+.h2 .meta{font-weight:600}
+.sec{margin-top:30px}
+.sec-hd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--bd2);margin-bottom:2px}
+.callout{border:1.5px solid var(--bd2);border-radius:var(--rs);padding:11px 14px;font-size:13.5px;line-height:1.6}
+.callout>b:first-child{font-size:11px;font-weight:900;letter-spacing:.14em;margin-right:8px}
+.caution{border-color:var(--warn);background:var(--warnm);color:var(--t)}.caution>b:first-child{color:var(--warn)}
+.warning{border-color:var(--bad);background:var(--badm)}.warning>b:first-child{color:var(--bad)}
+.c-ok{border-color:var(--ok);background:var(--okm)}.c-ok>b:first-child{color:var(--ok)}
+/* home: one manual sheet on the desk, chapter index tabs attached to its edge */
+.manual{display:grid;grid-template-columns:minmax(0,1fr) 40px;max-width:880px;margin:0 auto;min-height:100dvh;background:var(--sf);box-shadow:0 0 0 1px var(--bd)}
+.manual.solo{grid-template-columns:minmax(0,1fr)}
+.manual>.page{max-width:none;padding-bottom:40px}
+.rail{position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;background:var(--tab);border-left:1px solid var(--bd2)}
+.rail a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:0;font-size:11px;color:var(--t3);border-bottom:1px solid var(--bd);transition:background .15s,color .15s}
+.rail a b{font-weight:900;font-size:11.5px}.rail a span{display:none}
+.rail a.ok{color:var(--ok);background:var(--okm)}.rail a.warn{color:var(--warn);background:var(--warnm)}.rail a.bad{color:var(--bad);background:var(--badm)}
+@media (hover:hover){.rail a:hover{background:var(--pri-s);color:#fff}}
+.lks{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+.lk{font-size:13.5px;font-weight:700;color:var(--t);padding:4px 0;text-decoration:underline;text-decoration-color:var(--bd2);text-underline-offset:4px;text-decoration-thickness:1.5px}
+.lk b{font-weight:900;margin-right:2px}
+@media (hover:hover){.lk:hover{text-decoration-color:var(--pri)}}
+.volb{margin-top:18px}
+.vt{font-size:20px;font-weight:900;letter-spacing:-.02em;line-height:1.3}
+.prog{height:4px;background:var(--bd);border-radius:2px;overflow:hidden;margin-top:10px}.prog i{display:block;height:100%;background:var(--pri)}
+.act{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.act .btn{flex:1;padding:11px 12px;font-size:13.5px}
+.spread{display:grid;gap:24px;margin-top:24px;align-items:start}
+.blk{border:1px solid var(--bd2);border-radius:var(--rs);padding:16px}
+.blk-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:2px}
+.h3{font-size:15px;font-weight:900}
+.chk{display:flex;align-items:flex-start;gap:8px;margin-top:12px;font-size:12.5px;color:var(--t2);line-height:1.5;cursor:pointer}
+.chk input{accent-color:var(--blue);width:16px;height:16px;margin-top:1px;flex-shrink:0}
+.sub-h{display:flex;justify-content:space-between;padding:0 0 8px;font-size:12px;font-weight:800;color:var(--t3);border-bottom:1.5px solid var(--bd2)}
+.chap{position:relative;display:flex;align-items:center;border-bottom:1px solid var(--bd);scroll-margin-top:16px}
+.chap.rev::before{content:"";position:absolute;left:-13px;top:0;bottom:0;width:3px;background:var(--warn)}
+.chap:target{animation:flash 1.6s ease-out}
+.chap-go{flex:1;min-width:0;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 6px 12px 0;text-align:left;transition:background .15s}
+@media (hover:hover){.chap-go:hover{background:var(--hover)}.chap-go:hover .cnm{color:var(--prit)}}
+.cn{font-size:24px;font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--prit);text-align:right}
+.cn-s{display:block;font-size:11px;font-weight:800;letter-spacing:0;color:var(--t3)}
+.cm{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cnm{font-size:15px;font-weight:700;line-height:1.4}
+.cp{font-size:15px;font-weight:900;min-width:44px;text-align:right;color:var(--t3)}
+.cp.ok{color:var(--ok)}.cp.warn{color:var(--warn)}.cp.bad{color:var(--bad)}
+.ca{display:flex;gap:4px;padding-left:4px}
+.hrow{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--bd)}
+.pct{font-size:16px;font-weight:900;text-align:center;padding:6px 0;border-radius:var(--rs)}
+.pct.ok{color:var(--ok);background:var(--okm)}.pct.warn{color:var(--warn);background:var(--warnm)}.pct.bad{color:var(--bad);background:var(--badm)}
+.tools{display:grid;gap:8px;margin-top:12px}
+.tool{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border:1px solid var(--bd2);border-radius:var(--rs);background:var(--card);text-align:left;color:var(--t3);transition:background .15s,border-color .15s}
+.tool-i{width:36px;height:36px;border-radius:var(--rs);background:var(--raised);display:flex;align-items:center;justify-content:center;color:var(--prit);flex-shrink:0}
+.tool-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;color:var(--t)}.tool-t>b{font-size:14.5px;font-weight:800}
+@media (hover:hover){.tool:hover{background:var(--hover);border-color:var(--pri)}}
+@media (min-width:700px){.tools{grid-template-columns:1fr 1fr}}
+.dock{position:sticky;bottom:0;z-index:60;background:var(--sf);border-top:1px solid var(--bd2);margin:24px -20px -40px;padding:10px 20px max(10px,env(safe-area-inset-bottom))}
+.dock-in{display:flex;min-width:0}.dock-in .btn{min-width:0;overflow:hidden}
+@media (min-width:1100px){.manual{grid-template-columns:minmax(0,1fr) 168px;max-width:1240px}.manual>.page{padding:0 36px 48px}
+  .rail a{justify-content:flex-start;padding:0 14px}.rail a b{min-width:18px;text-align:right}.rail a span{display:block;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .spread{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr)}.spread>div:last-child{position:sticky;top:20px}
+  .dock{margin:28px -36px -48px;padding-left:36px;padding-right:36px}.chap.rev::before{left:-20px}}
+/* top bar (quiz, exam, cards, weak) */
+.bar{position:sticky;top:0;z-index:100;background:var(--sf);border-bottom:2px solid var(--blue)}
+.bar-in{max-width:1074px;margin:0 auto;height:56px;padding:0 14px;display:flex;align-items:center;gap:10px}
+.bar-t{flex:1;min-width:0;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-prog{height:3px;background:var(--bd)}.bar-prog i{display:block;height:100%;background:var(--pri);transition:width .3s}
+.cnt{display:flex;gap:12px;font-size:13px;font-weight:800;flex-shrink:0}
+.navb{border:1px solid var(--bd2);background:var(--card);border-radius:var(--rs);padding:8px 11px;font-size:12.5px;font-weight:800;color:var(--prit)}
+/* question page */
+.qwrap{display:grid;grid-template-columns:minmax(0,760px);justify-content:center;gap:36px;padding:26px 18px 36px}
+.qhd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--bd2);margin-bottom:18px}
+.qno{font-size:30px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.qno small{font-size:14px;font-weight:700;color:var(--t3);margin-left:4px;letter-spacing:0}
+.qch{display:block;font-size:12px;font-weight:800;color:var(--prit);margin-top:6px}
+.qtext{font-size:17px;font-weight:600;line-height:1.8;margin-bottom:22px;white-space:pre-wrap;word-break:keep-all}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:14px;width:100%;padding:13px 14px;border-radius:var(--rs);border:1px solid var(--bd2);background:var(--card);text-align:left;font-size:15.5px;line-height:1.65;touch-action:manipulation;transition:border-color .15s,background .15s,opacity .2s}
+.opt-n{min-width:28px;height:28px;margin-top:1px;border-radius:var(--rs);border:1.5px solid var(--bd2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:var(--t2);flex-shrink:0}
+.opt-t{flex:1}
+@media (hover:hover){.opt:not([aria-disabled]):hover{border-color:var(--pri);background:var(--hover)}}
+.opt.is-sel{border-color:var(--pri);background:var(--prim);font-weight:700}.opt.is-sel .opt-n{background:var(--pri-s);border-color:var(--pri-s);color:#fff}
+.opt.is-ok{border-color:var(--ok);background:var(--okm);font-weight:700}.opt.is-ok .opt-n{background:var(--ok-s);border-color:var(--ok-s);color:#fff}
+.opt.is-bad{border-color:var(--bad);background:var(--badm)}.opt.is-bad .opt-n{background:var(--bad-s);border-color:var(--bad-s);color:#fff}
+.opt.is-dim{opacity:.72}
+.opt[aria-disabled]{pointer-events:none}
+.verdict{margin-top:16px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.verdict{flex-wrap:wrap}.verdict>b:first-child{font-size:12px}
+@media (max-width:480px){.vstat{flex-basis:100%;margin-left:0!important}}
+.expl{margin-top:14px;border:1px solid var(--bd2);border-radius:var(--rs);overflow:hidden}
+.expl-hd{padding:8px 14px;background:var(--raised);border-bottom:1px solid var(--bd2);font-size:12px;font-weight:900;letter-spacing:.06em;color:var(--prit)}
+.expl-b{padding:14px 16px;font-size:15px;line-height:1.85;white-space:pre-wrap;word-break:keep-all}
+.qnav{display:none;position:sticky;top:84px;align-self:start;max-height:calc(100dvh - 110px);overflow:auto;border:1px solid var(--bd2);border-radius:var(--r);background:var(--card);padding:14px}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:5px}
+.nq,.enq{aspect-ratio:1;border:1px solid var(--bd2);border-radius:var(--rs);background:var(--card);color:var(--t3);font-size:12px;font-weight:800}
+.nq.n-ok{border-color:var(--ok);background:var(--okm);color:var(--ok)}.nq.n-bad{border-color:var(--bad);background:var(--badm);color:var(--bad)}
+.nq.n-cur,.enq.n-cur{border:2px solid var(--pri);color:var(--prit)}.enq.n-ans{background:var(--prim);border-color:var(--pri);color:var(--prit)}
+.ovl{display:none;position:fixed;inset:58px 0 0 0;z-index:99;background:rgba(4,10,20,.6)}
+.ovl-in{max-width:560px;margin:0 auto;background:var(--sf);padding:16px;max-height:70dvh;overflow-y:auto;border:1px solid var(--bd2);border-top:0;border-radius:0 0 var(--r) var(--r)}
+.foot{position:sticky;bottom:0;z-index:50;background:var(--sf);border-top:1px solid var(--bd2);padding:10px 14px max(10px,env(safe-area-inset-bottom))}
+.foot-in{max-width:760px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.foot .btn{padding:13px 16px}
+.kbd-hint{display:none;margin-top:20px;color:var(--t3);font-size:12px;text-align:center}
+.kbd-hint kbd{font-family:var(--fn);font-size:11px;font-weight:800;color:var(--t2);background:var(--raised);border:1px solid var(--bd2);border-bottom-width:2px;border-radius:4px;padding:1px 6px;margin:0 2px}
+/* lists & tables */
+.list{border:1px solid var(--bd2);border-radius:var(--r);background:var(--card);overflow:hidden}
+.li{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px;border-bottom:1px solid var(--bd)}
+.li:last-child{border-bottom:0}
+@media (hover:hover){.li:hover{background:var(--hover)}}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{padding:8px 12px;border-radius:var(--rs);border:1px solid var(--bd2);background:var(--card);font-size:13px;font-weight:700;color:var(--t2)}
+.seg button[aria-pressed=true]{background:var(--pri-s);border-color:var(--pri-s);color:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--t3);text-align:left;padding:8px 4px;border-bottom:1.5px solid var(--bd2)}
+.tbl td{padding:9px 4px;border-bottom:1px solid var(--bd)}.tbl td:last-child,.tbl th:last-child{text-align:right}
+/* flash cards */
+.card-scene{perspective:1200px;width:100%;max-width:560px;margin:0 auto}
 .card-obj{position:relative;width:100%;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.4,0,.2,1);cursor:pointer;min-height:280px}
 .card-obj.flipped{transform:rotateY(180deg)}
-.card-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;justify-content:center}
-.card-front{background:var(--card);border:1.5px solid var(--bd)}
-.card-back{background:linear-gradient(145deg,var(--raised),var(--card));border:1.5px solid var(--bda);transform:rotateY(180deg)}
-@keyframes knowPop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
-.know-pop{animation:knowPop .25s ease}
+.card-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r);padding:24px 22px;display:flex;flex-direction:column;justify-content:center}
+.card-front{background:var(--card);border:1px solid var(--bd2)}
+.card-back{background:var(--card);border:1.5px solid var(--blue);transform:rotateY(180deg)}
+.face-l{font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--prit);padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid var(--bd)}
+/* auth cover */
+.cover{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.cover-in{position:relative;width:100%;max-width:420px;background:var(--sf);border:1px solid var(--bd2);border-radius:var(--r);padding:0 66px 26px 24px;overflow:hidden}
+.cover-tabs{position:absolute;top:0;right:0;bottom:0;width:40px;display:flex;flex-direction:column;background:var(--tab);border-left:1px solid var(--bd2)}
+.cover-tabs i{flex:1;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;font-weight:900;color:var(--t3);border-bottom:1px solid var(--bd)}
+.cover-tabs i:nth-child(4n+1){color:var(--prit)}
+.cover-t{padding:34px 0 26px}
+.cover-t h1{font-size:40px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.cover-t p{margin-top:10px;font-size:14px;color:var(--t2);font-weight:600}
+@media (min-width:860px){.qtext{font-size:19px}.opt{font-size:16.5px}.qno{font-size:34px}}
+@media (min-width:1180px){.qwrap{grid-template-columns:minmax(0,760px) 250px}.qnav{display:block}.foot-in{max-width:1046px;padding-right:286px}}
+@media (max-width:420px){.h1{font-size:21px}.act .btn{padding:11px 8px;font-size:13px}.chap-go{grid-template-columns:30px minmax(0,1fr) auto;gap:10px}.cn{font-size:21px}.cnm{font-size:14.5px}.cp{min-width:38px;font-size:14px}}
+@media (hover:hover) and (min-width:860px){.kbd-hint{display:block}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
 </style>
 </head>
 <body>
@@ -272,6 +430,54 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.screen==
 
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 
+// ═══ ICONS (Lucide, stroke 2) ═══
+const ICP={
+  wrong:'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+  star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+  down:'<polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/>',
+  lock:'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>',
+  play:'<polygon points="6 3 20 12 6 21 6 3"/>',
+  redo:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  cards:'<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+  exam:'<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  cd:'<path d="m6 9 6 6 6-6"/>',cu:'<path d="m18 15-6-6-6 6"/>',cl:'<path d="m15 18-6-6 6-6"/>',cr:'<path d="m9 18 6-6-6-6"/>',
+  pause:'<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+  plane:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+  book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  folder:'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+  list:'<path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/>',
+  chart:'<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+  back:'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+  trash:'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+  moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>'
+};
+function I(n,cls,fill){return`<svg class="ico${cls?' '+cls:''}" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICP[n]||''}</svg>`}
+
+// ═══ KEYBOARD (PC) — 1~9 보기 선택 · ←/→ 이동 · Enter 다음 · S 별표 · 카드: Space 뒤집기 ═══
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
+  const t=e.target;if(t&&t.matches&&t.matches('input,textarea,select,[contenteditable]'))return;
+  const k=e.key,click=sel=>{const b=typeof sel==='string'?$(sel):sel;if(b&&!b.disabled){b.click();e.preventDefault();return true}return false};
+  if(S.screen==='quiz'&&S.quiz){
+    const ex=S.mode==='exam';
+    if(/^[1-9]$/.test(k)){click($$(ex?'.eo':'.ob')[+k-1]);return}
+    if(k==='ArrowLeft'){click(ex?'#ex-pv':'#bpv');return}
+    if(k==='ArrowRight'){click(ex?'#ex-sk':'#bskip');return}
+    if(k==='s'||k==='S'){click(ex?'#ex-mk':'#bmk');return}
+    if(k==='Enter'&&!(t&&t.tagName==='BUTTON')){click(ex?($('#ex-nx')||$('#ex-submit2')):($('#bnxt')||$('#bfinish')||$('#sa-show')));return}
+  }
+  if(S.screen==='cards'){
+    if(k===' '||(k==='Enter'&&!(t&&t.tagName==='BUTTON'))){if($('#card-obj')){flipCard();e.preventDefault()}return}
+    if(S.cardsFlipped){if(k==='ArrowLeft'){click($('#c-dontknow')||$('#c-star'));return}if(k==='ArrowRight'){click($('#c-know')||$('#c-next'));return}}
+  }
+});
+
 function R(){
   const a=$('#app');
   if(!currentUser&&S.screen!=='admin'&&S.screen!=='loading')S.screen='auth';
@@ -290,39 +496,43 @@ function R(){
     }
   }catch(e){
     console.error('Render error:',e);
-    a.innerHTML='<div style="padding:40px;text-align:center;color:var(--bad)"><h2>렌더링 오류</h2><p style="margin:10px 0;color:var(--t2);font-size:13px">'+e.message+'</p><button onclick="localStorage.clear();location.reload()" class="btn bgh" style="margin-top:16px">🔄 초기화 후 새로고침</button></div>';
+    a.innerHTML='<div style="padding:40px;text-align:center;color:var(--bad)"><h2>렌더링 오류</h2><p style="margin:10px 0;color:var(--t2);font-size:13px">'+e.message+'</p><button onclick="localStorage.clear();location.reload()" class="btn bgh" style="margin-top:16px">초기화 후 새로고침</button></div>';
   }
 }
 
 // ═══ LOADING ═══
 function loadingHTML(){
-  return`<div style="min-height:100dvh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px">
-    <div style="display:inline-flex;align-items:center;gap:10px;background:var(--prim);padding:10px 22px;border-radius:50px">
-      <div style="width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--pri),var(--acc));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;color:#fff">Q</div>
-      <span style="font-weight:900;font-size:19px">ATP CBT</span></div>
-    <div><span class="loader"></span><span style="color:var(--t2);font-size:13px;margin-left:8px">로딩 중...</span></div></div>`;
+  return`<div class="cover"><div style="text-align:center">
+    <div style="font-size:30px;font-weight:900;letter-spacing:-.04em">ATP CBT</div>
+    <div class="meta" style="margin-top:12px"><span class="loader"></span><span style="margin-left:8px">불러오는 중…</span></div></div></div>`;
 }
+
+// ═══ THEME (밤: 폰 기본 · 낮: PC 기본, 직접 전환 가능) ═══
+function themeNow(){return document.documentElement.getAttribute('data-theme')==='day'?'day':'night'}
+function themeBtn(){const d=themeNow()==='day';return`<button class="ib" data-theme-toggle title="${d?'밤 모드로':'낮 모드로'}" aria-label="${d?'밤 모드로 전환':'낮 모드로 전환'}">${I(d?'moon':'sun')}</button>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-theme-toggle]');if(!b)return;const n=themeNow()==='day'?'night':'day';document.documentElement.setAttribute('data-theme',n);LC.set('theme',n);R()});
 
 // ═══ AUTH (아이디 + 비번 직접 입력) ═══
 function authHTML(){
-  return`<div style="min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px"><div style="width:100%;max-width:400px">
-    <div class="si" style="text-align:center;margin-bottom:32px">
-      <div style="display:inline-flex;align-items:center;gap:10px;background:var(--prim);padding:10px 22px;border-radius:50px;margin-bottom:18px">
-        <div style="width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--pri),var(--acc));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;color:#fff">Q</div>
-        <span style="font-weight:900;font-size:19px">ATP CBT</span></div>
-      <h1 style="font-size:24px;font-weight:900;margin-bottom:6px">로그인</h1>
-      <p style="color:var(--t2);font-size:13px">아이디와 비밀번호를 입력하세요</p></div>
-    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
-      <input id="login-id" class="inp" placeholder="아이디" autocomplete="username">
-      <input id="login-pw" class="inp" type="password" placeholder="비밀번호" autocomplete="current-password">
+  const d=new Date();
+  return`<div class="cover"><div class="cover-in si">
+    <div class="cover-tabs" aria-hidden="true">${Array.from({length:16},(_,i)=>`<i>${i+1}</i>`).join('')}</div>
+    <div class="run"><span>Study Manual</span><span>Rev. ${d.getMonth()+1}/${d.getDate()}</span></div>
+    <div class="cover-t"><h1>ATP CBT</h1><p>B737NG 한정필기 · ATP 스터디 · 멤버 전용</p></div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <label class="meta" for="login-id" style="font-weight:700">아이디</label>
+      <input id="login-id" class="inp" autocomplete="username">
+      <label class="meta" for="login-pw" style="font-weight:700;margin-top:6px">비밀번호</label>
+      <input id="login-pw" class="inp" type="password" autocomplete="current-password">
       <div id="login-err" class="err"></div>
-      <button id="login-btn" class="btn bp" style="width:100%;padding:14px;font-size:15px">로그인</button></div>
-    <button id="btn-admin" class="btn bgh" style="width:100%;padding:12px;font-size:13px">🔧 관리자</button>
-    <div id="admin-modal" style="display:none;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:20px;margin-top:12px">
-      <div style="font-weight:800;font-size:15px;margin-bottom:12px">관리자 비밀번호</div>
-      <input id="admin-pw" class="inp" type="password" placeholder="비밀번호 입력">
-      <div id="admin-err" class="err"></div>
-      <div style="display:flex;gap:8px;margin-top:12px"><button id="admin-cancel" class="btn bgh" style="flex:1;font-size:13px">취소</button><button id="admin-go" class="btn bp" style="flex:1;font-size:13px">확인</button></div>
+      <button id="login-btn" class="btn bp" style="width:100%;padding:14px;font-size:15px;margin-top:8px">로그인</button></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px">
+      <button id="btn-admin" class="btn" style="padding:6px 0;font-size:12.5px;color:var(--t3);font-weight:700">${I('wrench','ico-s')} 관리자</button>${themeBtn()}</div>
+    <div id="admin-modal" style="display:none;border-top:1px solid var(--bd2);padding-top:16px;margin-top:12px">
+      <label class="meta" for="admin-pw" style="font-weight:700">관리자 비밀번호</label>
+      <input id="admin-pw" class="inp" type="password" style="margin-top:8px">
+      <div id="admin-err" class="err" style="margin-top:8px"></div>
+      <div style="display:flex;gap:8px;margin-top:12px"><button id="admin-cancel" class="btn bgh" style="flex:1">취소</button><button id="admin-go" class="btn bp" style="flex:1">확인</button></div>
     </div>
   </div></div>`;
 }
@@ -367,7 +577,7 @@ function adminHTML(){
     <div id="perm-${i}" style="display:none;margin:-4px 0 4px;padding:12px 14px;background:var(--raised);border:1px solid var(--bd);border-radius:12px">
       <div style="font-size:12px;color:var(--t2);margin-bottom:8px">${mid}님이 볼 수 있는 문제집</div>
       <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px">${quizzes.map(q=>`<label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" class="perm-cb-${i}" value="${q.id}" ${canAccess(q.id,mid)?'checked':''} style="width:16px;height:16px;accent-color:var(--pri)"> ${q.title}</label>`).join('')}</div>
-      <div style="display:flex;gap:6px"><button class="perm-all btn bgh" data-idx="${i}" data-v="1" style="flex:1;padding:7px;font-size:11px">전체 선택</button><button class="perm-all btn bgh" data-idx="${i}" data-v="0" style="flex:1;padding:7px;font-size:11px">전체 해제</button><button class="perm-save btn bp" data-idx="${i}" style="flex:1.4;padding:7px;font-size:11px">💾 권한 저장</button></div>
+      <div style="display:flex;gap:6px"><button class="perm-all btn bgh" data-idx="${i}" data-v="1" style="flex:1;padding:7px;font-size:11px">전체 선택</button><button class="perm-all btn bgh" data-idx="${i}" data-v="0" style="flex:1;padding:7px;font-size:11px">전체 해제</button><button class="perm-save btn bp" data-idx="${i}" style="flex:1.4;padding:7px;font-size:11px">권한 저장</button></div>
     </div>`}
   ).join(''):'<div style="text-align:center;padding:30px;color:var(--t3)">멤버 없음</div>';
   const qHTML=quizzes.length?quizzes.map((q,i)=>
@@ -379,49 +589,49 @@ function adminHTML(){
 
   return`<div style="min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px"><div style="width:100%;max-width:500px">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
-      <h2 style="font-size:20px;font-weight:900">🔧 관리자</h2>
+      <h2 style="font-size:20px;font-weight:900">관리자</h2>
       <button id="adm-back" class="btn bgh" style="padding:8px 14px;font-size:12px">← 돌아가기</button></div>
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:10px 12px;border-radius:12px;font-size:12px;font-weight:600;${MEMBERS_SYNC.ok?'background:var(--okm);color:var(--ok)':'background:var(--badm);color:var(--bad)'}">
-      <span style="flex:1">${MEMBERS_SYNC.ok?'☁️ 서버와 동기화됨 · '+new Date(MEMBERS_SYNC.at).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):'⚠ 서버 연결 실패 — 아래는 이 기기에 저장된 예전 목록일 수 있어요. 수정하지 말고 새로고침하세요.<div style="margin-top:6px;font-weight:500;font-size:11px;opacity:.85;word-break:break-all">오류 내용: '+(MEMBERS_SYNC.err||'알 수 없음').replace(/</g,'&lt;')+'</div>'}</span>
-      <button id="adm-refresh" class="btn bgh" style="padding:6px 10px;font-size:11px">🔄 새로고침</button></div>
+      <span style="flex:1">${MEMBERS_SYNC.ok?'서버와 동기화됨 · '+new Date(MEMBERS_SYNC.at).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):'서버 연결 실패 — 아래는 이 기기에 저장된 예전 목록일 수 있어요. 수정하지 말고 새로고침하세요.<div style="margin-top:6px;font-weight:500;font-size:11px;opacity:.85;word-break:break-all">오류 내용: '+(MEMBERS_SYNC.err||'알 수 없음').replace(/</g,'&lt;')+'</div>'}</span>
+      <button id="adm-refresh" class="btn bgh" style="padding:6px 10px;font-size:11px">새로고침</button></div>
     ${(LC.get('members_unsynced')||[]).length?`<div style="margin-bottom:14px;padding:12px;border-radius:12px;background:var(--warnm);border:1px solid var(--warn);font-size:12px">
-      <div style="font-weight:800;color:var(--warn);margin-bottom:6px">⚠ 이 기기에만 있고 서버에는 없는 멤버 ${(LC.get('members_unsynced')||[]).length}명</div>
+      <div style="font-weight:800;color:var(--warn);margin-bottom:6px">이 기기에만 있고 서버에는 없는 멤버 ${(LC.get('members_unsynced')||[]).length}명</div>
       <div style="color:var(--t2);margin-bottom:8px">${(LC.get('members_unsynced')||[]).map(m=>midOf(m)).join(', ')}</div>
       <div style="display:flex;gap:6px"><button id="uns-merge" class="btn bp" style="flex:1;padding:8px;font-size:12px">서버에 합치기</button><button id="uns-drop" class="btn bgh" style="flex:1;padding:8px;font-size:12px">버리기</button></div></div>`:''}
     <div style="margin-bottom:20px">
-      <div style="font-weight:700;font-size:14px;margin-bottom:10px">👥 멤버 관리 (${members.length}명)</div>
+      <div style="font-weight:700;font-size:14px;margin-bottom:10px">멤버 관리 (${members.length}명)</div>
       <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">${mHTML}</div>
       <div style="display:flex;gap:8px;margin-bottom:6px"><input id="new-id" class="inp" placeholder="아이디" style="flex:1"><input id="new-pw" class="inp" placeholder="비밀번호" style="flex:1"></div>
       <button id="add-member" class="btn bp" style="width:100%;padding:10px;font-size:13px">+ 멤버 추가</button></div>
     <div style="background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:12px">
-      <div style="font-weight:700;font-size:14px;margin-bottom:8px">📋 문제집 관리</div>
+      <div style="font-weight:700;font-size:14px;margin-bottom:8px">문제집 관리</div>
       <div style="margin-bottom:10px">
         <select id="quiz-select" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid var(--bd);background:var(--raised);color:var(--t);font-size:13px;outline:none;margin-bottom:8px">
-          <option value="__new">➕ 새 문제집 추가</option>
-          ${quizzes.map(q=>'<option value="'+q.id+'">✏️ '+q.title+' ('+q.count+'문제)</option>').join('')}
+          <option value="__new">새 문제집 추가</option>
+          ${quizzes.map(q=>'<option value="'+q.id+'">'+q.title+' ('+q.count+'문제)</option>').join('')}
         </select>
       </div>
       <div style="margin-bottom:8px">
-        <label id="adm-file-label" class="btn bgh" style="width:100%;padding:10px;font-size:13px;cursor:pointer;justify-content:center;display:flex">📂 파일에서 불러오기</label>
+        <label id="adm-file-label" class="btn bgh" style="width:100%;padding:10px;font-size:13px;cursor:pointer;justify-content:center;display:flex">파일에서 불러오기</label>
         <input id="adm-file" type="file" accept=".json" style="display:none">
         <div id="adm-file-name" style="color:var(--t3);font-size:11px;text-align:center;margin-top:4px;display:none"></div>
       </div>
       <textarea id="adm-json" placeholder="JSON 붙여넣기...&#10;&#10;새 문제집: 그대로 붙여넣기&#10;기존 문제집: 선택 후 붙여넣으면 교체" style="width:100%;min-height:120px;padding:12px;border-radius:10px;border:1.5px solid var(--bd);background:var(--raised);color:var(--t);font-size:12px;resize:vertical;outline:none;margin-bottom:8px"></textarea>
       <div id="adm-jerr" class="err"></div>
-      <button id="adm-save-quiz" class="btn bp" style="width:100%;padding:10px;font-size:13px">☁️ 저장</button></div>
+      <button id="adm-save-quiz" class="btn bp" style="width:100%;padding:10px;font-size:13px">저장</button></div>
     ${udSectionHTML(members)}
     <div style="background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:16px">
-      <div style="font-weight:700;font-size:14px;margin-bottom:8px">🗑 문제집 삭제</div>${qHTML}</div>
+      <div style="font-weight:700;font-size:14px;margin-bottom:8px">문제집 삭제</div>${qHTML}</div>
   </div></div>`;
 }
 // ═══ 관리자: 멤버의 별표·틀린 문제·정답률 기록 지우기 ═══
 const ADM_UD={uid:null,data:null,tab:'stars'};
-const UD_TABS=[['stars','⭐ 별표'],['wrongs','❌ 틀린 문제'],['qstat','📉 정답률 기록']];
+const UD_TABS=[['stars','별표'],['wrongs','틀린 문제'],['qstat','정답률 기록']];
 function udEsc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function udText(html){const d=document.createElement('div');d.innerHTML=html||'';return d.textContent.replace(/\s+/g,' ').trim()}
 function udSectionHTML(members){
   return`<div style="background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:12px">
-    <div style="font-weight:700;font-size:14px;margin-bottom:4px">⭐ 별표·틀린 문제 지우기</div>
+    <div style="font-weight:700;font-size:14px;margin-bottom:4px">별표·틀린 문제 지우기</div>
     <div style="color:var(--t3);font-size:11px;margin-bottom:10px">멤버를 고르고 불러온 뒤, 지울 기록을 골라 삭제하세요. 그 멤버가 새로고침하거나 앱을 다시 열면 반영됩니다.</div>
     <div style="display:flex;gap:6px;margin-bottom:10px"><select id="ud-user" style="flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1.5px solid var(--bd);background:var(--raised);color:var(--t);font-size:13px;outline:none">${members.map(m=>{const id=midOf(m);return`<option value="${udEsc(id)}" ${id===ADM_UD.uid?'selected':''}>${udEsc(id)}</option>`}).join('')}</select><button id="ud-load" class="btn bgh" style="padding:8px 12px;font-size:12px">불러오기</button></div>
     <div id="ud-body"></div></div>`;
@@ -479,8 +689,8 @@ function bindAdmin(){
     const f=e.target.files[0];if(!f)return;
     const nm=$('#adm-file-name');nm.textContent='읽는 중...';nm.style.display='block';
     const r=new FileReader();
-    r.onload=ev=>{$('#adm-json').value=ev.target.result;nm.textContent='✅ '+f.name+' ('+Math.round(f.size/1024)+'KB)';};
-    r.onerror=()=>{nm.textContent='❌ 파일 읽기 실패';};
+    r.onload=ev=>{$('#adm-json').value=ev.target.result;nm.textContent=''+f.name+' ('+Math.round(f.size/1024)+'KB)';};
+    r.onerror=()=>{nm.textContent='파일 읽기 실패';};
     r.readAsText(f,'UTF-8');
   };
   $('#add-member').onclick=async()=>{
@@ -497,7 +707,7 @@ function bindAdmin(){
     b.disabled=true;b.textContent='저장 중...';
     try{await mutateMembers(l=>{const m=l.find(x=>midOf(x)===id);if(!m)throw new Error(id+' 멤버가 서버에 없습니다');m.access=access});
       alert(id+' 권한 저장 완료 ('+access.length+'개 문제집)');R()}
-    catch(e){syncFail(e);b.disabled=false;b.textContent='💾 권한 저장'}
+    catch(e){syncFail(e);b.disabled=false;b.textContent='권한 저장'}
   }});
   $$('.del-m').forEach(b=>{b.onclick=async()=>{const id=midOf(membersLocal()[+b.dataset.idx]);if(!confirm(id+' 삭제?'))return;
     try{await mutateMembers(l=>{const i=l.findIndex(x=>midOf(x)===id);if(i>=0)l.splice(i,1)});R()}catch(e){syncFail(e)}}});
@@ -527,14 +737,14 @@ function bindAdmin(){
         await updateQuiz(sel,p.title||(old?old.title:'문제집'),p.questions);
         alert('문제집 수정 완료! ('+p.questions.length+'문제)');
       }
-      btn.disabled=false;btn.textContent='☁️ 저장';$('#adm-json').value='';
+      btn.disabled=false;btn.textContent='저장';$('#adm-json').value='';
       const fn=$('#adm-file-name');if(fn)fn.style.display='none';
       R();
     }catch(e){
       console.error(e);
       jerr.style.display='block';
-      jerr.textContent='❌ '+e.message;
-      btn.disabled=false;btn.textContent='☁️ 저장';
+      jerr.textContent=''+e.message;
+      btn.disabled=false;btn.textContent='저장';
     }
   };
   $$('.del-quiz').forEach(b=>{b.onclick=async()=>{
@@ -556,19 +766,28 @@ function bindAdmin(){
 }
 
 // ═══ HOME ═══
-function ch737HTML(sessions,history){
-  const open=!!S.open737;
-  const rows=[{id:'__737_NEW',t:'🆕 새로 추가된 문제 (전체)'},{id:'__737_NEW2',t:'🆕 최근 추가 (737추가2)'},...C737.map((c,k)=>({id:'__737_'+c[0],t:(k+1)+'. '+c[1]})),{id:'__737_CAU',t:'⚠ 주의 표시 문제 (확인 필요)'},{id:'__737_HID',t:'📦 보관 · 원본에 보기가 없어 오답 보기를 임의로 만든 문제 (모의고사·전체 풀기에서 제외)'}];
-  const body=open?rows.map(r=>{const n=sub737Q(r.id).length;if(!n)return'';
-    const ss=sessions[r.id],prog=ss?Math.round((ss.checked||[]).length/n*100):0;
-    const past=history.filter(h=>h.quizId===r.id);const best=past.length?Math.max(...past.map(h=>Math.round(h.correct/h.total*100))):null;
-    return`<div style="display:flex;align-items:center;gap:6px;padding:8px 2px;border-top:1px solid var(--bd)">
-      <div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.t}</div>
-      <div style="color:var(--t2);font-size:11px;margin-top:1px">${n}문제${best!==null?` · <span style="color:var(--ok)">최고${best}%</span>`:''}${ss?` · <span style="color:var(--warn)">진행${prog}%</span>`:''}</div></div>
-      ${ss?`<button class="btn bgh" data-resume="${r.id}" style="padding:6px 9px;font-size:11px">▶ 이어서</button>`:''}
-      <button class="btn bgh" data-start="${r.id}" style="padding:6px 9px;font-size:11px">${ss?'↺':'▶ 풀기'}</button>
-      <button class="btn bgh" data-cards="${r.id}" style="padding:6px 9px;font-size:11px;background:var(--warnm);border-color:var(--warn);color:var(--warn)">📇</button></div>`}).join(''):'';
-  return`<div style="padding:0 12px 10px"><button class="btn bgh" id="tg737" style="width:100%;padding:8px;font-size:12px;font-weight:700">📂 단원별로 풀기 (${C737.length}단원 + 주의) ${open?'▲':'▼'}</button>${open?`<div style="margin-top:6px">${body}</div>`:''}</div>`;
+function chStats(){const st=uQStat(),wr=uWrongs(),o={};
+  QD_737.forEach((q,i)=>{if(q.hid)return;const x=o[q.ch]||(o[q.ch]={n:0,c:0,w:0,wr:0});x.n++;const v=st['__737_'+i];if(v){x.c+=v[0];x.w+=v[1]}if(wr['__737_'+i])x.wr++});
+  return o}
+function pctOf(c,w){return c+w?Math.round(c/(c+w)*100):null}
+function toneOf(p){return p==null?'':p>=80?'ok':p<60?'bad':'warn'}
+function ch737HTML(sessions,history,cs){
+  cs=cs||chStats();
+  const row=(id,lead,name,x,isCh)=>{const n=sub737Q(id).length;if(!n)return'';
+    const ss=sessions[id],prog=ss?Math.round((ss.checked||[]).length/n*100):0;
+    const p=x?pctOf(x.c,x.w):null,tn=toneOf(p),code=id.slice(6);
+    return`<div class="chap${x&&x.wr?' rev':''}" ${isCh?`id="ch-${code}"`:''}>
+      <button class="chap-go" ${ss?`data-resume="${id}"`:`data-start="${id}"`} aria-label="${name} ${ss?'이어서 풀기':'풀기'}">
+        <span class="cn">${lead}</span>
+        <span class="cm"><span class="cnm">${name}</span>
+        <span class="meta num">${n}문제${x&&x.wr?` · <span class="warn-t">오답 ${x.wr}</span>`:''}${ss?` · <span class="pri-t">이어서 · ${prog}%</span>`:''}</span></span>
+        <span class="cp num ${tn}" title="내 정답률">${p==null?'—':p+'%'}</span></button>
+      <div class="ca">${ss?`<button class="ib ib-s" data-start="${id}" title="처음부터" aria-label="${name} 처음부터">${I('redo','ico-s')}</button>`:''}<button class="ib ib-s" data-cards="${id}" title="카드로 보기" aria-label="${name} 카드로 보기">${I('cards','ico-s')}</button></div></div>`};
+  const chapters=C737.map((c,k)=>row('__737_'+c[0],k+1,c[1],cs[c[0]],true)).join('');
+  const extra=[['__737_NEW','신규','새로 추가된 문제 (전체)'],['__737_NEW2','신규','최근 추가 (737추가2)'],['__737_CAU','주의','주의 표시 문제 (정답 확인 필요)'],['__737_HID','보관','보관 · 원본에 보기가 없어 임의 구성 (모의고사·전체에서 제외)']]
+    .map(([id,l,t])=>row(id,`<span class="cn-s">${l}</span>`,t,null,false)).join('');
+  return`<div class="chaps"><div class="sub-h"><span>챕터</span><span>내 정답률</span></div>${chapters}
+    <div class="sub-h" style="margin-top:18px"><span>추가 세트</span><span></span></div>${extra}</div>`;
 }
 // ═══ 737 모의고사 (실제 시험: 40문제·4지선다, 70점 이상 합격) ═══
 const MOCK_N=40,MOCK_PASS=70;
@@ -597,46 +816,47 @@ async function startMock(resume,mode){
 }
 function mockHomeHTML(sessions,history){
   const ss=sessions['__737_MOCK'];const past=history.filter(h=>h.quizId==='__737_MOCK').slice(0,5);
-  const last=past.length?past.map(h=>{const p=Math.round(h.correct/h.total*100);return`<span style="color:${p>=MOCK_PASS?'var(--ok)':'var(--bad)'}">${p}</span>`}).join(' · '):'';
-  return`<div style="padding:0 12px 8px"><div style="display:flex;gap:6px">
-    ${ss?`<button class="btn bgh" id="mock-resume" style="flex:1;padding:9px;font-size:12px;font-weight:800">▶ 모의고사 이어서 (${Object.keys(ss.answers||{}).length}/${MOCK_N})</button>`:''}
-    <button class="btn bp" id="mock-new" style="flex:1;padding:9px;font-size:12px;font-weight:800">📝 모의고사 ${ss?'새로':''} (${MOCK_N}문제)</button></div>
-    <div style="color:var(--t3);font-size:11px;margin-top:4px;text-align:center">${MOCK_N}문제 · 답 고르면 바로 채점 · ${MOCK_PASS}점 이상 합격${last?` · 최근 점수 ${last}`:''}
-    <br><button id="mock-exam" style="background:none;border:none;color:var(--t2);font-size:11px;text-decoration:underline;padding:2px">실제 시험처럼 풀기 (다 풀고 제출 후 채점)</button>
-    <br><label id="mock-cau-lb" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;margin-top:4px;color:var(--t2)"><input type="checkbox" id="mock-cau" ${mockInclCau()?'checked':''}> ⚠ 애매한 문제도 포함 (${QD_737.filter(q=>q.cau&&!q.hid).length}문제 · 정답 불확실/원본 정답 표시 없음)</label></div></div>`;
+  const last=past.length?past.map(h=>{const p=Math.round(h.correct/h.total*100);return`<b class="${p>=MOCK_PASS?'ok-t':'bad-t'}">${p}</b>`}).join(' · '):'';
+  return`<div class="blk">
+    <div class="blk-hd"><span class="h3">모의고사</span><span class="meta num">${MOCK_N}문제 · ${MOCK_PASS}점 합격</span></div>
+    <div class="meta num" style="margin-bottom:12px">${last?`최근 점수 ${last}`:'실제 시험과 같은 단원 비율로 출제돼요.'}</div>
+    ${ss?`<button class="btn bp" id="mock-resume" style="width:100%;margin-bottom:6px">${I('play','ico-s',1)} 모의고사 이어서 <span class="num" style="opacity:.8">${Object.keys(ss.answers||{}).length}/${MOCK_N}</span></button>`:''}
+    <div style="display:flex;gap:6px">
+      <button class="btn ${ss?'bgh':'bp'}" id="mock-new" style="flex:1;flex-direction:column;gap:3px;padding:11px 8px"><span>${ss?'새로 · ':''}바로 채점</span><span style="font-size:11.5px;font-weight:600;opacity:.8">바로 정답 확인</span></button>
+      <button class="btn bgh" id="mock-exam" style="flex:1;flex-direction:column;gap:3px;padding:11px 8px"><span style="display:flex;align-items:center;gap:6px">${I('clock','ico-s')} 실전 모드</span><span style="font-size:11.5px;font-weight:600;color:var(--t2)">다 풀고 제출 후 채점</span></button></div>
+    <label id="mock-cau-lb" class="chk"><input type="checkbox" id="mock-cau" ${mockInclCau()?'checked':''}><span>애매한 문제도 포함 <span class="num">(${QD_737.filter(q=>q.cau&&!q.hid).length}문제 · 정답 불확실/원본 정답 표시 없음)</span></span></label></div>`;
 }
 function examHTML(){
   const qs=S.quiz.questions,q=qs[S.cur],total=qs.length;
   const done=Object.keys(S.answers).length;
   const isStarred=!!uStars()[q._qid+'_'+q._oidx];
   const opts=q.options.map((opt,idx)=>{const sel=S.answers[S.cur]===idx;
-    return`<button class="eo" data-i="${idx}" style="display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:var(--r);background:${sel?'var(--prim)':'var(--card)'};border:1.5px solid ${sel?'var(--pri)':'var(--bd)'};color:${sel?'var(--pri)':'inherit'};text-align:left;font-size:15px;line-height:1.7;font-weight:${sel?600:400}"><span style="min-width:28px;height:28px;border-radius:50%;background:${sel?'var(--pri)':'var(--raised)'};color:${sel?'#fff':'var(--t3)'};display:flex;align-items:center;justify-content:center;font-size:14px">${String.fromCharCode(9312+idx)}</span><span>${opt}</span></button>`}).join('');
-  const nav=qs.map((_,i)=>{const a=S.answers[i]!==undefined,c=i===S.cur;
-    return`<button class="enq" data-g="${i}" style="aspect-ratio:1;border:2px solid ${c?'var(--pri)':a?'var(--pri)':'var(--bd)'};border-radius:8px;background:${a?'var(--prim)':'var(--card)'};color:${a||c?'var(--pri)':'var(--t3)'};font-size:11px;font-weight:800">${i+1}</button>`}).join('');
+    return`<button class="eo opt${sel?' is-sel':''}" data-i="${idx}" aria-pressed="${sel}"><span class="opt-n">${idx+1}</span><span class="opt-t">${opt}</span></button>`}).join('');
+  const nav=qs.map((_,i)=>`<button class="enq num${S.answers[i]!==undefined?' n-ans':''}${i===S.cur?' n-cur':''}" data-g="${i}" aria-label="${i+1}번 문제">${i+1}</button>`).join('');
   const isLast=S.cur===total-1;
   return`<div style="min-height:100dvh;display:flex;flex-direction:column">
-    <div style="background:var(--sf);border-bottom:1px solid var(--bd);padding:0 14px;position:sticky;top:0;z-index:100">
-      <div style="max-width:860px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:50px;gap:8px">
-        <div style="display:flex;align-items:center;gap:8px"><button id="ex-pause" style="width:30px;height:30px;border-radius:8px;background:var(--raised);border:1px solid var(--bd)">⏸</button><span style="font-weight:700;font-size:12px">📝 모의고사</span><span id="tmr" style="font-size:12px;color:var(--t2);font-variant-numeric:tabular-nums">${fmt(S.timer)}</span></div>
-        <div style="display:flex;align-items:center;gap:6px"><button id="ex-nav" style="background:var(--prim);border:1px solid var(--bd);border-radius:8px;padding:5px 10px;font-size:11px;font-weight:700;color:var(--pri)">${done}/${total}</button>
-        <button id="ex-submit" class="btn bg" style="padding:6px 12px;font-size:12px;font-weight:800">제출</button></div></div>
-      <div style="height:3px;background:var(--bd)"><div style="height:100%;width:${done/total*100}%;background:linear-gradient(90deg,var(--pri),var(--acc))"></div></div></div>
-    <div id="ex-ov" style="display:none;position:fixed;inset:0;top:54px;z-index:99;background:rgba(0,0,0,.6)">
-      <div style="max-width:500px;margin:0 auto;background:var(--sf);padding:16px;max-height:70dvh;overflow-y:auto;border:1px solid var(--bd);border-radius:0 0 16px 16px" onclick="event.stopPropagation()">
-        <div style="font-weight:800;margin-bottom:10px">문제 목록 <span style="color:var(--t3);font-size:11px;font-weight:400">· 색칠 = 답 고른 문제</span></div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:5px">${nav}</div></div></div>
-    <div style="flex:1;padding:20px 14px;max-width:860px;margin:0 auto;width:100%">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-        <span style="background:var(--prim);color:var(--pri);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:800">${S.cur+1} / ${total}</span>
-        <button id="ex-mk" style="font-size:22px;padding:4px">${isStarred?'⭐':'☆'}</button></div>
-      <div style="font-size:15px;font-weight:600;line-height:1.8;margin-bottom:22px;white-space:pre-wrap;word-break:keep-all">${q.question}</div>
-      <div style="display:flex;flex-direction:column;gap:8px">${opts}</div>
-      <div style="margin-top:14px;color:var(--t3);font-size:11px;text-align:center">시험 모드: 제출 전까지 정답·해설이 안 보여요. 답은 언제든 바꿀 수 있어요.</div></div>
-    <div style="background:var(--sf);border-top:1px solid var(--bd);padding:10px 14px;padding-bottom:max(10px,env(safe-area-inset-bottom));position:sticky;bottom:0;z-index:50">
-      <div style="max-width:860px;margin:0 auto;display:flex;gap:8px;align-items:center">
-        <button id="ex-pv" class="btn bgh" style="padding:10px 14px;font-size:13px" ${S.cur===0?'disabled':''}>◀</button>
-        ${isLast?`<button id="ex-submit2" class="btn bg" style="flex:1;font-size:13px">📝 제출하고 채점하기</button>`:`<button id="ex-nx" class="btn bp" style="flex:1;font-size:13px">다음 ▶</button>`}
-        <button id="ex-sk" class="btn bgh" style="padding:10px 14px;font-size:13px" ${isLast?'disabled':''}>▶</button></div></div></div>`;
+    <div class="bar"><div class="bar-in">
+      <button id="ex-pause" class="ib" title="일시정지" aria-label="일시정지">${I('pause','ico-s',1)}</button>
+      <div class="bar-t">모의고사 <span class="meta" style="font-weight:700">· 실전 모드</span></div>
+      <span id="tmr" class="num" style="font-size:13px;font-weight:800;color:var(--t2)">${fmt(S.timer)}</span>
+      <button id="ex-nav" class="navb num" title="문제 목록">${done}/${total}</button>
+      <button id="ex-submit" class="btn bg" style="padding:9px 14px;font-size:13px">제출</button></div>
+      <div class="bar-prog"><i style="width:${done/total*100}%"></i></div></div>
+    <div id="ex-ov" class="ovl" style="display:none"><div class="ovl-in" onclick="event.stopPropagation()">
+      <div style="font-weight:800;margin-bottom:10px">문제 목록 <span class="meta">· 파란색 = 답 고른 문제</span></div>
+      <div class="qgrid">${nav}</div></div></div>
+    <div class="qwrap" style="flex:1;width:100%"><main>
+      <div class="qhd"><div><div class="qno num">${S.cur+1}<small>/ ${total}</small></div><span class="qch">시험 모드 · 제출 전까지 정답이 안 보여요</span></div>
+        <button id="ex-mk" class="ib" title="${isStarred?'별표 해제':'별표'} (S)" aria-label="${isStarred?'별표 해제':'별표'}" aria-pressed="${isStarred}" style="${isStarred?'color:var(--warn);border-color:var(--warn)':''}">${I('star','',isStarred)}</button></div>
+      <div class="qtext">${q.question}</div>
+      <div class="opts">${opts}</div>
+      <div class="meta" style="margin-top:14px;text-align:center">답은 제출 전까지 언제든 바꿀 수 있어요.</div>
+      <div class="kbd-hint" style="margin-top:8px"><kbd>1</kbd>–<kbd>${q.options.length}</kbd> 선택 · <kbd>←</kbd><kbd>→</kbd> 이동 · <kbd>S</kbd> 별표</div></main>
+      <aside class="qnav"><div style="font-weight:800;font-size:13px;margin-bottom:10px">문제 목록</div><div class="qgrid">${nav}</div></aside></div>
+    <div class="foot"><div class="foot-in">
+      <button id="ex-pv" class="btn bgh" aria-label="이전 문제" ${S.cur===0?'disabled':''}>${I('cl')}</button>
+      ${isLast?`<button id="ex-submit2" class="btn bg" style="flex:1">제출하고 채점하기</button>`:`<button id="ex-nx" class="btn bp" style="flex:1">다음 ${I('cr','ico-s')}</button>`}
+      <button id="ex-sk" class="btn bgh" aria-label="다음 문제" ${isLast?'disabled':''}>${I('cr')}</button></div></div></div>`;
 }
 function bindExam(){
   $$('.eo').forEach(b=>{b.onclick=()=>{S.answers[S.cur]=+b.dataset.i;saveSess();
@@ -664,22 +884,22 @@ async function submitMock(){
 }
 function mockResHTML(){
   const r=S.mockRes,p=Math.round(r.correct/r.total*100),pass=p>=MOCK_PASS,wrongN=r.total-r.correct;
-  const rows=C737.filter(c=>r.by[c[0]]).map((c,k)=>{const b=r.by[c[0]],bad=b.c<b.t;
-    return`<div style="display:flex;justify-content:space-between;padding:7px 2px;border-top:1px solid var(--bd);font-size:13px"><span>${C737.findIndex(x=>x[0]===c[0])+1}. ${c[1]}</span><span style="font-weight:700;color:${bad?'var(--bad)':'var(--ok)'}">${b.c}/${b.t}</span></div>`}).join('');
-  return`<div style="min-height:100dvh;padding:24px 14px;max-width:560px;margin:0 auto">
-    <div style="text-align:center;padding:26px 14px;border-radius:18px;background:${pass?'var(--okm)':'var(--badm)'};border:1.5px solid ${pass?'var(--ok)':'var(--bad)'}">
-      <div style="font-size:14px;font-weight:700;color:var(--t2)">📝 737 모의고사 결과</div>
-      <div style="font-size:52px;font-weight:900;color:${pass?'var(--ok)':'var(--bad)'};margin:6px 0">${p}점</div>
-      <div style="font-size:18px;font-weight:800;color:${pass?'var(--ok)':'var(--bad)'}">${pass?'✅ 합격':'❌ 불합격'} <span style="font-size:12px;color:var(--t2);font-weight:600">(합격선 ${MOCK_PASS}점)</span></div>
-      <div style="margin-top:8px;color:var(--t2);font-size:13px">${r.correct} / ${r.total} 정답 · 걸린 시간 ${fmt(r.time)}</div></div>
-    <div style="margin-top:16px;padding:12px 14px;background:var(--card);border:1px solid var(--bd);border-radius:14px">
-      <div style="font-weight:800;font-size:13px;margin-bottom:4px">단원별 결과 <span style="color:var(--t3);font-weight:400;font-size:11px">· 빨간 단원을 단원별 풀기로 복습하세요</span></div>${rows}</div>
-    <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
-      ${wrongN?`<button id="mr-wrong" class="btn bp" style="padding:12px;font-size:14px;font-weight:800">❌ 틀린 ${wrongN}문제 해설 보기</button>`:''}
-      <button id="mr-all" class="btn bgh" style="padding:12px;font-size:14px">📖 전체 문제 해설 보기</button>
-      <button id="mr-new" class="btn bgh" style="padding:12px;font-size:14px">🔁 새 모의고사 풀기</button>
-      <button id="mr-home" class="btn bgh" style="padding:12px;font-size:14px">🏠 홈으로</button></div>
-    <div style="margin-top:10px;color:var(--t3);font-size:11px;text-align:center">틀린 문제는 오답 노트에도 저장됐어요.</div></div>`;
+  const rows=C737.filter(c=>r.by[c[0]]).map(c=>{const b=r.by[c[0]],bad=b.c<b.t;
+    return`<tr><td><span class="pri-t" style="font-weight:900;margin-right:8px">${C737.findIndex(x=>x[0]===c[0])+1}</span>${c[1]}</td><td class="num" style="font-weight:800;color:${bad?'var(--bad)':'var(--ok)'}">${b.c}/${b.t}</td></tr>`}).join('');
+  return`<div class="page" style="max-width:620px;padding-bottom:40px">
+    <div class="run"><span>Mock Exam · Result</span><span class="num">${fmt(r.time)}</span></div>
+    <div class="callout ${pass?'c-ok':'warning'} fu" style="margin-top:20px;padding:22px 20px;display:flex;align-items:center;gap:18px">
+      <div class="num" style="font-size:56px;font-weight:900;letter-spacing:-.04em;line-height:1;color:${pass?'var(--ok)':'var(--bad)'}">${p}<span style="font-size:20px">점</span></div>
+      <div><b style="font-size:13px;letter-spacing:.14em;color:${pass?'var(--ok)':'var(--bad)'}">${pass?'PASS · 합격':'FAIL · 불합격'}</b>
+      <div class="meta num" style="margin-top:4px">${r.correct} / ${r.total} 정답 · 합격선 ${MOCK_PASS}점</div></div></div>
+    <div class="sec"><div class="sec-hd"><span class="h2">단원별 결과</span><span class="meta">빨간 단원은 챕터별 풀기로 복습</span></div>
+      <table class="tbl"><tbody>${rows}</tbody></table></div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:22px">
+      ${wrongN?`<button id="mr-wrong" class="btn bp">${I('wrong','ico-s')} 틀린 ${wrongN}문제 해설 보기</button>`:''}
+      <button id="mr-all" class="btn bgh">${I('book','ico-s')} 전체 문제 해설 보기</button>
+      <div style="display:flex;gap:8px"><button id="mr-new" class="btn bgh" style="flex:1">${I('redo','ico-s')} 새 모의고사</button>
+      <button id="mr-home" class="btn bgh" style="flex:1">${I('back','ico-s')} 홈으로</button></div></div>
+    <div class="meta" style="margin-top:12px;text-align:center">틀린 문제는 오답 노트에도 저장됐어요.</div></div>`;
 }
 function bindMockRes(){
   const rv=onlyWrong=>{let qs=S.quiz.questions.map((q,i)=>({q,i}));
@@ -704,23 +924,23 @@ async function weakItems(maxPct){
 async function weakHTML(){
   const m=S.weakMax===undefined?null:S.weakMax;const items=await weakItems(m);S.weakList=items;
   const tmp=document.createElement('div');const strip=h=>{tmp.innerHTML=h;return tmp.textContent};
-  const chip=(v,l)=>`<button class="wk-f" data-v="${v}" style="padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;border:1.5px solid ${m===v?'var(--pri)':'var(--bd)'};background:${m===v?'var(--prim)':'var(--card)'};color:${m===v?'var(--pri)':'var(--t2)'}">${l}</button>`;
-  const rows=items.map((it,i)=>`<button class="wk-i" data-i="${i}" style="display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 12px;border-bottom:1px solid var(--bd);background:none">
-    <div style="min-width:46px;text-align:center"><div style="font-size:16px;font-weight:900;color:${it.pct<50?'var(--bad)':it.pct<80?'var(--warn)':'var(--ok)'}">${it.pct}%</div><div style="font-size:10px;color:var(--t3)">${it.c}/${it.c+it.w}</div></div>
-    <div style="flex:1;min-width:0"><div style="font-size:13px;line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">${strip(it.q.question)}</div>
-    <div style="font-size:10px;color:var(--t3);margin-top:2px">${it.q._from} · 틀린 횟수 ${it.w}</div></div></button>`).join('');
-  return`<div style="min-height:100dvh;max-width:760px;margin:0 auto">
-    <div style="position:sticky;top:0;z-index:10;background:var(--sf);border-bottom:1px solid var(--bd);padding:10px 14px;display:flex;align-items:center;gap:10px">
-      <button id="wk-back" style="width:30px;height:30px;border-radius:8px;background:var(--raised);border:1px solid var(--bd)">←</button>
-      <div style="font-weight:800">📉 자주 틀리는 문제</div></div>
-    <div style="padding:12px 14px">
-      <div style="color:var(--t2);font-size:12px;line-height:1.6;margin-bottom:10px">한 번이라도 틀린 문제를 <b>내 정답률이 낮은 순</b>으로 보여줘요. 맞힐수록 정답률이 올라가 아래로 내려가요.</div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">${chip(null,'틀린 적 있는 전체')}${chip(50,'정답률 50% 이하')}${chip(0,'한 번도 못 맞힘')}</div>
-      ${items.length?`<div style="display:flex;gap:8px;margin-bottom:12px">
-        <button id="wk-top" class="btn bp" style="flex:1;padding:11px;font-size:13px;font-weight:800">▶ 낮은 순 ${Math.min(20,items.length)}문제 풀기</button>
-        ${items.length>20?`<button id="wk-all" class="btn bgh" style="flex:1;padding:11px;font-size:13px">전체 ${items.length}문제 섞어 풀기</button>`:''}</div>
-      <div style="background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden">${rows}</div>`
-      :`<div style="text-align:center;padding:40px 10px;color:var(--t3);font-size:13px">${m===null?'아직 기록이 없어요. 문제를 풀면 문제별 정답률이 쌓여요.<br><span style="font-size:11px">(이 기능을 넣은 뒤부터 기록돼요)</span>':'조건에 맞는 문제가 없어요 👍'}</div>`}
+  const chip=(v,l)=>`<button class="wk-f" data-v="${v}" aria-pressed="${m===v}">${l}</button>`;
+  const rows=items.map((it,i)=>`<button class="wk-i li" data-i="${i}">
+    <span class="pct num ${toneOf(it.pct)}" style="min-width:54px">${it.pct}%</span>
+    <div style="flex:1;min-width:0"><div style="font-size:14px;line-height:1.55;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">${strip(it.q.question)}</div>
+    <div class="meta num" style="margin-top:3px">${it.q._from} · ${it.c}/${it.c+it.w} 정답 · 틀린 횟수 ${it.w}</div></div></button>`).join('');
+  return`<div style="min-height:100dvh">
+    <div class="bar"><div class="bar-in" style="max-width:820px">
+      <button id="wk-back" class="ib" title="홈으로" aria-label="홈으로">${I('back','ico-s')}</button>
+      <div class="bar-t">자주 틀리는 문제</div>${themeBtn()}</div></div>
+    <div class="page" style="padding-top:18px;padding-bottom:40px">
+      <p class="meta" style="font-size:13.5px;margin-bottom:14px">한 번이라도 틀린 문제를 <b style="color:var(--t)">내 정답률이 낮은 순</b>으로 보여줘요. 맞힐수록 정답률이 올라가 아래로 내려가요.</p>
+      <div class="seg" style="margin-bottom:14px">${chip(null,'틀린 적 있는 전체')}${chip(50,'정답률 50% 이하')}${chip(0,'한 번도 못 맞힘')}</div>
+      ${items.length?`<div style="display:flex;gap:8px;margin-bottom:14px">
+        <button id="wk-top" class="btn bp" style="flex:1">${I('play','ico-s',1)} 낮은 순 ${Math.min(20,items.length)}문제 풀기</button>
+        ${items.length>20?`<button id="wk-all" class="btn bgh" style="flex:1">전체 ${items.length}문제 섞어 풀기</button>`:''}</div>
+      <div class="list">${rows}</div>`
+      :`<div class="callout c-ok" style="text-align:center;padding:28px 16px">${m===null?'아직 기록이 없어요. 문제를 풀면 문제별 정답률이 쌓여요.':'조건에 맞는 문제가 없어요.'}</div>`}
     </div></div>`;
 }
 function startWeak(list,startAt,mix){
@@ -738,96 +958,74 @@ function bindWeak(){
 }
 function homeHTML(){
   const quizzes=userQuizList(),history=uHist(),sessions=uSess(),wrongs=uWrongs(),stars=uStars();
-  // 항공 문제 전용 (토익 별표 제외)
-  const wrongCount=Object.keys(wrongs).length;
-  const starCount=Object.keys(stars).length;
-  const weakCount=weakKeys(null).length;
+  const wrongCount=Object.keys(wrongs).length,starCount=Object.keys(stars).length,weakCount=weakKeys(null).length;
+  const vocabQuizzes=quizzes.filter(q=>q.id==='__toeic'),avaQuizzes=quizzes.filter(q=>q.id!=='__toeic');
+  const has737=avaQuizzes.some(q=>q.id==='__737'),cs=has737?chStats():null;
+  const qst=uQStat();let tc=0,tw=0;Object.keys(qst).forEach(k=>{tc+=qst[k][0];tw+=qst[k][1]});const allPct=pctOf(tc,tw);
+  // 가장 최근에 풀던 세트 → 하단 고정 '이어서 풀기'
+  const titleOf=id=>is737Sub(id)?sub737Title(id):(userQuizMeta(id)||{}).title;
+  const recent=Object.keys(sessions).filter(id=>id!=='__737_MOCK'&&!id.startsWith('__w')&&!id.startsWith('__s')&&canAccess(id)&&titleOf(id)).sort((a,b)=>(sessions[b].date||0)-(sessions[a].date||0))[0];
+  let dock='';
+  if(recent){const ss=sessions[recent],n=is737Sub(recent)?sub737Q(recent).length:((userQuizMeta(recent)||{}).count||1),pr=Math.round((ss.checked||[]).length/n*100);
+    dock=`<div class="dock"><div class="dock-in"><button class="btn bp" data-resume="${recent}" style="flex:1;justify-content:space-between;padding:14px 16px"><span style="display:flex;align-items:center;gap:8px;min-width:0;flex:1">${I('play','ico-s',1)}<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">이어서 풀기 · ${titleOf(recent)}</span></span><span class="num" style="opacity:.85;flex-shrink:0">${pr}%</span></button></div></div>`}
+  else if(avaQuizzes.length)dock=`<div class="dock"><div class="dock-in"><button class="btn bp" data-start="${avaQuizzes[0].id}" style="flex:1;padding:14px 16px">${I('play','ico-s',1)} ${avaQuizzes[0].title} 풀기</button></div></div>`;
 
-  const vocabQuizzes=quizzes.filter(q=>q.id==='__toeic');
-  const avaQuizzes=quizzes.filter(q=>q.id!=='__toeic');
+  const vocabHTML=vocabQuizzes.map(q=>{const sN=Object.keys(uToeicStars()).length,tcSess=uToeicCardSess();
+    return`<div class="volb"><div class="vt">${q.title}</div><div class="meta num">${q.count}단어${sN?` · <span class="warn-t">별표 ${sN}</span>`:''}${tcSess?` · <span class="pri-t">진행 ${tcSess.cur}/${tcSess.deckOrder.length}</span>`:''}</div>
+      <div class="act">${tcSess?`<button class="btn bp" data-toeic-resume="1">${I('play','ico-s',1)} 이어서</button>`:''}
+        <button class="btn ${tcSess?'bgh':'bp'}" data-toeic-cards="all">${tcSess?I('redo','ico-s')+' 처음부터':I('cards','ico-s')+' 전체 카드'}</button>
+        ${sN?`<button class="btn btn-warn" data-toeic-stars="1">${I('star','ico-s',1)} 별표 ${sN}</button>`:''}</div></div>`}).join('');
 
-  // 단어장 섹션
-  const vocabHTML=vocabQuizzes.map((q,i)=>{
-    const starCount2=Object.keys(uToeicStars()).length;
-    const tcSess=uToeicCardSess();
-    const sessProg=tcSess?tcSess.cur:0;
-    return`<div class="fu" style="animation-delay:${i*.04}s;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden">
-      <div style="padding:14px 16px;display:flex;align-items:center;gap:12px">
-        <div style="width:44px;height:44px;border-radius:11px;background:rgba(245,183,49,.15);display:flex;align-items:center;justify-content:center;font-size:22px">📖</div>
-        <div style="flex:1;min-width:0">
-          <div style="font-weight:700;font-size:14px">${q.title}</div>
-          <div style="color:var(--t2);font-size:12px;margin-top:2px;display:flex;gap:8px;flex-wrap:wrap">
-            <span>${q.count}단어</span>${starCount2?`<span style="color:var(--warn)">⭐ ${starCount2}개 별표</span>`:''}${tcSess?`<span style="color:var(--pri)">진행 ${sessProg}/${tcSess.deckOrder.length}</span>`:''}
-          </div>
-        </div>
-      </div>
-      <div style="padding:0 12px 10px;display:flex;gap:6px;flex-wrap:wrap">
-        ${tcSess?`<button class="btn bgh" data-toeic-resume="1" style="flex:1;padding:8px 10px;font-size:12px;font-weight:700">▶ 이어서</button>`:''}
-        <button class="btn" data-toeic-cards="all" style="flex:1;padding:8px 10px;font-size:12px;font-weight:700;background:rgba(245,183,49,.12);color:var(--warn);border:1.5px solid var(--warn);border-radius:12px">${tcSess?'↺ 처음부터':'📖 전체'}</button>
-        ${starCount2?`<button class="btn" data-toeic-stars="1" style="flex:1;padding:8px 10px;font-size:12px;font-weight:700;background:rgba(245,183,49,.25);color:var(--warn);border:1.5px solid var(--warn);border-radius:12px">⭐ 별표 (${starCount2})</button>`:''}
-      </div></div>`;
-  }).join('');
+  const volHTML=q=>{const sess=sessions[q.id],prog=sess?Math.round((sess.checked||[]).length/q.count*100):0;
+    const past=history.filter(h=>h.quizId===q.id);const best=past.length?Math.max(...past.map(h=>Math.round(h.correct/h.total*100))):null;
+    return`<section class="volb"><div class="vt">${q.title}</div>
+      <div class="meta num">${q.count}문제${best!==null?` · <span class="ok-t">최고 ${best}%</span>`:''}${sess?` · <span class="pri-t">전체 진행 ${prog}%</span>`:''}</div>
+      ${sess?`<div class="prog"><i style="width:${prog}%"></i></div>`:''}
+      <div class="act">
+        ${sess&&recent!==q.id?`<button class="btn bgh" data-resume="${q.id}">${I('play','ico-s',1)} 이어서</button>`:''}
+        <button class="btn bgh" data-start="${q.id}">${sess?I('redo','ico-s')+' 처음부터':I('play','ico-s',1)+' 전체 풀기'}</button>
+        <button class="btn btn-warn" data-cards="${q.id}">${I('cards','ico-s')} 카드</button></div>
+      ${q.id==='__737'?`<div class="spread"><div>${ch737HTML(sessions,history,cs)}</div><div>${mockHomeHTML(sessions,history)}</div></div>`:''}</section>`};
+  const listHTML=avaQuizzes.length?avaQuizzes.map(volHTML).join(''):'<div class="callout caution" style="margin-top:14px">아직 열린 문제집이 없어요. 관리자에게 권한을 요청하세요.</div>';
 
-  // 항공 문제 섹션
-  const listHTML=avaQuizzes.length?avaQuizzes.map((q,i)=>{
-    const sess=sessions[q.id],prog=sess?Math.round((sess.checked||[]).length/q.count*100):0;
-    const past=history.filter(h=>h.quizId===q.id);
-    const best=past.length?Math.max(...past.map(h=>Math.round(h.correct/h.total*100))):null;
-    return`<div class="fu" style="animation-delay:${i*.04}s;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden">
-      <div style="padding:14px 16px;display:flex;align-items:center;gap:12px">
-        <div style="width:44px;height:44px;border-radius:11px;background:var(--prim);display:flex;align-items:center;justify-content:center;font-size:20px">✈️</div>
-        <div style="flex:1;min-width:0"><div style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${q.title}</div>
-        <div style="color:var(--t2);font-size:12px;margin-top:2px;display:flex;gap:8px;flex-wrap:wrap"><span>${q.count}문제</span>${best!==null?`<span style="color:var(--ok)">최고${best}%</span>`:''}${sess?`<span style="color:var(--warn)">진행${prog}%</span>`:''}</div></div></div>
-      <div style="padding:0 12px 10px;display:flex;gap:6px;flex-wrap:wrap">
-        ${sess?`<button class="btn bgh" data-resume="${q.id}" style="padding:7px 12px;font-size:11px;flex:1">▶ 이어서</button>`:''}
-        <button class="btn bgh" data-start="${q.id}" style="padding:7px 12px;font-size:11px;flex:1">${sess?'↺ 처음부터':'▶ 시작'}</button>
-        <button class="btn bgh" data-cards="${q.id}" style="padding:7px 12px;font-size:11px;background:var(--warnm);border-color:var(--warn);color:var(--warn)">📇 카드</button>
-      </div>${q.id==='__737'?mockHomeHTML(sessions,history)+ch737HTML(sessions,history):''}</div>`;
-  }).join(''):'<div style="text-align:center;padding:40px;color:var(--t3)">문제집 없음</div>';
+  const histHTML=history.length?`<div>${history.slice(0,30).map(h=>{
+    const dt=new Date(h.date),ds=`${dt.getMonth()+1}/${dt.getDate()} ${dt.getHours()}:${String(dt.getMinutes()).padStart(2,'0')}`,p=Math.round(h.correct/h.total*100);
+    return`<div class="hrow"><span class="pct num ${toneOf(p)}">${p}%</span><div style="min-width:0"><div style="font-weight:700;font-size:14px">${h.quizTitle||''}</div>
+      <div class="meta num">${h.correct}/${h.total} · ${fmt(h.time)} · ${ds}</div></div></div>`}).join('')}</div>`
+    :'<div class="meta" style="padding:36px 0;text-align:center">아직 기록이 없어요. 문제집을 끝까지 풀면 여기에 쌓여요.</div>';
 
-  // Special collections
-  const specialHTML=`<div style="display:flex;gap:8px;margin-bottom:16px">
-    <button id="btn-wrongs" class="btn bgh" style="flex:1;padding:12px;font-size:13px;flex-direction:column;gap:4px;border:1.5px solid ${wrongCount?'var(--bad)':'var(--bd)'}">
-      <span style="font-size:20px">❌</span><span style="color:var(--bad);font-weight:800">${wrongCount}</span><span style="font-size:11px">오답 노트</span></button>
-    <button id="btn-stars" class="btn bgh" style="flex:1;padding:12px;font-size:13px;flex-direction:column;gap:4px;border:1.5px solid ${starCount?'var(--warn)':'var(--bd)'}">
-      <span style="font-size:20px">⭐</span><span style="color:var(--warn);font-weight:800">${starCount}</span><span style="font-size:11px">별표 모음</span></button>
-    <button id="btn-weak" class="btn bgh" style="flex:1;padding:12px;font-size:13px;flex-direction:column;gap:4px;border:1.5px solid ${weakCount?'var(--pri)':'var(--bd)'}">
-      <span style="font-size:20px">📉</span><span style="color:var(--pri);font-weight:800">${weakCount}</span><span style="font-size:11px">자주 틀리는 문제</span></button></div>`;
+  const rail=has737?`<nav class="rail" aria-label="챕터 바로가기">${C737.map((c,k)=>{const x=cs[c[0]]||{c:0,w:0},p=pctOf(x.c,x.w);
+    return`<a href="#ch-${c[0]}" class="${toneOf(p)}" title="${k+1}. ${c[1]}${p!=null?' · 정답률 '+p+'%':' · 아직 안 풂'}" onclick="S.homeTab='list';document.getElementById('hl').style.display='block';document.getElementById('hh').style.display='none'"><b>${k+1}</b><span>${c[1].replace(/\(.*\)/,'')}</span></a>`}).join('')}</nav>`:'';
 
-  const histHTML=history.length?history.slice(0,30).map((h,i)=>{
-    const d=new Date(h.date),ds=`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;
-    const pct=Math.round(h.correct/h.total*100);let gc='var(--ok)';if(pct<60)gc='var(--bad)';else if(pct<80)gc='var(--warn)';
-    return`<div class="fu" style="animation-delay:${i*.03}s;display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card);border:1px solid var(--bd);border-radius:12px">
-      <div style="width:40px;height:40px;border-radius:50%;border:3px solid ${gc};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:${gc}">${pct}%</div>
-      <div style="flex:1;min-width:0"><div style="font-weight:700;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${h.quizTitle||''}</div>
-      <div style="color:var(--t2);font-size:11px;margin-top:2px">${h.correct}/${h.total} · ${fmt(h.time)} · ${ds}</div></div></div>`;
-  }).join(''):'<div style="text-align:center;padding:40px;color:var(--t3)">기록 없음</div>';
+  const lk=(id,n,label,cls)=>`<button id="${id}" class="lk"><b class="num ${n?cls:''}">${n}</b> ${label}</button>`;
+  const review=`<div class="callout ${wrongCount?'caution':''}" style="${wrongCount?'':'border-color:var(--bd2)'}">${wrongCount?`<b>CAUTION</b>오답 노트에 <b class="num">${wrongCount}</b>문제가 남아 있어요.`:'<b style="color:var(--prit)">NOTE</b>복습할 문제를 모아 둔 곳이에요.'}
+      <div class="lks">${lk('btn-wrongs',wrongCount,'오답 노트','bad-t')}${lk('btn-weak',weakCount,'자주 틀리는 문제','warn-t')}${lk('btn-stars',starCount,'별표 모음','warn-t')}</div></div>`;
 
-  return`<div style="min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px"><div style="width:100%;max-width:560px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
-      <div><div style="font-size:13px;color:var(--t2)">환영합니다</div><div style="font-size:20px;font-weight:900">${currentUser}님 ✈️</div></div>
-      <button id="logout" class="btn bgh" style="padding:8px 14px;font-size:12px">로그아웃</button></div>
-    <div id="pw-change" style="display:none;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:16px">
-      <div style="font-weight:800;font-size:14px;margin-bottom:12px">🔒 비밀번호 변경</div>
+  return`<div class="${has737?'manual':'manual solo'}"><div class="page fu">
+    <div class="run"><span>ATP CBT · Study Manual</span><span>${currentUser}</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 0 14px">
+      <div style="min-width:0"><h1 class="h1">${currentUser}님 학습 현황</h1>
+        <div class="meta num" style="margin-top:6px">${allPct!=null?`누적 정답률 <b style="color:var(--t)">${allPct}%</b> · 푼 횟수 ${tc+tw}`:'아직 푼 문제가 없어요'}</div></div>
+      <div style="display:flex;gap:6px;flex-shrink:0">${themeBtn()}
+        <button id="btn-chpw" class="ib" title="비밀번호 변경" aria-label="비밀번호 변경">${I('lock')}</button>
+        <button id="logout" class="ib" title="로그아웃" aria-label="로그아웃">${I('out')}</button></div></div>
+    <div id="pw-change" style="display:none;border:1px solid var(--bd2);border-radius:var(--rs);padding:16px;margin-bottom:16px">
+      <div style="font-weight:900;font-size:14px;margin-bottom:12px;display:flex;align-items:center;gap:6px">${I('lock','ico-s')} 비밀번호 변경</div>
       <div style="display:flex;flex-direction:column;gap:8px">
-        <input id="pw-cur" class="inp" type="password" placeholder="현재 비밀번호">
-        <input id="pw-new" class="inp" type="password" placeholder="새 비밀번호">
-        <input id="pw-confirm" class="inp" type="password" placeholder="새 비밀번호 확인">
+        <input id="pw-cur" class="inp" type="password" placeholder="현재 비밀번호" autocomplete="current-password">
+        <input id="pw-new" class="inp" type="password" placeholder="새 비밀번호" autocomplete="new-password">
+        <input id="pw-confirm" class="inp" type="password" placeholder="새 비밀번호 확인" autocomplete="new-password">
         <div id="pw-err" class="err"></div>
-        <div style="display:flex;gap:8px"><button id="pw-cancel" class="btn bgh" style="flex:1;font-size:13px">취소</button><button id="pw-save" class="btn bp" style="flex:1;font-size:13px">변경</button></div>
-      </div></div>
-    <div style="display:flex;gap:8px;margin-bottom:16px">
-      <button id="btn-chpw" class="btn bgh" style="flex:1;padding:10px;font-size:12px">🔒 비밀번호 변경</button></div>
-    <button id="btn-search" class="btn bgh" style="width:100%;padding:13px;font-size:14px;font-weight:800;margin-bottom:10px;border:1.5px solid var(--pri);color:var(--pri);background:var(--prim)">🔍 족보 검색 <span style="font-weight:400;font-size:11px;color:var(--t2)">단어·구문으로 문제와 정답 찾기</span></button>
-    ${limHomeHTML()}
-    ${specialHTML}
-    ${vocabHTML?`<div style="margin-bottom:8px;font-size:12px;font-weight:700;color:var(--warn);letter-spacing:.05em">📖 단어장</div><div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">${vocabHTML}</div>`:''}
-    <div style="margin-bottom:8px;font-size:12px;font-weight:700;color:var(--t3);letter-spacing:.05em">✈️ 항공 문제</div>
-    <div class="tabs" style="margin-bottom:16px"><div class="tab ${S.homeTab==='list'?'on':''}" data-ht="list">📚 문제집</div><div class="tab ${S.homeTab==='history'?'on':''}" data-ht="history">📊 기록</div></div>
-    <div id="hl" style="display:${S.homeTab==='list'?'flex':'none'};flex-direction:column;gap:8px;margin-bottom:16px">${listHTML}</div>
-    <div id="hh" style="display:${S.homeTab==='history'?'flex':'none'};flex-direction:column;gap:8px;margin-bottom:16px">${histHTML}</div>
-    ${S.homeTab==='history'&&history.length?'<button id="clrh" class="btn bgh" style="width:100%;padding:10px;font-size:12px;color:var(--bad)">🗑 기록 삭제</button>':''}
-  </div></div>`;
+        <div style="display:flex;gap:8px"><button id="pw-cancel" class="btn bgh" style="flex:1">취소</button><button id="pw-save" class="btn bp" style="flex:1">변경</button></div></div></div>
+    ${review}
+    <div class="tools"><button id="btn-search" class="tool"><span class="tool-i">${I('search')}</span><span class="tool-t"><b>족보 검색</b><span class="meta">단어·구문으로 문제와 정답 찾기</span></span>${I('cr','ico-s')}</button>${limHomeHTML()}</div>
+    <div class="sec"><div class="sec-hd"><span class="h2">문제집</span>
+      <div class="tabs" role="tablist"><button role="tab" aria-selected="${S.homeTab==='list'}" class="tab ${S.homeTab==='list'?'on':''}" data-ht="list">${I('list','ico-s')} 목록</button><button role="tab" aria-selected="${S.homeTab==='history'}" class="tab ${S.homeTab==='history'?'on':''}" data-ht="history">${I('chart','ico-s')} 기록</button></div></div>
+      <div id="hl" style="display:${S.homeTab==='list'?'block':'none'}">${listHTML}</div>
+      <div id="hh" style="display:${S.homeTab==='history'?'block':'none'}">${histHTML}
+        ${history.length?`<button id="clrh" class="btn bgh" style="width:100%;margin-top:14px;color:var(--bad)">${I('trash','ico-s')} 기록 삭제</button>`:''}</div></div>
+    ${vocabHTML?`<div class="sec"><div class="sec-hd"><span class="h2">단어장</span></div>${vocabHTML}</div>`:''}
+  ${dock}</div>${rail}</div>`;
 }
 function bindHome(){
   $$('[data-ht]').forEach(t=>{t.onclick=()=>{S.homeTab=t.dataset.ht;R()}});
@@ -1014,71 +1212,57 @@ function quizHTML(){
   const correct=[...S.checked].filter(i=>S.answers[i]===S.quiz.questions[i].answer).length;
   const isChecked=S.checked.has(S.cur);
   const isStarred=q._qid?!!uStars()[q._qid+'_'+q._oidx]:false;
-
   const isSA=!q.options.length;
+  const chK=q._qid==='__737'&&q.ch?C737.findIndex(x=>x[0]===q.ch):-1;
   let saHTML='';
   if(isSA){const shown=isChecked||(S.saShow===S.cur);
-    saHTML=shown?`<div style="padding:14px 16px;border-radius:var(--r);background:var(--okm);border:1.5px solid var(--ok)"><div style="font-size:11px;font-weight:800;color:var(--ok);margin-bottom:4px">정답</div><div style="font-size:15px;font-weight:700;line-height:1.7;color:var(--ok)">${q.answerText}</div></div>
-      ${isChecked?'':`<div style="display:flex;gap:8px;margin-top:10px"><button id="sa-ok" class="btn bg" style="flex:1;font-size:14px">⭕ 맞혔어요</button><button id="sa-ng" class="btn bgh" style="flex:1;font-size:14px;border-color:var(--bad);color:var(--bad)">❌ 틀렸어요</button></div>`}`
-      :`<div style="padding:12px 14px;border-radius:var(--r);border:1.5px dashed var(--bd);color:var(--t2);font-size:13px;line-height:1.7;margin-bottom:10px">✍️ 주관식 문제 (원래 문제은행에 보기 없이 답만 있는 문제)<br>답을 떠올린 뒤 정답을 확인하고 스스로 채점하세요.</div><button id="sa-show" class="btn bp" style="width:100%;font-size:14px">👀 정답 보기</button>`;}
+    saHTML=shown?`<div class="callout c-ok"><b>정답</b><div style="font-size:16px;font-weight:700;line-height:1.7;margin-top:4px">${q.answerText}</div></div>
+      ${isChecked?'':`<div style="display:flex;gap:8px;margin-top:10px"><button id="sa-ok" class="btn bg" style="flex:1">${I('check','ico-s')} 맞혔어요</button><button id="sa-ng" class="btn bgh" style="flex:1;color:var(--bad)">${I('x','ico-s')} 틀렸어요</button></div>`}`
+      :`<div class="callout" style="border-style:dashed;border-color:var(--bd2);color:var(--t2);margin-bottom:10px"><b style="color:var(--prit)">주관식</b>원래 문제은행에 보기 없이 답만 있는 문제예요. 답을 떠올린 뒤 정답을 확인하고 스스로 채점하세요.</div><button id="sa-show" class="btn bp" style="width:100%">정답 보기</button>`;}
   const optsHTML=isSA?saHTML:q.options.map((opt,idx)=>{
-    const sel=S.answers[S.cur]===idx;let st='',ibg='var(--raised)',ic='var(--t3)',icon=String.fromCharCode(9312+idx);
-    if(isChecked){if(idx===q.answer){st='border-color:var(--ok);background:var(--okm);color:var(--ok)';ibg='var(--ok)';ic='#fff';icon='✓'}
-    else if(sel&&idx!==q.answer){st='border-color:var(--bad);background:var(--badm);color:var(--bad)';ibg='var(--bad)';ic='#fff';icon='✗'}}
-    else if(sel){st='border-color:var(--pri);background:var(--prim);color:var(--pri)';ibg='var(--pri)';ic='#fff'}
-    return`<button class="ob" data-i="${idx}" style="display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:var(--r);background:var(--card);border:1.5px solid var(--bd);text-align:left;font-size:15px;line-height:1.7;touch-action:manipulation;font-weight:${sel?600:400};${st}${isChecked?';pointer-events:none':''}"><div style="min-width:32px;height:32px;border-radius:9px;background:${ibg};color:${ic};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0">${icon}</div><span style="flex:1">${opt}</span></button>`;
+    const sel=S.answers[S.cur]===idx;let cls='',mark=String(idx+1);
+    if(isChecked){if(idx===q.answer){cls=' is-ok';mark=I('check','ico-s')}else if(sel){cls=' is-bad';mark=I('x','ico-s')}else cls=' is-dim'}
+    else if(sel)cls=' is-sel';
+    return`<button class="ob opt${cls}" data-i="${idx}" ${isChecked?'aria-disabled="true" tabindex="-1"':''}><span class="opt-n">${mark}</span><span class="opt-t">${opt}</span></button>`;
   }).join('');
-
   let badge='',exp='';
   if(isChecked||(isSA&&S.saShow===S.cur)){
-    if(isChecked)badge=S.answers[S.cur]===q.answer
-      ?'<div style="margin-top:14px;padding:12px;border-radius:12px;background:var(--okm);color:var(--ok);text-align:center;font-weight:800">✅ 정답!</div>'
-      :'<div style="margin-top:14px;padding:12px;border-radius:12px;background:var(--badm);color:var(--bad);text-align:center;font-weight:800">❌ 오답</div>';
-    if(isChecked){const v=uQStat()[q._qid+'_'+q._oidx];if(v&&v[0]+v[1]>0)badge+=`<div style="margin-top:6px;text-align:center;color:var(--t3);font-size:11px">이 문제 내 정답률 ${Math.round(v[0]/(v[0]+v[1])*100)}% (${v[0]}/${v[0]+v[1]})</div>`}
-    if(q.explanation)exp=`<div style="margin-top:14px;padding:14px 16px;background:var(--prim);border-radius:var(--r);border:1px solid var(--bda)"><div style="color:var(--pri);font-weight:800;font-size:12px;margin-bottom:6px">💡 해설</div><div style="font-size:14px;line-height:1.8;white-space:pre-wrap">${q.explanation}</div></div>`;
+    if(isChecked){const ok=S.answers[S.cur]===q.answer,v=uQStat()[q._qid+'_'+q._oidx];
+      const st=v&&v[0]+v[1]>0?`<span class="meta num vstat" style="margin-left:auto;font-weight:600">내 정답률 ${Math.round(v[0]/(v[0]+v[1])*100)}% (${v[0]}/${v[0]+v[1]})</span>`:'';
+      badge=`<div class="callout ${ok?'c-ok':'warning'} verdict"><b>${ok?'CORRECT':'WARNING'}</b><span>${ok?'정답':(isSA?'오답':`오답 · 정답은 ${q.answer+1}번`)}</span>${st}</div>`}
+    if(q.explanation)exp=`<section class="expl"><div class="expl-hd">해설</div><div class="expl-b">${q.explanation}</div></section>`;
   }
-  // Source info
-  let srcInfo='';if(q._from)srcInfo=`<div style="margin-top:8px;color:var(--t3);font-size:11px">출처: ${q._from}</div>`;
-
+  const srcInfo=q._from?`<div class="meta" style="margin-top:12px">출처: ${q._from}</div>`:'';
   const isLast=S.cur===total-1,allDone=S.checked.size===total;
   let bottomBtn;
-  if(isChecked&&!isLast)bottomBtn=`<button id="bnxt" class="btn bp" style="flex:1;font-size:13px">다음 문제 ▶</button>`;
-  else if(allDone)bottomBtn=`<button id="bfinish" class="btn bg" style="flex:1;font-size:13px">${S.mode==='mock'?'📊 결과 보기':'🏠 완료'} (${correct}/${total})</button>`;
-  else if(isChecked&&isLast)bottomBtn=`<button id="bfinish" class="btn bg" style="flex:1;font-size:13px">${S.mode==='mock'?'📊 결과 보기':'🏠 완료'} (${correct}/${S.checked.size})</button>`;
-  else bottomBtn=`<div style="flex:1;text-align:center;color:var(--t3);font-size:12px">${isSA?'정답 확인 후 채점하세요':'답을 선택하세요'}</div>`;
-
-  const navItems=S.quiz.questions.map((qi,i)=>{
-    const done=S.checked.has(i),ic2=i===S.cur;let bg='var(--card)',bc='var(--bd)',tc='var(--t3)';
-    if(done){if(S.answers[i]===qi.answer){bg='var(--okm)';bc='var(--ok)';tc='var(--ok)'}else{bg='var(--badm)';bc='var(--bad)';tc='var(--bad)'}}
-    else if(ic2){bg='var(--prim)';bc='var(--pri)';tc='var(--pri)'}
-    return`<button class="nq" data-g="${i}" style="aspect-ratio:1;border:2px solid ${bc};border-radius:8px;background:${bg};color:${tc};font-size:11px;font-weight:800">${i+1}</button>`;
-  }).join('');
-
+  if(isChecked&&!isLast)bottomBtn=`<button id="bnxt" class="btn bp" style="flex:1">다음 문제 ${I('cr','ico-s')}</button>`;
+  else if(allDone)bottomBtn=`<button id="bfinish" class="btn bg" style="flex:1">${S.mode==='mock'?'결과 보기':'완료'} <span class="num">(${correct}/${total})</span></button>`;
+  else if(isChecked&&isLast)bottomBtn=`<button id="bfinish" class="btn bg" style="flex:1">${S.mode==='mock'?'결과 보기':'완료'} <span class="num">(${correct}/${S.checked.size})</span></button>`;
+  else bottomBtn=`<div class="meta" style="flex:1;text-align:center;font-size:13px">${isSA?'정답 확인 후 채점하세요':'답을 선택하세요'}</div>`;
+  const navItems=S.quiz.questions.map((qi,i)=>{const done=S.checked.has(i);
+    return`<button class="nq num${done?(S.answers[i]===qi.answer?' n-ok':' n-bad'):''}${i===S.cur?' n-cur':''}" data-g="${i}" aria-label="${i+1}번 문제">${i+1}</button>`}).join('');
+  const back=S.mode==='examReview';
   return`<div style="min-height:100dvh;display:flex;flex-direction:column">
-    <div style="background:var(--sf);border-bottom:1px solid var(--bd);padding:0 14px;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)">
-      <div style="max-width:860px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:50px">
-        <div style="display:flex;align-items:center;gap:8px"><button id="bpause" style="width:30px;height:30px;border-radius:8px;background:var(--raised);display:flex;align-items:center;justify-content:center;font-size:13px;border:1px solid var(--bd)">⏸</button><span style="font-weight:700;font-size:12px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${S.quiz.title}</span></div>
-        <div style="display:flex;align-items:center;gap:10px"><span style="color:var(--ok);font-size:12px;font-weight:700">${correct}✓</span><span style="color:var(--bad);font-size:12px;font-weight:700">${S.checked.size-correct}✗</span>
-        <button id="bnav" style="background:var(--prim);border:1px solid var(--bd);border-radius:8px;padding:5px 10px;font-size:11px;font-weight:700;color:var(--pri)">${S.checked.size}/${total}</button></div></div>
-      <div style="height:3px;background:var(--bd)"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,var(--pri),var(--acc));transition:width .3s"></div></div></div>
-    <div id="nov" style="display:none;position:fixed;inset:0;top:54px;z-index:99;background:rgba(0,0,0,.6)">
-      <div style="max-width:500px;margin:0 auto;background:var(--sf);padding:16px;max-height:70dvh;overflow-y:auto;border:1px solid var(--bd);border-radius:0 0 16px 16px" onclick="event.stopPropagation()">
-        <div style="font-weight:800;margin-bottom:10px">문제 목록</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:5px">${navItems}</div></div></div>
-    <div style="flex:1;padding:20px 14px;max-width:860px;margin:0 auto;width:100%">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-        <span style="background:var(--prim);color:var(--pri);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:800">Q.${S.cur+1}/${total}</span>
-        <button id="bmk" style="font-size:22px;padding:4px">${isStarred?'⭐':'☆'}</button></div>
-      <div style="font-size:15px;font-weight:600;line-height:1.8;margin-bottom:22px;white-space:pre-wrap;word-break:keep-all">${q.question}</div>
-      <div style="display:flex;flex-direction:column;gap:8px">${optsHTML}</div>${badge}${exp}${srcInfo}</div>
-    <div style="background:var(--sf);border-top:1px solid var(--bd);padding:10px 14px;padding-bottom:max(10px,env(safe-area-inset-bottom));position:sticky;bottom:0;z-index:50">
-      <div style="max-width:860px;margin:0 auto;display:flex;gap:8px;align-items:center">
-        <button id="bpv" class="btn bgh" style="padding:10px 14px;font-size:13px" ${S.cur===0?'disabled':''}>◀</button>
-        ${bottomBtn}
-        <button id="bskip" class="btn bgh" style="padding:10px 14px;font-size:13px" ${isLast?'disabled':''}>▶</button>
-      </div></div></div>`;
+    <div class="bar"><div class="bar-in">
+      <button id="bpause" class="ib" title="${back?'홈으로':'일시정지'}" aria-label="${back?'홈으로':'일시정지'}">${I(back?'back':'pause','ico-s',!back)}</button>
+      <div class="bar-t">${S.quiz.title}</div>
+      <div class="cnt num"><span class="ok-t" title="맞힌 문제">${correct} 정답</span><span class="bad-t" title="틀린 문제">${S.checked.size-correct} 오답</span></div>
+      <button id="bnav" class="navb num" title="문제 목록">${S.checked.size}/${total}</button></div>
+      <div class="bar-prog"><i style="width:${pct}%"></i></div></div>
+    <div id="nov" class="ovl" style="display:none"><div class="ovl-in" onclick="event.stopPropagation()">
+      <div style="font-weight:800;margin-bottom:10px">문제 목록</div><div class="qgrid">${navItems}</div></div></div>
+    <div class="qwrap" style="flex:1;width:100%"><main>
+      <div class="qhd"><div><div class="qno num">${S.cur+1}<small>/ ${total}</small></div>${chK>=0?`<span class="qch">${chK+1}. ${C737[chK][1]}</span>`:''}</div>
+        <button id="bmk" class="ib" title="${isStarred?'별표 해제':'별표'} (S)" aria-label="${isStarred?'별표 해제':'별표'}" aria-pressed="${isStarred}" style="${isStarred?'color:var(--warn);border-color:var(--warn)':''}">${I('star','',isStarred)}</button></div>
+      <div class="qtext">${q.question}</div>
+      <div class="opts">${optsHTML}</div>${badge}${exp}${srcInfo}
+      <div class="kbd-hint">${isSA?'':`<kbd>1</kbd>–<kbd>${q.options.length}</kbd> 선택 · `}<kbd>←</kbd><kbd>→</kbd> 이동 · <kbd>Enter</kbd> 다음 · <kbd>S</kbd> 별표</div></main>
+      <aside class="qnav"><div style="font-weight:800;font-size:13px;margin-bottom:10px;display:flex;justify-content:space-between"><span>문제 목록</span><span class="meta num">${S.checked.size}/${total}</span></div><div class="qgrid">${navItems}</div></aside></div>
+    <div class="foot"><div class="foot-in">
+      <button id="bpv" class="btn bgh" aria-label="이전 문제" ${S.cur===0?'disabled':''}>${I('cl')}</button>
+      ${bottomBtn}
+      <button id="bskip" class="btn bgh" aria-label="다음 문제로 건너뛰기" ${isLast?'disabled':''}>${I('cr')}</button></div></div></div>`;
 }
-
 function bindQuiz(){
   $$('.ob').forEach(b=>{b.onclick=async()=>{
     if(S.checked.has(S.cur))return;
@@ -1124,7 +1308,7 @@ function bindQuiz(){
   const nav=$('#nov');$('#bnav').onclick=()=>{nav.style.display=nav.style.display==='none'?'block':'none'};nav.onclick=()=>{nav.style.display='none'};
   $$('.nq').forEach(b=>{b.onclick=e=>{e.stopPropagation();S.cur=+b.dataset.g;nav.style.display='none';R()}});
   $('#bpause').onclick=()=>{if(S.mode==='examReview'){resetS();S.screen='home';R();return}if(confirm('일시정지?')){saveSess();stopTimer();resetS();S.screen='home';R()}};
-  let tx=null;document.ontouchstart=e=>{tx=e.touches[0].clientX};document.ontouchend=e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60){if(d<0&&S.cur<S.quiz.questions.length-1){S.cur++;R()}else if(d>0&&S.cur>0){S.cur--;R()}}tx=null};
+  let tx=null;document.ontouchstart=e=>{tx=e.touches[0].clientX};document.ontouchend=e=>{if(tx===null)return;if(S.screen!=='quiz'||!S.quiz){tx=null;return}const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60){if(d<0&&S.cur<S.quiz.questions.length-1){S.cur++;R()}else if(d>0&&S.cur>0){S.cur--;R()}}tx=null};
 }
 
 // ═══ CARDS MODE ═══
@@ -1142,140 +1326,59 @@ function cardsHTML(){
   const deck=S.cardsDeck,total=deck.length,cur=S.cardsCur;
   const isVocab=S.cardsQuizId==='__toeic'||S.cardsQuizId==='__toeic_star';
   const knowN=S.cardsKnow.size,dontN=S.cardsDontKnow.size;
-  const stars=uStars();
   const toeicStars=uToeicStars();
-
-  // ── 완료 화면 ──
+  const wrap=(inner)=>`<div class="page" style="max-width:520px;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:12px;padding-top:28px;padding-bottom:28px">${inner}</div>`;
   if(cur>=total){
-    if(isVocab){
-      const starredKeys=Object.keys(toeicStars);
-      const sN=starredKeys.length;
-      return`<div style="min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;gap:20px">
-        <div style="font-size:64px;line-height:1">📖</div>
-        <div style="font-size:22px;font-weight:900;color:var(--warn)">${total}개 완료!</div>
-        <div style="background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:24px;width:100%;max-width:400px;text-align:center">
-          <div style="font-size:40px;font-weight:900;color:var(--warn)">⭐ ${sN}</div>
-          <div style="color:var(--t2);font-size:13px;margin-top:4px">별표 단어</div>
-        </div>
-        ${sN>0?`<button id="c-retry-star" class="btn bp" style="width:100%;max-width:400px;padding:14px">⭐ 별표 단어만 다시 (${sN}개)</button>`:''}
-        <button id="c-retry-all" class="btn bgh" style="width:100%;max-width:400px;padding:14px">↺ 전체 다시</button>
-        <button id="c-home" class="btn bgh" style="width:100%;max-width:400px;padding:14px">🏠 홈으로</button>
-      </div>`;
-    }
-    const pct=Math.round(knowN/total*100);
-    let msg,mc;
-    if(pct>=90){msg='완벽해요! 🎉';mc='var(--ok)'}
-    else if(pct>=70){msg='잘 하고 있어요! 👍';mc='var(--warn)'}
-    else{msg='한 번 더 해봐요 💪';mc='var(--bad)'}
-    return`<div style="min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;gap:20px">
-      <div style="font-size:64px;line-height:1">📇</div>
-      <div style="font-size:22px;font-weight:900;color:${mc}">${msg}</div>
-      <div style="background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:24px;width:100%;max-width:400px;display:flex;flex-direction:column;gap:14px">
-        <div style="text-align:center">
-          <div style="font-size:48px;font-weight:900;color:${mc}">${pct}%</div>
-          <div style="color:var(--t2);font-size:13px">알고 있어요</div>
-        </div>
-        <div style="display:flex;justify-content:center;gap:24px">
-          <div style="text-align:center"><div style="font-size:24px;font-weight:800;color:var(--ok)">${knowN}</div><div style="font-size:12px;color:var(--t2)">알아!</div></div>
-          <div style="text-align:center"><div style="font-size:24px;font-weight:800;color:var(--bad)">${dontN}</div><div style="font-size:12px;color:var(--t2)">몰라</div></div>
-        </div>
-      </div>
-      ${dontN>0?`<button id="c-retry-dont" class="btn bp" style="width:100%;max-width:400px;padding:14px">🔁 모르는 카드만 다시 (${dontN}장)</button>`:''}
-      <button id="c-retry-all" class="btn bgh" style="width:100%;max-width:400px;padding:14px">↺ 전체 다시</button>
-      <button id="c-home" class="btn bgh" style="width:100%;max-width:400px;padding:14px">🏠 홈으로</button>
-    </div>`;
-  }
-
-  const q=deck[cur];
-  const donePct=total>0?(cur/total*100):0;
-
-  // ── 토익 단어장 모드 ──
-  if(isVocab){
-    const starKey=String(q._oidx);
-    const isStarred=!!toeicStars[starKey];
-    return`<div style="min-height:100dvh;display:flex;flex-direction:column">
-      <div style="background:var(--sf);border-bottom:1px solid var(--bd);padding:0 16px;position:sticky;top:0;z-index:100">
-        <div style="max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:50px">
-          <button id="c-back" style="background:var(--raised);border:1px solid var(--bd);border-radius:8px;padding:5px 12px;font-size:12px;font-weight:700">← 홈</button>
-          <div style="text-align:center">
-            <div style="font-size:11px;color:var(--t2);font-weight:600">${S.cardsTitle}</div>
-            <div style="font-size:13px;font-weight:800">${cur+1} / ${total}</div>
-          </div>
-          <div style="font-size:12px;font-weight:700;color:var(--warn)">⭐ ${Object.keys(toeicStars).length}</div>
-        </div>
-        <div style="height:4px;background:var(--bd);border-radius:2px;overflow:hidden;margin-bottom:8px">
-          <div style="height:100%;width:${donePct}%;background:var(--pri);transition:width .3s;border-radius:2px"></div>
-        </div>
-      </div>
-      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 16px;max-width:560px;margin:0 auto;width:100%">
-        <div class="card-scene" id="card-scene">
-          <div class="card-obj ${S.cardsFlipped?'flipped':''}" id="card-obj" style="min-height:260px">
-            <div class="card-face card-front">
-              <div style="font-size:11px;font-weight:800;color:var(--pri);letter-spacing:.08em;margin-bottom:16px">WORD</div>
-              <div style="font-size:28px;font-weight:900;flex:1;display:flex;align-items:center;justify-content:center;letter-spacing:.03em">${q.question}</div>
-              <div style="text-align:center;color:var(--t3);font-size:12px;font-weight:600;margin-top:16px">👆 탭하여 뜻 확인</div>
-            </div>
-            <div class="card-face card-back">
-              <div style="font-size:11px;font-weight:800;color:var(--acc);letter-spacing:.08em;margin-bottom:16px">MEANING</div>
-              <div style="font-size:24px;font-weight:800;color:var(--ok);flex:1;display:flex;align-items:center;justify-content:center;text-align:center">${q.options[q.answer]}</div>
-              <div style="font-size:13px;color:var(--t3);text-align:center;margin-top:8px">${q.question}</div>
-            </div>
-          </div>
-        </div>
-        <div style="display:flex;gap:10px;margin-top:20px;opacity:${S.cardsFlipped?1:0};pointer-events:${S.cardsFlipped?'auto':'none'};transition:opacity .2s">
-          <button id="c-star" class="btn" style="flex:1;padding:14px;font-size:15px;font-weight:800;background:${isStarred?'rgba(245,183,49,.25)':'var(--warnm)'};color:var(--warn);border:1.5px solid var(--warn);border-radius:16px">${isStarred?'★ 별표됨':'☆ 별표'}</button>
-          <button id="c-next" class="btn" style="flex:1;padding:14px;font-size:15px;font-weight:800;background:var(--prim);color:var(--pri);border:1.5px solid var(--bda);border-radius:16px">다음 →</button>
-        </div>
-      </div>
-    </div>`;
-  }
-
-  // ── 항공 퀴즈 카드 모드 ──
-  const knowPct=total>0?knowN/total*100:0;
-  const dontPct=total>0?dontN/total*100:0;
-  return`<div style="min-height:100dvh;display:flex;flex-direction:column">
-    <div style="background:var(--sf);border-bottom:1px solid var(--bd);padding:0 16px;position:sticky;top:0;z-index:100">
-      <div style="max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:50px">
-        <button id="c-back" style="background:var(--raised);border:1px solid var(--bd);border-radius:8px;padding:5px 12px;font-size:12px;font-weight:700">← 홈</button>
-        <div style="text-align:center">
-          <div style="font-size:11px;color:var(--t2);font-weight:600">${S.cardsTitle}</div>
-          <div style="font-size:13px;font-weight:800">${cur+1} / ${total}</div>
-        </div>
-        <div style="display:flex;gap:6px;font-size:11px;font-weight:700">
-          <span style="color:var(--ok)">✓${knowN}</span>
-          <span style="color:var(--bad)">✗${dontN}</span>
-        </div>
-      </div>
-      <div style="height:6px;background:var(--bd);border-radius:3px;overflow:hidden;margin-bottom:8px">
-        <div style="height:100%;display:flex;border-radius:3px;overflow:hidden">
-          <div style="width:${knowPct}%;background:var(--ok);transition:width .3s"></div>
-          <div style="width:${dontPct}%;background:var(--bad);transition:width .3s"></div>
-        </div>
-      </div>
-    </div>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 16px;max-width:560px;margin:0 auto;width:100%">
-      <div class="card-scene" id="card-scene">
-        <div class="card-obj ${S.cardsFlipped?'flipped':''}" id="card-obj" style="min-height:${q.explanation?'300px':'260px'}">
-          <div class="card-face card-front">
-            <div style="font-size:10px;font-weight:800;color:var(--pri);letter-spacing:.08em;margin-bottom:12px;text-transform:uppercase">문제</div>
-            <div style="font-size:16px;font-weight:600;line-height:1.8;flex:1;display:flex;align-items:center;word-break:keep-all">${q.question}</div>
-            <div style="margin-top:16px;text-align:center;color:var(--t3);font-size:12px;font-weight:600">👆 탭하여 정답 확인</div>
-          </div>
-          <div class="card-face card-back">
-            <div style="font-size:10px;font-weight:800;color:var(--acc);letter-spacing:.08em;margin-bottom:12px">정답</div>
-            <div style="font-size:17px;font-weight:800;color:var(--ok);line-height:1.6;margin-bottom:${q.explanation?'14px':'0'}">${q.answerText||q.options[q.answer]}</div>
-            ${q.explanation?`<div style="font-size:12px;color:var(--t2);line-height:1.7;border-top:1px solid var(--bd);padding-top:12px;max-height:220px;overflow-y:auto;white-space:pre-wrap;text-align:left">${q.explanation}</div>`:''}
-          </div>
-        </div>
-      </div>
-      <div style="display:flex;gap:10px;margin-top:20px;opacity:${S.cardsFlipped?1:0};pointer-events:${S.cardsFlipped?'auto':'none'};transition:opacity .2s">
-        <button id="c-dontknow" class="btn" style="flex:1;padding:14px;font-size:15px;font-weight:800;background:var(--badm);color:var(--bad);border:1.5px solid var(--bad);border-radius:16px">😅 몰라</button>
-        <button id="c-know" class="btn" style="flex:1;padding:14px;font-size:15px;font-weight:800;background:var(--okm);color:var(--ok);border:1.5px solid var(--ok);border-radius:16px">✅ 알아!</button>
-      </div>
-    </div>
-  </div>`;
+    if(isVocab){const sN=Object.keys(toeicStars).length;
+      return wrap(`<div class="run"><span>Vocabulary · Done</span><span class="num">${total}</span></div>
+        <div class="callout c-ok" style="padding:22px 20px;margin:10px 0"><b>COMPLETE</b><span class="num">${total}개 단어를 다 봤어요. 별표 단어 ${sN}개.</span></div>
+        ${sN>0?`<button id="c-retry-star" class="btn bp">${I('star','ico-s',1)} 별표 단어만 다시 (${sN}개)</button>`:''}
+        <button id="c-retry-all" class="btn bgh">${I('redo','ico-s')} 전체 다시</button>
+        <button id="c-home" class="btn bgh">${I('back','ico-s')} 홈으로</button>`)}
+    const pct=Math.round(knowN/total*100),tn=pct>=90?'ok':pct>=70?'warn':'bad';
+    return wrap(`<div class="run"><span>Flash Cards · Done</span><span class="num">${total}장</span></div>
+      <div style="display:flex;align-items:center;gap:20px;padding:22px 2px">
+        <div class="num" style="font-size:56px;font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--${tn==='ok'?'ok':tn==='warn'?'warn':'bad'})">${pct}%</div>
+        <div><div style="font-weight:900;font-size:16px">${pct>=90?'거의 다 알고 있어요':pct>=70?'잘 하고 있어요':'한 번 더 돌려봐요'}</div>
+        <div class="meta num" style="margin-top:4px"><span class="ok-t">알아 ${knowN}</span> · <span class="bad-t">몰라 ${dontN}</span></div></div></div>
+      ${dontN>0?`<button id="c-retry-dont" class="btn bp">${I('redo','ico-s')} 모르는 카드만 다시 (${dontN}장)</button>`:''}
+      <button id="c-retry-all" class="btn bgh">${I('redo','ico-s')} 전체 다시</button>
+      <button id="c-home" class="btn bgh">${I('back','ico-s')} 홈으로</button>`)}
+  const q=deck[cur],donePct=total>0?(cur/total*100):0;
+  const head=(right,progHTML)=>`<div class="bar"><div class="bar-in" style="max-width:600px">
+      <button id="c-back" class="btn bgh" style="padding:9px 12px;font-size:13px">${I('back','ico-s')} 홈</button>
+      <div class="bar-t" style="text-align:center"><div class="meta" style="font-weight:700;overflow:hidden;text-overflow:ellipsis">${S.cardsTitle}</div><div class="num" style="font-size:14px;font-weight:900">${cur+1} / ${total}</div></div>
+      ${right}</div>${progHTML}</div>`;
+  if(isVocab){const isStarred=!!toeicStars[String(q._oidx)];
+    return`<div style="min-height:100dvh;display:flex;flex-direction:column">${head(`<span class="num warn-t" style="font-size:13px;font-weight:800;display:flex;align-items:center;gap:4px">${I('star','ico-s',1)} ${Object.keys(toeicStars).length}</span>`,`<div class="bar-prog"><i style="width:${donePct}%"></i></div>`)}
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 16px;max-width:600px;margin:0 auto;width:100%">
+        <div class="card-scene" id="card-scene"><div class="card-obj ${S.cardsFlipped?'flipped':''}" id="card-obj" style="min-height:260px">
+          <div class="card-face card-front"><div class="face-l">WORD</div>
+            <div style="font-size:30px;font-weight:900;flex:1;display:flex;align-items:center;justify-content:center;letter-spacing:-.01em">${q.question}</div>
+            <div class="meta" style="text-align:center;margin-top:14px">탭하여 뜻 확인</div></div>
+          <div class="card-face card-back"><div class="face-l">MEANING</div>
+            <div style="font-size:24px;font-weight:900;color:var(--ok);flex:1;display:flex;align-items:center;justify-content:center;text-align:center">${q.options[q.answer]}</div>
+            <div class="meta" style="text-align:center;margin-top:8px">${q.question}</div></div></div></div>
+        <div style="display:flex;gap:8px;margin-top:18px;opacity:${S.cardsFlipped?1:0};pointer-events:${S.cardsFlipped?'auto':'none'};transition:opacity .2s">
+          <button id="c-star" class="btn btn-warn" style="flex:1;padding:15px;${isStarred?'background:var(--warnm);border-color:var(--warn)':''}">${I('star','ico-s',isStarred)} ${isStarred?'별표됨':'별표'}</button>
+          <button id="c-next" class="btn bp" style="flex:1;padding:15px">다음 ${I('cr','ico-s')}</button></div>
+        <div class="kbd-hint"><kbd>Space</kbd> 뒤집기 · <kbd>←</kbd> 별표 · <kbd>→</kbd> 다음</div></div></div>`}
+  const knowPct=total>0?knowN/total*100:0,dontPct=total>0?dontN/total*100:0;
+  const chK=q.ch?C737.findIndex(x=>x[0]===q.ch):-1;
+  return`<div style="min-height:100dvh;display:flex;flex-direction:column">${head(`<div class="cnt num" style="gap:10px"><span class="ok-t" title="알아" style="display:flex;align-items:center;gap:3px">${I('check','ico-s')}${knowN}</span><span class="bad-t" title="몰라" style="display:flex;align-items:center;gap:3px">${I('x','ico-s')}${dontN}</span></div>`,`<div class="bar-prog" style="display:flex"><i style="width:${knowPct}%;background:var(--ok)"></i><i style="width:${dontPct}%;background:var(--bad)"></i></div>`)}
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 16px;max-width:600px;margin:0 auto;width:100%">
+      <div class="card-scene" id="card-scene"><div class="card-obj ${S.cardsFlipped?'flipped':''}" id="card-obj" style="min-height:${q.explanation?'320px':'270px'}">
+        <div class="card-face card-front"><div class="face-l">문제${chK>=0?` · ${chK+1}. ${C737[chK][1]}`:''}</div>
+          <div style="font-size:17px;font-weight:700;line-height:1.75;flex:1;display:flex;align-items:center;word-break:keep-all">${q.question}</div>
+          <div class="meta" style="margin-top:14px;text-align:center">탭하여 정답 확인</div></div>
+        <div class="card-face card-back"><div class="face-l">정답</div>
+          <div style="font-size:17px;font-weight:900;color:var(--ok);line-height:1.6;margin-bottom:${q.explanation?'12px':'0'}">${q.answerText||q.options[q.answer]}</div>
+          ${q.explanation?`<div style="font-size:13px;color:var(--t2);line-height:1.75;border-top:1px solid var(--bd);padding-top:12px;max-height:220px;overflow-y:auto;white-space:pre-wrap;text-align:left">${q.explanation}</div>`:''}</div></div></div>
+      <div style="display:flex;gap:8px;margin-top:18px;opacity:${S.cardsFlipped?1:0};pointer-events:${S.cardsFlipped?'auto':'none'};transition:opacity .2s">
+        <button id="c-dontknow" class="btn bgh" style="flex:1;padding:15px;color:var(--bad);border-color:var(--bad)">${I('cl','ico-s')} 몰라</button>
+        <button id="c-know" class="btn bg" style="flex:1;padding:15px">알아 ${I('cr','ico-s')}</button></div>
+      <div class="kbd-hint"><kbd>Space</kbd> 뒤집기 · <kbd>←</kbd> 몰라 · <kbd>→</kbd> 알아</div></div></div>`;
 }
-
 function flipCard(){
   S.cardsFlipped=!S.cardsFlipped;
   const obj=document.getElementById('card-obj');
@@ -1714,10 +1817,8 @@ document.addEventListener('keydown',e=>{
   else if(L.shown&&['1','2','3'].includes(e.key)){const b=$(`[data-g="${+e.key-1}"]`);if(b)b.click()}
 });
 function limHomeHTML(){
-  const all=LIM.map(c=>({...c,_k:limKey(c)})),s=limStats(all);
-  return`<button id="btn-lim" class="btn bgh fu" style="width:100%;justify-content:flex-start;padding:14px 16px;margin-bottom:16px;border:1.5px solid var(--warn);background:var(--warnm);gap:12px">
-    <span style="font-size:22px">📕</span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800;font-size:14px;color:var(--t)">POM 4장 Limitations 구술 암기</span>
-    <span style="display:block;font-size:11px;font-weight:500;color:var(--t2);margin-top:2px">${LIM.length}장 · 오늘 복습 ${s.due+Math.min(s.nw,20)}장 · 외운 카드 ${s.known}장</span></span><span style="color:var(--warn);font-weight:800">›</span></button>`;
+  const all=LIM.map(c=>({...c,_k:limKey(c)})),s=limStats(all),due=s.due+Math.min(s.nw,20);
+  return`<button id="btn-lim" class="tool"><span class="tool-i" style="color:var(--warn)">${I('book')}</span><span class="tool-t"><b>POM 4장 Limitations 구술 암기</b><span class="meta num">${LIM.length}장 · 오늘 복습 <b class="${due?'warn-t':''}">${due}</b>장 · 외운 카드 ${s.known}장</span></span>${I('cr','ico-s')}</button>`;
 }
 function quizListWithBuiltin(){
   const builtins=[{id:'__737',title:'B737NG 한정필기 (전체 '+QD_737.filter(q=>!q.hid).length+'문제)',count:QD_737.filter(q=>!q.hid).length,order:-1},{id:'__gj',title:'공중항법',count:435,order:-1},{id:'__bt',title:'비행이론',count:519,order:-1},{id:'__at',title:'항공교통통신',count:493,order:-1},{id:'__am',title:'항공기상',count:527,order:-1},{id:'__al',title:'항공법규',count:572,order:-1},{id:'__toeic',title:'토익 필수 단어 1011',count:960,order:-1},{id:'__tw',title:'트리니티 기본교육 족보 ('+QD_TW.length+'문제)',count:QD_TW.length,order:-1}];
