@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1b33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="필기 이전">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<title>필기 이전 · 매뉴얼 개정판</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#16213a;--sub:#5d6880;--line:#e3e7ee;--accent:#0f1b33;--blue:#2563eb;--ok:#15803d;--warn:#b45309;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+header{background:var(--accent);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 22px 18px}
+header h1{margin:0;font-size:21px;letter-spacing:-.2px}
+header p{margin:6px 0 0;font-size:13.5px;opacity:.78}
+main{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+.card{background:var(--card);border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(15,27,51,.06),0 0 0 1px var(--line)}
+.card h2{margin:0 0 12px;font-size:15px;color:var(--sub);font-weight:600}
+.pick{display:flex;align-items:center;gap:12px;padding:14px;border:1.5px dashed #c8cfdb;border-radius:12px;cursor:pointer;margin-bottom:10px;background:#fafbfd}
+.pick:hover{border-color:var(--blue)}
+.pick.has{border-style:solid;border-color:#9fb7ea;background:#f4f7ff}
+.pick .tag{flex:none;width:56px;text-align:center;font-size:12px;font-weight:700;border-radius:8px;padding:6px 0;background:#e8ecf3;color:var(--sub)}
+.pick.has .tag{background:var(--blue);color:#fff}
+.pick .name{font-size:15px;word-break:break-all}
+.pick .meta{font-size:12.5px;color:var(--sub);margin-top:2px}
+.pick input{display:none}
+.authors label{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
+.authors label:last-child{border:0}
+.authors input{width:20px;height:20px}
+.authors small{color:var(--sub);margin-left:auto}
+.hint{font-size:13px;color:var(--sub);line-height:1.55;margin:8px 0 0}
+button.primary{width:100%;padding:15px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-size:16.5px;font-weight:600;cursor:pointer}
+button.primary:disabled{background:#a9b6cf;cursor:default}
+button.sec{padding:11px 14px;border:1px solid #c8cfdb;border-radius:10px;background:#fff;font-size:15px;color:var(--ink);cursor:pointer}
+.bar{height:10px;background:#e6eaf1;border-radius:6px;overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+#status{font-size:14px;color:var(--sub);min-height:20px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 14px}
+.sum div{background:#f6f8fb;border-radius:10px;padding:12px;text-align:center}
+.sum b{display:block;font-size:24px}
+.sum .ok b{color:var(--ok)}.sum .warn b{color:var(--warn)}.sum .bad b{color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row > *{flex:1 1 200px}
+iframe{width:100%;height:70vh;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:12px}
+.privacy{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--sub);line-height:1.55}
+.privacy b{color:var(--ink)}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;background:#9aa3b5;margin-top:5px}
+.dot.on{background:#16a34a}
+details{font-size:13.5px;color:var(--sub);line-height:1.6}
+details summary{cursor:pointer;color:var(--ink);font-weight:600}
+.err{color:var(--bad);white-space:pre-wrap;font-size:13px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>필기 이전</h1>
+  <p>FCOM·FOM 개정판에 기존 하이라이트·펜 필기·메모·북마크를 같은 문장 위치로 옮겨요</p>
+</header>
+<main>
+  <div class="card">
+    <h2>1. 파일 선택</h2>
+    <label class="pick" id="pickOld"><span class="tag">구버전</span><div><div class="name">필기가 있는 예전 PDF</div><div class="meta">눌러서 선택</div></div><input type="file" accept="application/pdf,.pdf" id="fOld"></label>
+    <label class="pick" id="pickNew"><span class="tag">신버전</span><div><div class="name">새로 받은 개정판 PDF</div><div class="meta">눌러서 선택</div></div><input type="file" accept="application/pdf,.pdf" id="fNew"></label>
+    <div class="privacy"><span class="dot" id="offDot"></span><div><b>파일은 어디에도 업로드되지 않아요.</b> 모든 처리는 이 기기 안에서만 해요. <span id="offTxt">오프라인 준비 중…</span></div></div>
+  </div>
+
+  <div class="card hidden" id="authCard">
+    <h2>2. 옮길 필기 (작성자별)</h2>
+    <div class="authors" id="authors"></div>
+    <p class="hint">회사가 배포본에 미리 칠해 둔 표시(예: 개정 부분 강조)는 체크를 해제하세요. 다음부터 기억해요.</p>
+  </div>
+
+  <div class="card">
+    <button class="primary" id="go" disabled>필기 옮기기</button>
+    <div id="prog" class="hidden">
+      <div class="bar"><i id="barI"></i></div>
+      <div id="status"></div>
+      <p class="hint">처리하는 동안 화면이 자동으로 꺼지지 않게 해 두었어요. 직접 잠그거나 다른 앱으로 가면 그동안 멈췄다가 돌아오면 이어서 해요.</p>
+    </div>
+    <div id="errBox" class="err hidden"></div>
+    <p id="resumeNote" class="hint hidden"></p>
+  </div>
+
+  <div class="card hidden" id="result">
+    <h2>결과</h2>
+    <div class="sum">
+      <div class="ok"><b id="cOk">0</b>✅ 그대로 옮김</div>
+      <div class="warn"><b id="cWarn">0</b>⚠️ 확인 필요</div>
+      <div class="bad"><b id="cBad">0</b>❌ 원문 없음</div>
+    </div>
+    <div class="row">
+      <button class="primary" id="share">PDF를 Documents 등으로 보내기</button>
+      <button class="sec" id="dlPdf">PDF 저장</button>
+      <button class="sec" id="dlRep">리포트 저장</button>
+    </div>
+    <p class="hint">⚠️·❌ 위치에는 PDF 왼쪽 여백에 주황/빨강 메모가 붙어 있어요(작성자 “필기이전”). 확인 후 지워도 돼요.</p>
+    <iframe id="rep" title="리포트"></iframe>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>어떻게 동작하나요?</summary>
+      <p>페이지 번호나 좌표가 아니라 <b>문장 자체</b>로 위치를 찾아요. 앞뒤 문맥으로 같은 문구가 여러 번 나오는 경우를 구분하고, 개정으로 문구가 바뀐 곳은 비슷한 문장을 찾아 옮긴 뒤 ⚠️로 표시해요. 원래 문장이 삭제된 필기는 억지로 옮기지 않고 ❌로 리포트에 남겨요.</p>
+      <p>하이라이트·밑줄·취소선은 글자 단위로, 펜 필기는 동그라미·밑줄·여백 메모를 구분해 기준 문장과 함께 이동해요. Documents의 “My Bookmarks”도 새 쪽으로 옮겨요.</p>
+      <p>엔진: MuPDF.js (AGPL-3.0). 이 페이지의 코드는 공개되어 있어요.</p>
+    </details>
+  </div>
+</main>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+// 지난번 처리 중에 페이지가 정리(새로고침)됐는지 확인
+if (sessionStorage.getItem("carry.running")) {
+  sessionStorage.removeItem("carry.running");
+  const n = document.getElementById("resumeNote");
+  n.textContent = "지난번 처리가 중간에 멈췄어요. 화면이 오래 꺼져 있거나 다른 앱을 쓰는 동안 iPad가 이 페이지를 정리하면 처음부터 다시 해야 해요. 파일을 다시 선택하고 눌러주세요.";
+  n.classList.remove("hidden");
+}
+const state = { old: null, neu: null, authors: null, result: null };
+const LS = "carry.skipAuthors";
+const savedSkip = new Set(JSON.parse(localStorage.getItem(LS) || '["twayair"]'));
+
+// 오프라인 캐시
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(() => {
+    $("offDot").classList.add("on"); $("offTxt").textContent = "한 번 열어 두면 비행기 모드에서도 쓸 수 있어요.";
+  }).catch(() => { $("offTxt").textContent = ""; });
+} else $("offTxt").textContent = "";
+
+let worker = null;
+function newWorker() { if (worker) worker.terminate(); worker = new Worker("worker.js", { type: "module" }); return worker; }
+const fmtMB = (n) => (n / 1048576).toFixed(1) + "MB";
+
+function setPick(el, file, extra) {
+  el.classList.add("has");
+  el.querySelector(".name").textContent = file.name;
+  el.querySelector(".meta").textContent = fmtMB(file.size) + (extra ? " · " + extra : "");
+}
+function ready() { $("go").disabled = !(state.old && state.neu && state.authors); }
+
+$("fOld").onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  state.old = { name: f.name, buf: await f.arrayBuffer() }; state.authors = null;
+  setPick($("pickOld"), f, "필기 확인 중…"); ready();
+  const w = newWorker();
+  w.onmessage = (ev) => {
+    const m = ev.data;
+    if (m.type === "scan") setPick($("pickOld"), f, `필기 확인 중… ${Math.round(100 * m.done / m.total)}%`);
+    if (m.type === "authors") {
+      state.authors = m.count;
+      const total = Object.values(m.count).reduce((a, b) => a + b, 0);
+      setPick($("pickOld"), f, `${m.pages}쪽 · 필기 ${total}개 · 북마크 ${m.bookmarks}개`);
+      const box = $("authors"); box.innerHTML = "";
+      for (const [name, n] of Object.entries(m.count).sort((a, b) => b[1] - a[1])) {
+        const lab = document.createElement("label");
+        const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !savedSkip.has(name); cb.dataset.name = name;
+        lab.append(cb, document.createTextNode(name)); const s = document.createElement("small"); s.textContent = n + "개"; lab.append(s);
+        box.append(lab);
+      }
+      $("authCard").classList.toggle("hidden", !total);
+      ready(); w.terminate(); worker = null;
+    }
+    if (m.type === "error") { showErr("구버전 PDF를 읽지 못했어요: " + m.message); }
+  };
+  w.onerror = (ev) => showErr("작업을 시작하지 못했어요 (" + (ev.message || "worker error") + ")");
+  const copy = state.old.buf.slice(0);
+  w.postMessage({ cmd: "authors", old: copy }, [copy]);
+};
+$("fNew").onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  state.neu = { name: f.name, buf: await f.arrayBuffer() };
+  setPick($("pickNew"), f); ready();
+};
+
+function showErr(t) { const b = $("errBox"); b.textContent = t; b.classList.remove("hidden"); }
+
+$("go").onclick = async () => {
+  $("errBox").classList.add("hidden"); $("result").classList.add("hidden");
+  const skip = [...document.querySelectorAll("#authors input")].filter((c) => !c.checked).map((c) => c.dataset.name);
+  const keep = [...document.querySelectorAll("#authors input")].filter((c) => c.checked).map((c) => c.dataset.name);
+  for (const n of skip) savedSkip.add(n); for (const n of keep) savedSkip.delete(n);
+  localStorage.setItem(LS, JSON.stringify([...savedSkip]));
+  $("go").disabled = true; $("prog").classList.remove("hidden"); $("resumeNote").classList.add("hidden");
+  sessionStorage.setItem("carry.running", "1");
+  let hiddenAt = 0;
+  const onVis = () => {
+    if (document.hidden) hiddenAt = Date.now();
+    else if (hiddenAt && worker) { const n = $("resumeNote"); n.textContent = `화면이 ${Math.round((Date.now() - hiddenAt) / 1000)}초 동안 꺼져 있었어요. 그동안은 멈춰 있었고, 지금 이어서 진행하고 있어요.`; n.classList.remove("hidden"); }
+  };
+  document.addEventListener("visibilitychange", onVis);
+  let lock = null; try { lock = await navigator.wakeLock?.request("screen"); } catch (e) { /* */ }
+  const t0 = Date.now();
+  const w = newWorker();
+  w.onmessage = (ev) => {
+    const m = ev.data;
+    if (m.type === "progress") {
+      $("barI").style.width = m.pct.toFixed(1) + "%";
+      const label = { open: "여는 중", scan: "필기 위치 확인", old: "구버전 읽는 중", extract: "필기 추출", new: "신버전 읽는 중", match: "같은 문장 찾는 중", write: "필기 쓰는 중", report: "리포트 만드는 중" }[m.phase] || m.phase;
+      $("status").textContent = `${label} · ${Math.round(m.pct)}% · ${Math.round((Date.now() - t0) / 1000)}초` + (m.msg ? ` — ${m.msg}` : "");
+    } else if (m.type === "done") {
+      sessionStorage.removeItem("carry.running"); document.removeEventListener("visibilitychange", onVis);
+      try { lock?.release(); } catch (e) { /* */ }
+      w.terminate(); worker = null;
+      const base = state.neu.name.replace(/\.pdf$/i, "");
+      state.result = { pdf: new File([m.pdf], base + "_필기이전.pdf", { type: "application/pdf" }), report: new File([m.report], base + "_필기이전_리포트.html", { type: "text/html" }) };
+      const c = m.summary.counts || {};
+      $("cOk").textContent = c["✅"] || 0; $("cWarn").textContent = c["⚠️"] || 0; $("cBad").textContent = c["❌"] || 0;
+      $("rep").srcdoc = m.report;
+      $("barI").style.width = "100%";
+      $("status").textContent = `완료 · ${Math.round((Date.now() - t0) / 1000)}초` + (m.summary.skipped ? ` · 회사 표시 ${m.summary.skipped}개 제외` : "");
+      $("result").classList.remove("hidden"); $("go").disabled = false;
+      $("result").scrollIntoView({ behavior: "smooth" });
+    } else if (m.type === "error") {
+      sessionStorage.removeItem("carry.running"); document.removeEventListener("visibilitychange", onVis);
+      try { lock?.release(); } catch (e) { /* */ }
+      w.terminate(); worker = null; $("go").disabled = false;
+      showErr("처리 중 오류가 났어요: " + m.message + "\n" + (m.stack || "").split("\n").slice(0, 4).join("\n"));
+    }
+  };
+  w.onerror = (ev) => { showErr("작업을 시작하지 못했어요 (" + (ev.message || "worker error") + "). 사파리를 최신 버전으로 업데이트해 주세요."); $("go").disabled = false; };
+  // 복사본을 "이전(transfer)"해서 메모리에 같은 PDF가 두 벌 생기지 않게
+  const oc = state.old.buf.slice(0), nc = state.neu.buf.slice(0);
+  w.postMessage({ cmd: "run", old: oc, new: nc, opts: { skipAuthors: skip, keepCompany: true, oldName: state.old.name, newName: state.neu.name } }, [oc, nc]);
+};
+
+function download(file) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name;
+  document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+$("dlPdf").onclick = () => state.result && download(state.result.pdf);
+$("dlRep").onclick = () => state.result && download(state.result.report);
+$("share").onclick = async () => {
+  if (!state.result) return;
+  const f = state.result.pdf;
+  if (navigator.canShare && navigator.canShare({ files: [f] })) {
+    try { await navigator.share({ files: [f], title: f.name }); } catch (e) { /* 취소 */ }
+  } else download(f);
+};
+</script>
+</body>
+</html>
