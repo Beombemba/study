@@ -194,6 +194,46 @@ input{caret-color:var(--pri)}
 @media (hover:hover) and (min-width:860px){.kbd-hint{display:block}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
 html{scroll-behavior:smooth}
+/* clean home v2: single column, no rail, no dock */
+.manual.solo{max-width:1080px;box-shadow:none;background:var(--bg)}
+.manual>.page{padding-bottom:56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 0 18px}
+.brand{font-size:17px;font-weight:700;letter-spacing:.02em}
+.hero{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border-radius:var(--r);background:var(--pri-s);color:#fff;text-align:left;transition:background .15s}
+@media (hover:hover){.hero:hover{background:#174F92}}
+.hero-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.hero-k{font-size:12px;opacity:.8}.hero-t b{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-p{font-family:var(--mono);font-size:15px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;border:1px solid var(--bd2);border-radius:var(--r);overflow:hidden}
+.st{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;text-align:left;transition:background .15s}
+.st+.st{border-left:1px solid var(--bd2)}
+.st b{font-family:var(--mono);font-size:20px;font-weight:600;color:var(--t)}.st b.hot{color:var(--bad)}
+.st span{font-size:12.5px;color:var(--t2)}
+@media (hover:hover){.st:hover{background:var(--hover)}}
+.sec{margin-top:36px}
+.sec-hd{border-bottom:none;padding-bottom:4px}
+.volb{margin-top:10px}
+.vhd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.vt{font-size:18px;font-weight:600}
+.act{margin-top:0}.act .btn{flex:none;padding:9px 14px}
+.spread{margin-top:18px;gap:28px}
+.chaps{border-top:1px solid var(--bd2)}
+.chap{gap:4px}.chap.rev::before{display:none}
+.chap-go{grid-template-columns:30px minmax(0,1fr) auto;padding:13px 4px 13px 0}
+.cn{font-size:13px;font-weight:500;letter-spacing:0;color:var(--t3);text-align:left}
+.cnm{font-size:15px;font-weight:500}
+.cp{font-size:13px;font-weight:500;color:var(--t2)}.cp.bad{color:var(--bad)}
+.ib-q{width:34px;height:34px;border:none;background:none;color:var(--t3)}
+@media (hover:hover){.ib-q:hover{color:var(--t);background:var(--hover)}}
+.more summary{list-style:none;display:flex;align-items:center;gap:4px;padding:14px 0 6px;font-size:13px;color:var(--t3);cursor:pointer}
+.more summary::-webkit-details-marker{display:none}.more[open] summary svg{transform:rotate(90deg)}
+.side{display:grid;gap:12px}
+.blk{border-radius:var(--r)}
+.tools{display:grid;grid-template-columns:1fr!important;gap:0;margin-top:0;padding:4px 0}
+.tool{border:none;border-radius:0;background:none;padding:12px 16px;gap:10px;color:var(--t3)}
+.tool+.tool{border-top:1px solid var(--bd)}
+.tool-t{flex:1;font-size:14px;font-weight:500;color:var(--t)}
+@media (min-width:1100px){.manual.solo>.page{padding:0 36px 56px}.spread{grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr)}.side{position:sticky;top:20px}}
 </style>
 </head>
 <body>
@@ -774,21 +814,18 @@ function pctOf(c,w){return c+w?Math.round(c/(c+w)*100):null}
 function toneOf(p){return p==null?'':p>=80?'ok':p<60?'bad':'warn'}
 function ch737HTML(sessions,history,cs){
   cs=cs||chStats();
-  const row=(id,lead,name,x,isCh)=>{const n=sub737Q(id).length;if(!n)return'';
+  const row=(id,lead,name,x)=>{const n=sub737Q(id).length;if(!n)return'';
     const ss=sessions[id],prog=ss?Math.round((ss.checked||[]).length/n*100):0;
-    const p=x?pctOf(x.c,x.w):null,tn=toneOf(p),code=id.slice(6);
-    return`<div class="chap${x&&x.wr?' rev':''}" ${isCh?`id="ch-${code}"`:''}>
+    const p=x?pctOf(x.c,x.w):null,bad=toneOf(p)==='bad';
+    return`<div class="chap">
       <button class="chap-go" ${ss?`data-resume="${id}"`:`data-start="${id}"`} aria-label="${name} ${ss?'이어서 풀기':'풀기'}">
         <span class="cn">${lead}</span>
-        <span class="cm"><span class="cnm">${name}</span>
-        <span class="meta num">${n}문제${x&&x.wr?` · <span class="warn-t">오답 ${x.wr}</span>`:''}${ss?` · <span class="pri-t">이어서 · ${prog}%</span>`:''}</span></span>
-        <span class="cp num ${tn}" title="내 정답률">${p==null?'—':p+'%'}</span></button>
-      <div class="ca">${ss?`<button class="ib ib-s" data-start="${id}" title="처음부터" aria-label="${name} 처음부터">${I('redo','ico-s')}</button>`:''}<button class="ib ib-s" data-cards="${id}" title="카드로 보기" aria-label="${name} 카드로 보기">${I('cards','ico-s')}</button></div></div>`};
-  const chapters=C737.map((c,k)=>row('__737_'+c[0],k+1,c[1],cs[c[0]],true)).join('');
-  const extra=[['__737_CAU','주의','주의 표시 문제 (정답 확인 필요)'],['__737_HID','보관','보관 · 원본에 보기가 없어 임의 구성 (모의고사·전체에서 제외)']]
-    .map(([id,l,t])=>row(id,`<span class="cn-s">${l}</span>`,t,null,false)).join('');
-  return`<div class="chaps"><div class="sub-h"><span>챕터</span><span>내 정답률</span></div>${chapters}
-    <div class="sub-h" style="margin-top:18px"><span>기타</span><span></span></div>${extra}</div>`;
+        <span class="cm"><span class="cnm">${name}</span><span class="meta num">${n}문제${ss?` · <span class="pri-t">이어서 ${prog}%</span>`:''}</span></span>
+        <span class="cp num${bad?' bad':''}" title="내 정답률">${p==null?'':p+'%'}</span></button>
+      <button class="ib ib-q" data-cards="${id}" title="카드로 보기" aria-label="${name} 카드로 보기">${I('cards','ico-s')}</button></div>`};
+  const chapters=C737.map((c,k)=>row('__737_'+c[0],String(k+1).padStart(2,'0'),c[1],cs[c[0]])).join('');
+  const extra=[['__737_CAU','주의','주의 표시 문제'],['__737_HID','보관','보관 (보기 임의 구성)']].map(([id,l,t])=>row(id,`<span class="cn-s">${l}</span>`,t,null)).join('');
+  return`<div class="chaps">${chapters}<details class="more"><summary>기타 세트 ${I('cr','ico-s')}</summary>${extra}</details></div>`;
 }
 // ═══ 737 모의고사 (실제 시험: 40문제·4지선다, 70점 이상 합격) ═══
 const MOCK_N=40,MOCK_PASS=70;
@@ -816,16 +853,16 @@ async function startMock(resume,mode){
   S.screen='quiz';R();startTimer();
 }
 function mockHomeHTML(sessions,history){
-  const ss=sessions['__737_MOCK'];const past=history.filter(h=>h.quizId==='__737_MOCK').slice(0,5);
-  const last=past.length?past.map(h=>{const p=Math.round(h.correct/h.total*100);return`<b class="${p>=MOCK_PASS?'ok-t':'bad-t'}">${p}</b>`}).join(' · '):'';
+  const ss=sessions['__737_MOCK'];const past=history.filter(h=>h.quizId==='__737_MOCK').slice(0,3);
+  const last=past.length?past.map(h=>Math.round(h.correct/h.total*100)).join(' · '):'';
   return`<div class="blk">
     <div class="blk-hd"><span class="h3">모의고사</span><span class="meta num">${MOCK_N}문제 · ${MOCK_PASS}점 합격</span></div>
-    <div class="meta num" style="margin-bottom:12px">${last?`최근 점수 ${last}`:'실제 시험과 같은 단원 비율로 출제돼요.'}</div>
-    ${ss?`<button class="btn bp" id="mock-resume" style="width:100%;margin-bottom:6px">${I('play','ico-s',1)} 모의고사 이어서 <span class="num" style="opacity:.8">${Object.keys(ss.answers||{}).length}/${MOCK_N}</span></button>`:''}
-    <div style="display:flex;gap:6px">
-      <button class="btn ${ss?'bgh':'bp'}" id="mock-new" style="flex:1;flex-direction:column;gap:3px;padding:11px 8px"><span>${ss?'새로 · ':''}바로 채점</span><span style="font-size:11.5px;font-weight:600;opacity:.8">바로 정답 확인</span></button>
-      <button class="btn bgh" id="mock-exam" style="flex:1;flex-direction:column;gap:3px;padding:11px 8px"><span style="display:flex;align-items:center;gap:6px">${I('clock','ico-s')} 실전 모드</span><span style="font-size:11.5px;font-weight:600;color:var(--t2)">다 풀고 제출 후 채점</span></button></div>
-    <label id="mock-cau-lb" class="chk"><input type="checkbox" id="mock-cau" ${mockInclCau()?'checked':''}><span>애매한 문제도 포함 <span class="num">(${QD_737.filter(q=>q.cau&&!q.hid).length}문제 · 정답 불확실/원본 정답 표시 없음)</span></span></label></div>`;
+    ${last?`<div class="meta num">최근 ${last}</div>`:''}
+    ${ss?`<button class="btn bp" id="mock-resume" style="width:100%;margin-top:12px">${I('play','ico-s',1)} 이어서 <span class="num" style="opacity:.8">${Object.keys(ss.answers||{}).length}/${MOCK_N}</span></button>`:''}
+    <div style="display:flex;gap:6px;margin-top:${ss?6:12}px">
+      <button class="btn ${ss?'bgh':'bp'}" id="mock-new" style="flex:1" title="한 문제씩 바로 정답 확인">${ss?'새로 · ':''}바로 채점</button>
+      <button class="btn bgh" id="mock-exam" style="flex:1" title="다 풀고 제출 후 채점">${I('clock','ico-s')} 실전 모드</button></div>
+    <label id="mock-cau-lb" class="chk"><input type="checkbox" id="mock-cau" ${mockInclCau()?'checked':''}><span>애매한 문제 포함</span></label></div>`;
 }
 function examHTML(){
   const qs=S.quiz.questions,q=qs[S.cur],total=qs.length;
@@ -963,70 +1000,65 @@ function homeHTML(){
   const vocabQuizzes=quizzes.filter(q=>q.id==='__toeic'),avaQuizzes=quizzes.filter(q=>q.id!=='__toeic');
   const has737=avaQuizzes.some(q=>q.id==='__737'),cs=has737?chStats():null;
   const qst=uQStat();let tc=0,tw=0;Object.keys(qst).forEach(k=>{tc+=qst[k][0];tw+=qst[k][1]});const allPct=pctOf(tc,tw);
-  // 가장 최근에 풀던 세트 → 하단 고정 '이어서 풀기'
   const titleOf=id=>is737Sub(id)?sub737Title(id):(userQuizMeta(id)||{}).title;
   const recent=Object.keys(sessions).filter(id=>id!=='__737_MOCK'&&!id.startsWith('__w')&&!id.startsWith('__s')&&canAccess(id)&&titleOf(id)).sort((a,b)=>(sessions[b].date||0)-(sessions[a].date||0))[0];
-  let dock='';
+  let hero='';
   if(recent){const ss=sessions[recent],n=is737Sub(recent)?sub737Q(recent).length:((userQuizMeta(recent)||{}).count||1),pr=Math.round((ss.checked||[]).length/n*100);
-    dock=`<div class="dock"><div class="dock-in"><button class="btn bp" data-resume="${recent}" style="flex:1;justify-content:space-between;padding:14px 16px"><span style="display:flex;align-items:center;gap:8px;min-width:0;flex:1">${I('play','ico-s',1)}<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">이어서 풀기 · ${titleOf(recent)}</span></span><span class="num" style="opacity:.85;flex-shrink:0">${pr}%</span></button></div></div>`}
-  else if(avaQuizzes.length)dock=`<div class="dock"><div class="dock-in"><button class="btn bp" data-start="${avaQuizzes[0].id}" style="flex:1;padding:14px 16px">${I('play','ico-s',1)} ${avaQuizzes[0].title} 풀기</button></div></div>`;
+    hero=`<button class="hero" data-resume="${recent}"><span class="hero-t"><span class="hero-k">이어서 풀기</span><b>${titleOf(recent).replace(/^737 · /,'').replace(/\s*\(.*?\)\s*$/,'')}</b></span><span class="hero-p num">${pr}%</span>${I('play','ico-s',1)}</button>`}
+  else if(avaQuizzes.length)hero=`<button class="hero" data-start="${avaQuizzes[0].id}"><span class="hero-t"><span class="hero-k">시작하기</span><b>${avaQuizzes[0].title.replace(/\s*\(.*?\)\s*$/,'')}</b></span>${I('play','ico-s',1)}</button>`;
 
   const vocabHTML=vocabQuizzes.map(q=>{const sN=Object.keys(uToeicStars()).length,tcSess=uToeicCardSess();
-    return`<div class="volb"><div class="vt">${q.title}</div><div class="meta num">${q.count}단어${sN?` · <span class="warn-t">별표 ${sN}</span>`:''}${tcSess?` · <span class="pri-t">진행 ${tcSess.cur}/${tcSess.deckOrder.length}</span>`:''}</div>
-      <div class="act">${tcSess?`<button class="btn bp" data-toeic-resume="1">${I('play','ico-s',1)} 이어서</button>`:''}
+    return`<div class="volb"><div class="vt">${q.title}</div><div class="meta num">${q.count}단어${sN?` · 별표 ${sN}`:''}${tcSess?` · 진행 ${tcSess.cur}/${tcSess.deckOrder.length}`:''}</div>
+      <div class="act" style="margin-top:10px">${tcSess?`<button class="btn bp" data-toeic-resume="1">${I('play','ico-s',1)} 이어서</button>`:''}
         <button class="btn ${tcSess?'bgh':'bp'}" data-toeic-cards="all">${tcSess?I('redo','ico-s')+' 처음부터':I('cards','ico-s')+' 전체 카드'}</button>
-        ${sN?`<button class="btn btn-warn" data-toeic-stars="1">${I('star','ico-s',1)} 별표 ${sN}</button>`:''}</div></div>`}).join('');
+        ${sN?`<button class="btn bgh" data-toeic-stars="1">${I('star','ico-s',1)} 별표 ${sN}</button>`:''}</div></div>`}).join('');
 
+  const toolsHTML=()=>`<div class="blk tools"><button id="btn-search" class="tool">${I('search','ico-s')}<span class="tool-t">족보 검색</span>${I('cr','ico-s')}</button>${limHomeHTML()}</div>`;
   const volHTML=q=>{const sess=sessions[q.id],prog=sess?Math.round((sess.checked||[]).length/q.count*100):0;
     const past=history.filter(h=>h.quizId===q.id);const best=past.length?Math.max(...past.map(h=>Math.round(h.correct/h.total*100))):null;
-    return`<section class="volb"><div class="vt">${q.title}</div>
-      <div class="meta num">${q.count}문제${best!==null?` · <span class="ok-t">최고 ${best}%</span>`:''}${sess?` · <span class="pri-t">전체 진행 ${prog}%</span>`:''}</div>
-      ${sess?`<div class="prog"><i style="width:${prog}%"></i></div>`:''}
+    return`<section class="volb"><div class="vhd"><div style="min-width:0"><div class="vt">${q.title.replace(/\s*\(.*?\)\s*$/,'')}</div>
+      <div class="meta num">${q.count}문제${best!==null?` · 최고 ${best}%`:''}${sess?` · 진행 ${prog}%`:''}</div></div>
       <div class="act">
         ${sess&&recent!==q.id?`<button class="btn bgh" data-resume="${q.id}">${I('play','ico-s',1)} 이어서</button>`:''}
         <button class="btn bgh" data-start="${q.id}">${sess?I('redo','ico-s')+' 처음부터':I('play','ico-s',1)+' 전체 풀기'}</button>
-        <button class="btn btn-warn" data-cards="${q.id}">${I('cards','ico-s')} 카드</button></div>
-      ${q.id==='__737'?`<div class="spread"><div>${ch737HTML(sessions,history,cs)}</div><div>${mockHomeHTML(sessions,history)}</div></div>`:''}</section>`};
-  const listHTML=avaQuizzes.length?avaQuizzes.map(volHTML).join(''):'<div class="callout caution" style="margin-top:14px">아직 열린 문제집이 없어요. 관리자에게 권한을 요청하세요.</div>';
+        <button class="ib" data-cards="${q.id}" title="카드로 보기" aria-label="카드로 보기">${I('cards','ico-s')}</button></div></div>
+      ${q.id==='__737'?`<div class="spread"><div>${ch737HTML(sessions,history,cs)}</div><div class="side">${mockHomeHTML(sessions,history)}${toolsHTML()}</div></div>`:''}</section>`};
+  const listHTML=avaQuizzes.length?avaQuizzes.map(volHTML).join(''):'<div class="callout" style="margin-top:14px">아직 열린 문제집이 없어요. 관리자에게 권한을 요청하세요.</div>';
+  const toolsLoose=has737?'':`<div class="sec">${toolsHTML()}</div>`;
 
   const histHTML=history.length?`<div>${history.slice(0,30).map(h=>{
     const dt=new Date(h.date),ds=`${dt.getMonth()+1}/${dt.getDate()} ${dt.getHours()}:${String(dt.getMinutes()).padStart(2,'0')}`,p=Math.round(h.correct/h.total*100);
-    return`<div class="hrow"><span class="pct num ${toneOf(p)}">${p}%</span><div style="min-width:0"><div style="font-weight:600;font-size:14px">${h.quizTitle||''}</div>
+    return`<div class="hrow"><span class="pct num ${toneOf(p)==='bad'?'bad':''}">${p}%</span><div style="min-width:0"><div style="font-weight:600;font-size:14px">${h.quizTitle||''}</div>
       <div class="meta num">${h.correct}/${h.total} · ${fmt(h.time)} · ${ds}</div></div></div>`}).join('')}</div>`
     :'<div class="meta" style="padding:36px 0;text-align:center">아직 기록이 없어요. 문제집을 끝까지 풀면 여기에 쌓여요.</div>';
 
-  const rail=has737?`<nav class="rail" aria-label="챕터 바로가기">${C737.map((c,k)=>{const x=cs[c[0]]||{c:0,w:0},p=pctOf(x.c,x.w);
-    return`<a href="#ch-${c[0]}" class="${toneOf(p)}" title="${k+1}. ${c[1]}${p!=null?' · 정답률 '+p+'%':' · 아직 안 풂'}" onclick="S.homeTab='list';document.getElementById('hl').style.display='block';document.getElementById('hh').style.display='none'"><b>${k+1}</b><span>${c[1].replace(/\(.*\)/,'')}</span></a>`}).join('')}</nav>`:'';
+  const st=(id,n,label,hot)=>`<button id="${id}" class="st"><b class="num${hot&&n?' hot':''}">${n}</b><span>${label}</span></button>`;
 
-  const lk=(id,n,label,cls)=>`<button id="${id}" class="lk"><b class="num ${n?cls:''}">${n}</b> ${label}</button>`;
-  const review=`<div class="callout ${wrongCount?'caution':''}" style="${wrongCount?'':'border-color:var(--bd2)'}">${wrongCount?`<b>CAUTION</b>오답 노트에 <b class="num">${wrongCount}</b>문제가 남아 있어요.`:'<b style="color:var(--prit)">NOTE</b>복습할 문제를 모아 둔 곳이에요.'}
-      <div class="lks">${lk('btn-wrongs',wrongCount,'오답 노트','bad-t')}${lk('btn-weak',weakCount,'자주 틀리는 문제','warn-t')}${lk('btn-stars',starCount,'별표 모음','warn-t')}</div></div>`;
-
-  return`<div class="${has737?'manual':'manual solo'}"><div class="page fu">
-    <div class="run"><span>ATP CBT · Study Manual</span><span>${currentUser}</span></div>
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 0 14px">
-      <div style="min-width:0"><h1 class="h1">${currentUser}님 학습 현황</h1>
-        <div class="meta num" style="margin-top:6px">${allPct!=null?`누적 정답률 <b style="color:var(--t)">${allPct}%</b> · 푼 횟수 ${tc+tw}`:'아직 푼 문제가 없어요'}</div></div>
+  return`<div class="manual solo"><div class="page fu">
+    <header class="top">
+      <div style="min-width:0"><div class="brand">ATP CBT</div>
+        <div class="meta num">${currentUser}님${allPct!=null?` · 정답률 ${allPct}%`:''}</div></div>
       <div style="display:flex;gap:6px;flex-shrink:0">${themeBtn()}
         <button id="btn-chpw" class="ib" title="비밀번호 변경" aria-label="비밀번호 변경">${I('lock')}</button>
-        <button id="logout" class="ib" title="로그아웃" aria-label="로그아웃">${I('out')}</button></div></div>
+        <button id="logout" class="ib" title="로그아웃" aria-label="로그아웃">${I('out')}</button></div></header>
     <div id="pw-change" style="display:none;border:1px solid var(--bd2);border-radius:var(--rs);padding:16px;margin-bottom:16px">
-      <div style="font-weight:700;font-size:14px;margin-bottom:12px;display:flex;align-items:center;gap:6px">${I('lock','ico-s')} 비밀번호 변경</div>
+      <div style="font-weight:600;font-size:14px;margin-bottom:12px;display:flex;align-items:center;gap:6px">${I('lock','ico-s')} 비밀번호 변경</div>
       <div style="display:flex;flex-direction:column;gap:8px">
         <input id="pw-cur" class="inp" type="password" placeholder="현재 비밀번호" autocomplete="current-password">
         <input id="pw-new" class="inp" type="password" placeholder="새 비밀번호" autocomplete="new-password">
         <input id="pw-confirm" class="inp" type="password" placeholder="새 비밀번호 확인" autocomplete="new-password">
         <div id="pw-err" class="err"></div>
         <div style="display:flex;gap:8px"><button id="pw-cancel" class="btn bgh" style="flex:1">취소</button><button id="pw-save" class="btn bp" style="flex:1">변경</button></div></div></div>
-    ${review}
-    <div class="tools"><button id="btn-search" class="tool"><span class="tool-i">${I('search')}</span><span class="tool-t"><b>족보 검색</b><span class="meta">단어·구문으로 문제와 정답 찾기</span></span>${I('cr','ico-s')}</button>${limHomeHTML()}</div>
+    ${hero}
+    <div class="stats">${st('btn-wrongs',wrongCount,'오답 노트',1)}${st('btn-weak',weakCount,'자주 틀림',0)}${st('btn-stars',starCount,'별표',0)}</div>
     <div class="sec"><div class="sec-hd"><span class="h2">문제집</span>
-      <div class="tabs" role="tablist"><button role="tab" aria-selected="${S.homeTab==='list'}" class="tab ${S.homeTab==='list'?'on':''}" data-ht="list">${I('list','ico-s')} 목록</button><button role="tab" aria-selected="${S.homeTab==='history'}" class="tab ${S.homeTab==='history'?'on':''}" data-ht="history">${I('chart','ico-s')} 기록</button></div></div>
+      <div class="tabs" role="tablist"><button role="tab" aria-selected="${S.homeTab==='list'}" class="tab ${S.homeTab==='list'?'on':''}" data-ht="list">목록</button><button role="tab" aria-selected="${S.homeTab==='history'}" class="tab ${S.homeTab==='history'?'on':''}" data-ht="history">기록</button></div></div>
       <div id="hl" style="display:${S.homeTab==='list'?'block':'none'}">${listHTML}</div>
       <div id="hh" style="display:${S.homeTab==='history'?'block':'none'}">${histHTML}
         ${history.length?`<button id="clrh" class="btn bgh" style="width:100%;margin-top:14px;color:var(--bad)">${I('trash','ico-s')} 기록 삭제</button>`:''}</div></div>
+    ${toolsLoose}
     ${vocabHTML?`<div class="sec"><div class="sec-hd"><span class="h2">단어장</span></div>${vocabHTML}</div>`:''}
-  ${dock}</div>${rail}</div>`;
+  </div></div>`;
 }
 function bindHome(){
   $$('[data-ht]').forEach(t=>{t.onclick=()=>{S.homeTab=t.dataset.ht;R()}});
@@ -1819,7 +1851,7 @@ document.addEventListener('keydown',e=>{
 });
 function limHomeHTML(){
   const all=LIM.map(c=>({...c,_k:limKey(c)})),s=limStats(all),due=s.due+Math.min(s.nw,20);
-  return`<button id="btn-lim" class="tool"><span class="tool-i" style="color:var(--warn)">${I('book')}</span><span class="tool-t"><b>POM 4장 Limitations 구술 암기</b><span class="meta num">${LIM.length}장 · 오늘 복습 <b class="${due?'warn-t':''}">${due}</b>장 · 외운 카드 ${s.known}장</span></span>${I('cr','ico-s')}</button>`;
+  return`<button id="btn-lim" class="tool">${I('book','ico-s')}<span class="tool-t">POM 4장 Limitations 암기</span>${due?`<span class="meta num">복습 ${due}</span>`:''}${I('cr','ico-s')}</button>`;
 }
 function quizListWithBuiltin(){
   const builtins=[{id:'__737',title:'B737NG 한정필기 (전체 '+QD_737.filter(q=>!q.hid).length+'문제)',count:QD_737.filter(q=>!q.hid).length,order:-1},{id:'__gj',title:'공중항법',count:435,order:-1},{id:'__bt',title:'비행이론',count:519,order:-1},{id:'__at',title:'항공교통통신',count:493,order:-1},{id:'__am',title:'항공기상',count:527,order:-1},{id:'__al',title:'항공법규',count:572,order:-1},{id:'__toeic',title:'토익 필수 단어 1011',count:960,order:-1},{id:'__tw',title:'트리니티 기본교육 족보 ('+QD_TW.length+'문제)',count:QD_TW.length,order:-1}];
