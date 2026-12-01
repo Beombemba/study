@@ -39,54 +39,54 @@ colors:
   day-caution-wash: "#FBF0D0"
 typography:
   display:
-    fontFamily: "Gothic A1, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "IBM Plex Sans KR, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "40px"
     fontWeight: 900
     lineHeight: 1
     letterSpacing: "-0.04em"
   headline:
-    fontFamily: "Gothic A1, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "IBM Plex Sans KR, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "24px"
     fontWeight: 900
     lineHeight: 1.25
     letterSpacing: "-0.02em"
   numeral:
-    fontFamily: "Gothic A1, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "IBM Plex Sans KR, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "24px"
     fontWeight: 900
     lineHeight: 1
     letterSpacing: "-0.04em"
     fontFeature: "tnum"
   question-number:
-    fontFamily: "Gothic A1, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "IBM Plex Sans KR, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "30px"
     fontWeight: 900
     lineHeight: 1
     letterSpacing: "-0.03em"
     fontFeature: "tnum"
   title:
-    fontFamily: "Gothic A1, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "IBM Plex Sans KR, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "17px"
     fontWeight: 900
     letterSpacing: "-0.01em"
   question:
-    fontFamily: "Gothic A1, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "IBM Plex Sans KR, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "17px"
     fontWeight: 600
     lineHeight: 1.8
   body:
-    fontFamily: "Gothic A1, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "IBM Plex Sans KR, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.85
   meta:
-    fontFamily: "Gothic A1, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "IBM Plex Sans KR, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "12.5px"
     fontWeight: 400
     lineHeight: 1.5
     fontFeature: "tnum"
   label:
-    fontFamily: "Gothic A1, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "IBM Plex Sans KR, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "11px"
     fontWeight: 800
     letterSpacing: "0.12em"
@@ -167,12 +167,12 @@ The question bank is set as an FCOM. Each 737 chapter is a manual chapter with a
 
 There are two scenes, and they get two material states of the same manual. **Night** is the navy-black binder (default on phones and narrow or touch screens): paper-white ink on deep navy, no large bright fields, and a brighter signal blue for focus and progress so it stays legible in a dark room. **Day** is a white manual page on a cool grey desk (default on hover-and-fine-pointer desktops at 860px and up). It runs ink-dark with Boeing blue at full strength. The reader can switch between them, and the choice is remembered.
 
-The system is dense, flat and ruled. Structure comes from hairline rules, a 2px Boeing-blue rule under the running head and top bar, tabular figures and a heavy Gothic A1 weight scale. It never uses fills, gradients, glows or shadows. The question text is the product, so it gets the largest reading size and the most generous line height on any screen.
+The system is dense, flat and ruled. Structure comes from hairline rules, a 2px Boeing-blue rule under the running head and top bar, tabular figures and a restrained IBM Plex weight scale. It never uses fills, gradients, glows or shadows. The question text is the product, so it gets the largest reading size and the most generous line height on any screen.
 
 **Key Characteristics:**
 - Two token sets on one structure: `[data-theme=night]` (navy binder) and `[data-theme=day]` (white page on grey desk).
 - Boeing blue is the only action colour. Green appears only for correct answers. Amber means CAUTION or weak, red means WARNING or wrong.
-- Gothic A1 throughout, 400 to 900, with tabular figures set on the body.
+- IBM Plex Sans KR throughout, 400 to 700 (IBM Plex Mono for numerals), with tabular figures set on the body.
 - Corners are small and square-shouldered: 4px for controls, 6px for containers.
 - Hairline borders, 1.5px callout frames and 2px blue structural rules. No gradients, no glow.
 - Signature devices: the chapter index tab rail coloured by accuracy, revision bars, heavy chapter numerals, the running head and a docked resume bar.
@@ -211,9 +211,9 @@ Each state colour has a soft wash at about 7 to 13% alpha (`--okm`, `--badm`, `-
 
 ## Typography
 
-**Display Font:** Gothic A1 (with -apple-system, Apple SD Gothic Neo, Malgun Gothic)
-**Body Font:** Gothic A1
-**Label Font:** Gothic A1, uppercase only for Latin manual labels
+**Display Font:** IBM Plex Sans KR (with -apple-system, Apple SD Gothic Neo, Malgun Gothic)
+**Body Font:** IBM Plex Sans KR
+**Label Font:** IBM Plex Sans KR, uppercase only for Latin manual labels
 
 **Character:** One Korean grotesque across a wide weight range. Weight 900 does the work a display face would do (chapter numerals, question numbers, titles), and 400 to 600 carry the reading. Figures are tabular everywhere so percentages and counts line up in columns.
 
@@ -331,4 +331,4 @@ A 6px card at least 280px tall that flips 180° in 0.45s. The front has a rule b
 - **Don't** put large bright fields in the night theme.
 - **Don't** wrap chapter rows in cards. Chapters are ruled manual rows with an index tab, not tiles.
 - **Don't** use emoji or glyph characters as UI icons. Icons are inline 2px-stroke SVG. Emoji inside question data render unchanged.
-- **Don't** introduce a second typeface. Gothic A1 covers display through label.
+- **Don't** add a third typeface. IBM Plex Sans KR covers text; IBM Plex Mono is reserved for index numerals, question numbers, percentages and option keys.
