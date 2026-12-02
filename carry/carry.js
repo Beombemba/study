@@ -3,7 +3,7 @@
 // 모든 처리는 이 기기 안에서만 이루어진다 (네트워크 사용 없음).
 import { ratio, partialRatioAlignment, opcodes } from "./fuzz.js";
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.1.0";
 
 // ---------------------------------------------------------------- 정규화
 const MAP = new Map();
@@ -136,10 +136,14 @@ export async function detectFurniture(mupdf, doc, samples = 80) {
 function mergeVisualLines(lines) {
   const n = lines.length, parent = Array.from({ length: n }, (_, i) => i);
   const find = (i) => { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; };
-  for (let i = 0; i < n; i++) {
-    const a = lines[i].bbox, ha = a[3] - a[1];
-    for (let j = i + 1; j < n; j++) {
-      const b = lines[j].bbox, hb = b[3] - b[1];
+  // y 시작 순으로 정렬해 세로로 겹칠 수 있는 줄끼리만 비교 (모든 쌍 비교와 같은 결과)
+  const ord = Array.from({ length: n }, (_, i) => i).sort((x, y) => lines[x].bbox[1] - lines[y].bbox[1]);
+  for (let ii = 0; ii < n; ii++) {
+    const i = ord[ii], a = lines[i].bbox, ha = a[3] - a[1];
+    for (let jj = ii + 1; jj < n; jj++) {
+      const j = ord[jj], b = lines[j].bbox;
+      if (b[1] >= a[3]) break;
+      const hb = b[3] - b[1];
       const ov = Math.min(a[3], b[3]) - Math.max(a[1], b[1]);
       if (ov < 0.6 * Math.min(ha, hb)) continue;
       const gap = Math.max(a[0], b[0]) - Math.min(a[2], b[2]);
@@ -208,6 +212,7 @@ export class TextIndex {
   static async fromPdf(mupdf, doc, { pages = null, furniture = null, onPage = null } = {}) {
     const self = new TextIndex();
     self.nPages = doc.countPages();
+    self._doc = doc; self._mupdf = mupdf;
     const [top, bot] = furniture || (await detectFurniture(mupdf, doc));
     const chars = [], pg = new GrowI32(), ln = new GrowI32(), bb = new GrowF32();
     let lastSpace = true;
@@ -225,7 +230,6 @@ export class TextIndex {
       const labelCands = [];
       const body = [];
       const plines = pageLines(mupdf, page);
-      self.revbars.set(pno, findRevbars(mupdf, page));
       for (const l of plines) {
         const t = l.chars.map((c) => c[0]).join("").trim();
         if (!t) continue;
@@ -235,19 +239,15 @@ export class TextIndex {
       for (const vl of mergeVisualLines(body)) {
         if (!lastSpace) { const b = vl.bbox; emit(" ", pno, [b[0], b[1], b[0], b[3]], -1); lastSpace = true; }
         const lineNo = self.lines.length, lstart = chars.length;
-        const words = []; let cur = [];
-        for (const [ch, bx] of vl.chars) {
-          if (/\s/.test(ch)) { if (cur.length) { words.push(cur); cur = []; } words.push([[" ", bx]]); }
-          else cur.push([ch, bx]);
-        }
-        if (cur.length) words.push(cur);
-        for (const w of words) {
-          if (w.length === 1 && w[0][0] === ":") continue;
-          for (const [ch, bx] of w) {
-            for (const oc of normChar(ch)) {
-              if (oc === " ") { if (lastSpace) continue; lastSpace = true; } else lastSpace = false;
-              emit(oc, pno, bx, lineNo);
-            }
+        // 여백의 개정 점(":" 한 글자짜리 단어)은 건너뜀
+        const vc = vl.chars, nn = vc.length;
+        for (let q = 0; q < nn; q++) {
+          const ch = vc[q][0];
+          if (ch === ":" && (q === 0 || /\s/.test(vc[q - 1][0])) && (q === nn - 1 || /\s/.test(vc[q + 1][0]))) continue;
+          const nc = /\s/.test(ch) ? " " : normChar(ch);
+          for (const oc of nc) {
+            if (oc === " ") { if (lastSpace) continue; lastSpace = true; } else lastSpace = false;
+            emit(oc, pno, vc[q][1], lineNo);
           }
         }
         if (chars.length > lstart) self.lines.push({ page: pno, bbox: vl.bbox, start: lstart, end: chars.length });
@@ -304,11 +304,21 @@ export class TextIndex {
     return this._words;
   }
   label(p) { return this.labels.get(p) || String(p + 1); }
+  // 개정 바는 필요한 쪽만 나중에 계산 (전체 쪽을 미리 그리면 느림)
+  revbarsOf(p) {
+    if (!this.revbars.has(p)) {
+      let r = [];
+      if (this._doc) { const page = this._doc.loadPage(p); r = findRevbars(this._mupdf, page); freeObj(page); }
+      this.revbars.set(p, r);
+    }
+    return this.revbars.get(p);
+  }
   relpos(i) { return this.pg[Math.min(Math.max(i, 0), this.pg.length - 1)] / Math.max(1, this.nPages); }
 }
 
 // ---------------------------------------------------------------- 추출
 const TEXT_MARKUP = ["Highlight", "Underline", "StrikeOut", "Squiggly"];
+const USER_BM = ["my bookmarks", "내 책갈피", "내 북마크", "bookmarks", "책갈피"];
 const CTX = 90;
 
 function tryGet(f, d = null) { try { return f(); } catch (e) { return d; } }
@@ -463,7 +473,7 @@ export async function extractItems(doc, idx, onProgress) {
   const outline = tryGet(() => doc.loadOutline(), []) || [];
   for (const top of outline) {
     const name = (top.title || "").trim().toLowerCase();
-    if (!["my bookmarks", "내 책갈피", "내 북마크", "bookmarks", "책갈피"].includes(name)) continue;
+    if (!USER_BM.includes(name)) continue;
     uid++;
     items.push({ kind: "bookmark_group", atype: "BookmarkGroup", page: -1, props: { title: top.title }, anchors: [], uid });
     for (const ch of top.down || []) {
@@ -665,7 +675,7 @@ export async function resolve(items, nw, onProgress) {
     it.new_page = found.length ? nw.pg[found[0].s] : null;
     outer: for (const r of found) {
       for (const [p, rect] of spanLines(nw, r.s, r.e)) {
-        for (const [y0, y1] of nw.revbars.get(p) || []) {
+        for (const [y0, y1] of nw.revbarsOf(p)) {
           if (y0 - 2 <= rect[3] && y1 + 2 >= rect[1]) { it.notes.push("신버전에서 개정 표시(revision bar)가 있는 문단"); break outer; }
         }
       }
@@ -1065,8 +1075,11 @@ async function annotatedPages(doc) {
     freeAll(an); freeObj(page);
     if (p % 200 === 0) await yieldNow();
   }
-  const walk = (list) => { for (const o of list || []) { if (o.page >= 0) ps.add(o.page); walk(o.down); } };
-  walk(tryGet(() => doc.loadOutline(), []));
+  // 북마크는 사용자 그룹(My Bookmarks 등)만 — 매뉴얼 원래 목차까지 넣으면 거의 전 쪽을 읽게 됨
+  for (const top of tryGet(() => doc.loadOutline(), []) || []) {
+    if (!USER_BM.includes((top.title || "").trim().toLowerCase())) continue;
+    for (const ch of top.down || []) if (ch.page >= 0) ps.add(ch.page);
+  }
   const out = new Set();
   for (const p of ps) for (const q of [p - 1, p, p + 1]) if (q >= 0 && q < n) out.add(q);
   return out;
