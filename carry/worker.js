@@ -3,7 +3,9 @@
 const pending = [];
 self.onmessage = (e) => pending.push(e);
 const mupdf = await import("./lib/mupdf.js");
-const { carry, VERSION } = await import("./carry.js");
+const { carry, prepareNew, VERSION } = await import("./carry.js");
+if (mupdf.disableICC) mupdf.disableICC();
+let prep = null;
 
 const PHASE = { open: [0, 2], scan: [2, 8], old: [8, 16], extract: [16, 18], new: [18, 78], match: [78, 88], write: [88, 94], report: [94, 100] };
 
@@ -35,8 +37,17 @@ async function handle(e) {
       self.postMessage({ type: "authors", count, bookmarks: bm, pages: n });
       return;
     }
+    if (m.cmd === "prep") {
+      // 신버전 미리 읽기
+      prep = prepareNew(mupdf, new Uint8Array(m.new));
+      prep.onPage = (d, t) => self.postMessage({ type: "prep", done: d, total: t });
+      prep.idx.then(() => self.postMessage({ type: "prepDone" }), (err) => self.postMessage({ type: "prepError", message: String(err && err.message || err) }));
+      return;
+    }
     if (m.cmd === "run") {
-      const res = await carry(mupdf, new Uint8Array(m.old), new Uint8Array(m.new), m.opts, (ph, d, t, msg) => {
+      const opts = { ...m.opts };
+      if (prep) opts.prepared = prep;
+      const res = await carry(mupdf, new Uint8Array(m.old), m.new ? new Uint8Array(m.new) : null, opts, (ph, d, t, msg) => {
         const [a, b] = PHASE[ph] || [0, 0];
         const pct = t ? a + ((b - a) * d) / t : a;
         self.postMessage({ type: "progress", phase: ph, pct, msg: msg || null });

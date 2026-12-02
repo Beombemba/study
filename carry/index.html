@@ -123,8 +123,24 @@ if ("serviceWorker" in navigator) {
   }).catch(() => { $("offTxt").textContent = ""; });
 } else $("offTxt").textContent = "";
 
-let worker = null;
+let worker = null;      // 작성자 확인용 (짧게 씀)
+let job = null;         // 신버전 미리 읽기 + 실제 처리
+let prepState = "none"; // none | running | done | error
 function newWorker() { if (worker) worker.terminate(); worker = new Worker("worker.js", { type: "module" }); return worker; }
+function startPrep() {
+  if (job) job.terminate();
+  job = new Worker("worker.js", { type: "module" });
+  prepState = "running";
+  job.onmessage = (ev) => {
+    const m = ev.data;
+    if (m.type === "prep") { if (!running) setPick($("pickNew"), state.neuFile, `미리 읽는 중 ${Math.round(100 * m.done / m.total)}%`); }
+    else if (m.type === "prepDone") { prepState = "done"; if (!running) setPick($("pickNew"), state.neuFile, "미리 읽기 완료 ✓"); }
+    else if (m.type === "prepError") { prepState = "error"; setPick($("pickNew"), state.neuFile, "미리 읽기 실패 — 버튼을 누르면 다시 시도해요"); }
+  };
+  const copy = state.neu.buf.slice(0);
+  job.postMessage({ cmd: "prep", new: copy }, [copy]);
+}
+let running = false;
 const fmtMB = (n) => (n / 1048576).toFixed(1) + "MB";
 
 function setPick(el, file, extra) {
@@ -164,8 +180,9 @@ $("fOld").onchange = async (e) => {
 };
 $("fNew").onchange = async (e) => {
   const f = e.target.files[0]; if (!f) return;
-  state.neu = { name: f.name, buf: await f.arrayBuffer() };
-  setPick($("pickNew"), f); ready();
+  state.neu = { name: f.name, buf: await f.arrayBuffer() }; state.neuFile = f;
+  setPick($("pickNew"), f, "미리 읽는 중…"); ready();
+  startPrep();
 };
 
 function showErr(t) { const b = $("errBox"); b.textContent = t; b.classList.remove("hidden"); }
@@ -181,12 +198,14 @@ $("go").onclick = async () => {
   let hiddenAt = 0;
   const onVis = () => {
     if (document.hidden) hiddenAt = Date.now();
-    else if (hiddenAt && worker) { const n = $("resumeNote"); n.textContent = `화면이 ${Math.round((Date.now() - hiddenAt) / 1000)}초 동안 꺼져 있었어요. 그동안은 멈춰 있었고, 지금 이어서 진행하고 있어요.`; n.classList.remove("hidden"); }
+    else if (hiddenAt && running) { const n = $("resumeNote"); n.textContent = `화면이 ${Math.round((Date.now() - hiddenAt) / 1000)}초 동안 꺼져 있었어요. 그동안은 멈춰 있었고, 지금 이어서 진행하고 있어요.`; n.classList.remove("hidden"); }
   };
   document.addEventListener("visibilitychange", onVis);
   let lock = null; try { lock = await navigator.wakeLock?.request("screen"); } catch (e) { /* */ }
   const t0 = Date.now();
-  const w = newWorker();
+  running = true;
+  if (!job || prepState === "error") startPrep();
+  const w = job; job = null; prepState = "none";
   w.onmessage = (ev) => {
     const m = ev.data;
     if (m.type === "progress") {
@@ -196,7 +215,8 @@ $("go").onclick = async () => {
     } else if (m.type === "done") {
       sessionStorage.removeItem("carry.running"); document.removeEventListener("visibilitychange", onVis);
       try { lock?.release(); } catch (e) { /* */ }
-      w.terminate(); worker = null;
+      w.terminate(); running = false;
+      setPick($("pickNew"), state.neuFile);
       const base = state.neu.name.replace(/\.pdf$/i, "");
       state.result = { pdf: new File([m.pdf], base + "_필기이전.pdf", { type: "application/pdf" }), report: new File([m.report], base + "_필기이전_리포트.html", { type: "text/html" }) };
       const c = m.summary.counts || {};
@@ -209,14 +229,14 @@ $("go").onclick = async () => {
     } else if (m.type === "error") {
       sessionStorage.removeItem("carry.running"); document.removeEventListener("visibilitychange", onVis);
       try { lock?.release(); } catch (e) { /* */ }
-      w.terminate(); worker = null; $("go").disabled = false;
+      w.terminate(); running = false; $("go").disabled = false;
       showErr("처리 중 오류가 났어요: " + m.message + "\n" + (m.stack || "").split("\n").slice(0, 4).join("\n"));
     }
   };
-  w.onerror = (ev) => { showErr("작업을 시작하지 못했어요 (" + (ev.message || "worker error") + "). 사파리를 최신 버전으로 업데이트해 주세요."); $("go").disabled = false; };
+  w.onerror = (ev) => { showErr("작업을 시작하지 못했어요 (" + (ev.message || "worker error") + "). 사파리를 최신 버전으로 업데이트해 주세요."); $("go").disabled = false; running = false; };
   // 복사본을 "이전(transfer)"해서 메모리에 같은 PDF가 두 벌 생기지 않게
-  const oc = state.old.buf.slice(0), nc = state.neu.buf.slice(0);
-  w.postMessage({ cmd: "run", old: oc, new: nc, opts: { skipAuthors: skip, keepCompany: true, oldName: state.old.name, newName: state.neu.name } }, [oc, nc]);
+  const oc = state.old.buf.slice(0);
+  w.postMessage({ cmd: "run", old: oc, opts: { skipAuthors: skip, keepCompany: true, oldName: state.old.name, newName: state.neu.name } }, [oc]);
 };
 
 function download(file) {

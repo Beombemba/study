@@ -3,7 +3,7 @@
 // 모든 처리는 이 기기 안에서만 이루어진다 (네트워크 사용 없음).
 import { ratio, partialRatioAlignment, opcodes } from "./fuzz.js";
 
-export const VERSION = "1.1.0";
+export const VERSION = "1.2.0";
 
 // ---------------------------------------------------------------- 정규화
 const MAP = new Map();
@@ -1098,6 +1098,20 @@ async function authorsIn(doc) {
 }
 
 /**
+ * 신버전 PDF를 미리 열고 글자 색인을 만들기 시작한다 (파일을 고르자마자 호출).
+ * 반환: { doc, idx: Promise<TextIndex>, onPage: 진행 콜백(교체 가능) }
+ */
+export function prepareNew(mupdf, newBytes) {
+  if (mupdf.disableICC) mupdf.disableICC();
+  const prep = { doc: mupdf.Document.openDocument(newBytes, "application/pdf"), onPage: null };
+  prep.idx = (async () => {
+    const furn = await detectFurniture(mupdf, prep.doc);
+    return TextIndex.fromPdf(mupdf, prep.doc, { furniture: furn, onPage: (d, t) => prep.onPage && prep.onPage(d, t) });
+  })();
+  return prep;
+}
+
+/**
  * @param mupdf  import * as mupdf from "mupdf"
  * @param oldBytes/newBytes  Uint8Array
  * @param opts { skipAuthors:[], keepCompany:false, reviewNotes:true, oldName, newName, report:true }
@@ -1107,7 +1121,10 @@ export async function carry(mupdf, oldBytes, newBytes, opts = {}, progress = () 
   const t0 = Date.now();
   if (mupdf.disableICC) mupdf.disableICC();
   const oldDoc = mupdf.Document.openDocument(oldBytes, "application/pdf");
-  const newDoc = mupdf.Document.openDocument(newBytes, "application/pdf");
+  // opts.prepared: prepareNew()로 미리 읽기 시작한 신버전 (없으면 여기서 시작)
+  const prep = opts.prepared || prepareNew(mupdf, newBytes);
+  const newDoc = prep.doc;
+  prep.onPage = (d, t) => progress("new", d, t);
   progress("open", 1, 1, `구버전 ${oldDoc.countPages()}쪽 / 신버전 ${newDoc.countPages()}쪽`);
   const pages = await annotatedPages(oldDoc);
   progress("old", 0, 1, "구버전 필기 주변 글자 읽는 중");
@@ -1120,9 +1137,7 @@ export async function carry(mupdf, oldBytes, newBytes, opts = {}, progress = () 
   const nAnn = items.filter((i) => i.kind !== "bookmark" && i.kind !== "bookmark_group").length;
   const nBm = items.filter((i) => i.kind === "bookmark").length;
   progress("extract", 1, 1, `필기 ${nAnn}개, 북마크 ${nBm}개` + (skipped.length ? ` (회사 표시 ${skipped.length}개 제외)` : ""));
-  if (mupdf.emptyStore) mupdf.emptyStore();
-  const furn = await detectFurniture(mupdf, newDoc);
-  const newIdx = await TextIndex.fromPdf(mupdf, newDoc, { furniture: furn, onPage: (d, t) => progress("new", d, t) });
+  const newIdx = await prep.idx;
   if (mupdf.emptyStore) mupdf.emptyStore();
   progress("match", 0, items.length, "같은 문장 찾는 중");
   await resolve(items, newIdx, (d, t) => progress("match", d, t));
