@@ -1,334 +1,352 @@
 ---
 name: ATP CBT
-description: A members-only 737 written-exam drill bank, set as a flight-crew operations manual with a night binder and a day page.
+description: A members-only pilot question bank where every subject is its own colour space.
 colors:
-  boeing-blue: "#1D5FAD"
-  boeing-blue-pressed: "#174F92"
-  night-binder: "#0A1424"
-  night-sheet: "#0D192C"
-  night-card: "#0F1D32"
-  night-raised: "#132339"
-  night-tab-stock: "#081120"
-  night-hover: "#16283F"
-  night-hairline: "#1C2F4A"
-  night-rule: "#28405F"
-  night-signal-blue: "#4A8EE0"
-  night-heading-blue: "#93BBEE"
-  night-ink: "#E7ECF3"
-  night-ink-2: "#A6B4C8"
-  night-ink-3: "#7889A2"
-  night-correct: "#43C08A"
-  night-correct-solid: "#1C7F55"
-  night-warning: "#F06A5D"
-  night-warning-solid: "#B83227"
-  night-caution: "#E8BC45"
-  day-desk: "#E6EBF1"
-  day-page: "#FFFFFF"
-  day-raised: "#F1F4F8"
-  day-tab-stock: "#EDF1F6"
-  day-hover: "#F3F6FA"
-  day-hairline: "#D8E0EA"
-  day-rule: "#BDC9D8"
-  day-heading-blue: "#164C8C"
-  day-ink: "#0D1626"
-  day-ink-2: "#435369"
-  day-ink-3: "#64758C"
-  day-correct: "#16804D"
-  day-warning: "#C0352A"
-  day-caution: "#8F6600"
-  day-caution-wash: "#FBF0D0"
+  737-ink: "#2F3FB5"
+  737-fill: "#2F3FB5"
+  737-fill-pressed: "#2433A0"
+  737-ground: "#E8EBFA"
+  737-night-ink: "#8D99FF"
+  737-night-fill: "#3C4CD2"
+  737-night-fill-pressed: "#4A5AE0"
+  737-night-ground: "#0E1024"
+  737-night-card: "#191C36"
+  atp-ink: "#0B7466"
+  atp-fill: "#0F7C6E"
+  atp-fill-pressed: "#0B6A5E"
+  atp-ground: "#E2F1EE"
+  atp-night-ink: "#4FD1BC"
+  atp-night-fill: "#0F7C6E"
+  atp-night-fill-pressed: "#13917F"
+  atp-night-ground: "#091614"
+  atp-night-card: "#132522"
+  tw-ink: "#B02E62"
+  tw-fill: "#B4325F"
+  tw-fill-pressed: "#992850"
+  tw-ground: "#F7E7EE"
+  tw-night-ink: "#FF85B0"
+  tw-night-fill: "#B4325F"
+  tw-night-fill-pressed: "#C83E6E"
+  tw-night-ground: "#1A0C13"
+  tw-night-card: "#2A1621"
+  toeic-ink: "#6236CC"
+  toeic-fill: "#6A3FD4"
+  toeic-fill-pressed: "#5832B8"
+  toeic-ground: "#EEE9FB"
+  toeic-night-ink: "#B49BFF"
+  toeic-night-fill: "#6A3FD4"
+  toeic-night-fill-pressed: "#7A50E2"
+  toeic-night-ground: "#110D21"
+  toeic-night-card: "#1D1834"
+  graphite-ink: "#33415E"
+  graphite-fill: "#36486B"
+  graphite-fill-pressed: "#2B3A58"
+  graphite-ground: "#E7EBF1"
+  graphite-night-ink: "#9DB2D8"
+  graphite-night-fill: "#4A64A0"
+  graphite-night-fill-pressed: "#5873B0"
+  graphite-night-ground: "#0D1016"
+  graphite-night-card: "#181C26"
+  card: "#FFFFFF"
+  night-card: "#1A1C2B"
+  ink: "#11131F"
+  ink-secondary: "#5A5E76"
+  ink-tertiary: "#646880"
+  night-ink: "#ECEDF4"
+  night-ink-secondary: "#A7AAC0"
+  night-ink-tertiary: "#8084A0"
+  raised: "rgba(17,19,34,.045)"
+  night-raised: "rgba(255,255,255,.06)"
+  divider: "rgba(17,19,34,.07)"
+  night-divider: "rgba(255,255,255,.07)"
+  pass-green: "#13804F"
+  borderline-amber: "#A86400"
+  fail-red: "#D2372C"
+  night-pass-green: "#3FCB8A"
+  night-borderline-amber: "#F2B53C"
+  night-fail-red: "#FF6B5E"
 typography:
   display:
-    fontFamily: "IBM Plex Sans KR, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
-    fontSize: "40px"
-    fontWeight: 900
-    lineHeight: 1
-    letterSpacing: "-0.04em"
-  headline:
-    fontFamily: "IBM Plex Sans KR, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
-    fontSize: "24px"
-    fontWeight: 900
-    lineHeight: 1.25
-    letterSpacing: "-0.02em"
-  numeral:
-    fontFamily: "IBM Plex Sans KR, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
-    fontSize: "24px"
-    fontWeight: 900
-    lineHeight: 1
-    letterSpacing: "-0.04em"
-    fontFeature: "tnum"
-  question-number:
-    fontFamily: "IBM Plex Sans KR, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
-    fontSize: "30px"
-    fontWeight: 900
-    lineHeight: 1
-    letterSpacing: "-0.03em"
-    fontFeature: "tnum"
-  title:
-    fontFamily: "IBM Plex Sans KR, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
-    fontSize: "17px"
-    fontWeight: 900
-    letterSpacing: "-0.01em"
-  question:
-    fontFamily: "IBM Plex Sans KR, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
-    fontSize: "17px"
-    fontWeight: 600
-    lineHeight: 1.8
-  body:
-    fontFamily: "IBM Plex Sans KR, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
-    fontSize: "15px"
-    fontWeight: 400
-    lineHeight: 1.85
-  meta:
-    fontFamily: "IBM Plex Sans KR, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
-    fontSize: "12.5px"
-    fontWeight: 400
-    lineHeight: 1.5
-    fontFeature: "tnum"
-  label:
-    fontFamily: "IBM Plex Sans KR, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
-    fontSize: "11px"
+    fontFamily: "'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif"
+    fontSize: "32px"
     fontWeight: 800
-    letterSpacing: "0.12em"
+    lineHeight: 1.2
+    letterSpacing: "-0.04em"
+    fontFeature: "\"tnum\", \"ss06\""
+  question-number:
+    fontFamily: "'Pretendard Variable', Pretendard, system-ui, sans-serif"
+    fontSize: "32px"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "-0.035em"
+  headline:
+    fontFamily: "'Pretendard Variable', Pretendard, system-ui, sans-serif"
+    fontSize: "28px"
+    fontWeight: 800
+    lineHeight: 1.2
+    letterSpacing: "-0.03em"
+  hero-title:
+    fontFamily: "'Pretendard Variable', Pretendard, system-ui, sans-serif"
+    fontSize: "23px"
+    fontWeight: 800
+    lineHeight: 1.25
+    letterSpacing: "-0.03em"
+  title:
+    fontFamily: "'Pretendard Variable', Pretendard, system-ui, sans-serif"
+    fontSize: "20px"
+    fontWeight: 800
+    letterSpacing: "-0.025em"
+  question:
+    fontFamily: "'Pretendard Variable', Pretendard, system-ui, sans-serif"
+    fontSize: "18px"
+    fontWeight: 600
+    lineHeight: 1.75
+    letterSpacing: "-0.015em"
+  body:
+    fontFamily: "'Pretendard Variable', Pretendard, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: "-0.01em"
+  figure:
+    fontFamily: "'Pretendard Variable', Pretendard, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 800
+    fontFeature: "\"tnum\""
+  label:
+    fontFamily: "'Pretendard Variable', Pretendard, system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 600
+    lineHeight: 1.5
 rounded:
-  sm: "4px"
-  md: "6px"
+  chip: "10px"
+  control: "12px"
+  option: "16px"
+  group: "18px"
+  hero: "22px"
+  flashcard: "24px"
+  cover: "28px"
+  pill: "999px"
 spacing:
-  xs: "4px"
-  sm: "8px"
-  md: "12px"
-  lg: "20px"
-  xl: "30px"
-  page-wide: "36px"
+  gutter: "16px"
+  row-x: "16px"
+  row-y: "14px"
+  group-pad: "18px"
+  stack: "8px"
+  pill-gap: "6px"
+  section: "30px"
 components:
   button-primary:
-    backgroundColor: "{colors.boeing-blue}"
-    textColor: "#FFFFFF"
-    typography: "{typography.title}"
-    rounded: "{rounded.sm}"
+    backgroundColor: "{colors.737-fill}"
+    textColor: "{colors.card}"
+    rounded: "{rounded.control}"
     padding: "12px 18px"
+    typography: "{typography.body}"
   button-primary-hover:
-    backgroundColor: "{colors.boeing-blue-pressed}"
-  button-ghost-night:
-    backgroundColor: "{colors.night-card}"
-    textColor: "{colors.night-ink}"
-    rounded: "{rounded.sm}"
+    backgroundColor: "{colors.737-fill-pressed}"
+  button-ghost:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
     padding: "12px 18px"
   icon-button:
-    rounded: "{rounded.sm}"
-    size: "38px"
-  input-night:
-    backgroundColor: "{colors.night-card}"
-    textColor: "{colors.night-ink}"
-    rounded: "{rounded.sm}"
-    padding: "13px 14px"
-  option-night:
-    backgroundColor: "{colors.night-card}"
-    textColor: "{colors.night-ink}"
-    rounded: "{rounded.sm}"
-    padding: "13px 14px"
-  option-index-selected:
-    backgroundColor: "{colors.boeing-blue}"
-    textColor: "#FFFFFF"
-    rounded: "{rounded.sm}"
-    size: "28px"
-  option-index-correct-night:
-    backgroundColor: "{colors.night-correct-solid}"
-    textColor: "#FFFFFF"
-    rounded: "{rounded.sm}"
-    size: "28px"
-  option-index-wrong-night:
-    backgroundColor: "{colors.night-warning-solid}"
-    textColor: "#FFFFFF"
-    rounded: "{rounded.sm}"
-    size: "28px"
-  callout:
-    rounded: "{rounded.sm}"
-    padding: "11px 14px"
-  chapter-tab-rail:
-    backgroundColor: "{colors.night-tab-stock}"
-    width: "40px"
-  chapter-tab-rail-wide:
-    width: "168px"
-  segment-on:
-    backgroundColor: "{colors.boeing-blue}"
-    textColor: "#FFFFFF"
-    rounded: "{rounded.sm}"
-    padding: "8px 14px"
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.ink-secondary}"
+    rounded: "{rounded.pill}"
+    size: "40px"
+  space-pill:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.ink-secondary}"
+    rounded: "{rounded.pill}"
+    padding: "9px 15px"
+  space-pill-active:
+    backgroundColor: "{colors.737-fill}"
+    textColor: "{colors.card}"
+  resume-hero:
+    backgroundColor: "{colors.737-fill}"
+    textColor: "{colors.card}"
+    rounded: "{rounded.hero}"
+    padding: "20px 20px 18px"
+  grouped-list:
+    backgroundColor: "{colors.card}"
+    rounded: "{rounded.group}"
+    padding: "13px 6px 13px 14px"
+  answer-option:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.option}"
+    padding: "15px 16px"
+  input:
+    backgroundColor: "{colors.raised}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
+    padding: "14px 16px"
+  segmented-tabs:
+    backgroundColor: "{colors.raised}"
+    rounded: "{rounded.pill}"
+    padding: "3px"
 ---
 
 # Design System: ATP CBT
 
 ## Overview
 
-**Creative North Star: "The Flight-Crew Operations Manual"**
+**Creative North Star: "Spaces"**
 
-The question bank is set as an FCOM. Each 737 chapter is a manual chapter with a heavy numeral and an index tab on the page edge. A chapter you have answered wrongly carries an amber revision bar in the outer margin, the way a revised manual page carries a change bar. Feedback arrives as manual callouts: CAUTION for things to review, WARNING for a wrong answer, a green CORRECT block when you get it right. A running head across the top of every sheet names the manual and the reader (or the revision date on the cover). The screen should read like a document a pilot already trusts. It should not look like a game or a dashboard.
+Every subject is its own colour space, the way Arc gives each workspace a colour. The 737 type written lives in indigo, the ATP subjects in teal, 트리니티 basic training in rose, TOEIC vocabulary in violet, and loose question sets plus the 필기 이전 (carry) tool in graphite. Switching subject re-tints the whole shell in one move: the ground, the primary fills, the progress bars, the focus ring, the selection highlight, even the browser's theme colour. Nothing else in the system carries identity; the space colour does all of it.
 
-There are two scenes, and they get two material states of the same manual. **Night** is the navy-black binder (default on phones and narrow or touch screens): paper-white ink on deep navy, no large bright fields, and a brighter signal blue for focus and progress so it stays legible in a dark room. **Day** is a white manual page on a cool grey desk (default on hover-and-fine-pointer desktops at 860px and up). It runs ink-dark with Boeing blue at full strength. The reader can switch between them, and the choice is remembered.
+Content sits in Apple-style grouped inset lists: white (day) or raised ink (night) groups with generous corners on a soft tint of the current space. Type is Pretendard throughout, heavy 800 for titles and every figure that matters, with tabular numerals everywhere so accuracy columns align. Density is calm and phone-first: one-handed taps, 40px icon targets, rows of 13-15px vertical padding. The system refuses both the generic white-card study app and costume manual styling (binder chrome, printed-manual labels, hairline-only ruling).
 
-The system is dense, flat and ruled. Structure comes from hairline rules, a 2px Boeing-blue rule under the running head and top bar, tabular figures and a restrained IBM Plex weight scale. It never uses fills, gradients, glows or shadows. The question text is the product, so it gets the largest reading size and the most generous line height on any screen.
+Day and night are equal citizens. Night is not an inverted day: each space gets its own deep tinted ground, its own raised card ink, and a lighter, more luminous ink colour so space-coloured text stays readable in a dark room.
 
 **Key Characteristics:**
-- Two token sets on one structure: `[data-theme=night]` (navy binder) and `[data-theme=day]` (white page on grey desk).
-- Boeing blue is the only action colour. Green appears only for correct answers. Amber means CAUTION or weak, red means WARNING or wrong.
-- IBM Plex Sans KR throughout, 400 to 700 (IBM Plex Mono for numerals), with tabular figures set on the body.
-- Corners are small and square-shouldered: 4px for controls, 6px for containers.
-- Hairline borders, 1.5px callout frames and 2px blue structural rules. No gradients, no glow.
-- Signature devices: the chapter index tab rail coloured by accuracy, revision bars, heavy chapter numerals, the running head and a docked resume bar.
+- One colour per subject; the space colour re-tints the entire shell, day and night.
+- Grouped inset lists on a tinted ground; rows divided by a faint inset line, never a hairline grid.
+- Pretendard Variable as the only face, 800-weight titles, tabular figures.
+- State colours (green, amber, red) only on figures and answer-option states.
+- Pills for navigation and filters; 12px controls; 16px options; 18px groups; 22px hero.
+- Motion is short and springy (cubic-bezier(.2,.8,.2,1)); press states scale down slightly.
 
 ## Colors
 
-Colours work as manual signals on neutral navy or white stock. Each hue has one job and nothing in the palette is decorative.
+A five-space palette over a shared neutral ink, each space defined as a matched day/night set of ink, fill, pressed fill, ground, and (night) card.
 
-### Primary
-- **Boeing Blue** (boeing-blue): the action colour in both themes. It fills primary buttons, the selected option index, active segments and tabs, and the hovered rail tab. It is also the 2px rule under the running head and top bar, the flipped flash card's frame, the selection highlight and the checkbox accent. Hover and pressed use Boeing Blue Pressed.
-- **Night Signal Blue** (night-signal-blue): night-only lift of the action blue. It is used for focus outlines, input focus borders, progress fills, option hover and selected borders, and the current-question cell. In day, the same roles fall back to Boeing Blue.
-- **Heading Blue** (night-heading-blue / day-heading-blue): blue ink for chapter numerals, the question's chapter line, explanation and card-face headers, the "resume" meta text and the NOTE label.
+### Primary (one per space; only the active space's set is live)
+- **Flight-Deck Indigo** (737): the 737 type-rating space and the default when nothing is stored. Day ink and fill are the same saturated indigo; night lifts the ink to a periwinkle and deepens the ground to near-black indigo.
+- **Ops Teal** (atp): the five ATP subjects. Day ink is a shade darker than the fill to hold AA on the teal-tinted ground.
+- **Trinity Rose** (tw): 트리니티 basic training.
+- **Lexicon Violet** (toeic): TOEIC vocabulary and its flash cards.
+- **Graphite Blue** (etc and carry): additional question sets and the standalone 필기 이전 tool. The carry page hard-codes this space as its only palette, so it reads as a sibling room of the same house.
 
-### Secondary (state signals)
-- **Correct Green** (night-correct / day-correct; solid night-correct-solid): used only for correct answers and good accuracy (80% or above). It covers the CORRECT callout, the correct option and its filled index, correct cells in the question grid, and green rail tabs and percentages.
-- **Warning Red** (night-warning / day-warning; solid night-warning-solid): wrong answers, the WARNING verdict, a failed mock exam, accuracy below 60%, form errors and the wrong-answer-notes link.
-- **Caution Amber** (night-caution / day-caution, day wash day-caution-wash): weak spots and things owed review. It covers the CAUTION callout, accuracy from 60% to 79%, revision bars, the wrong-answer count in chapter meta and the stars link. In day, amber text darkens to a bronze so it stays readable on white.
+Each space exposes four roles: **ink** (space-coloured text, numbers, progress fills, focus ring, caret), **fill** (solid backgrounds behind white text: primary buttons, active pill, resume hero, selected option badge, flash-card back), **fill-pressed** (hover on fills), **ground** (page background and the frosted sticky bars). A fifth role, the **wash**, is the fill at roughly 10% alpha (13-14% at night) and backs selected options, tool icons, and answered exam-grid cells.
 
-Each state colour has a soft wash at about 7 to 13% alpha (`--okm`, `--badm`, `--warnm`) for callout and option backgrounds. The action blue has one too (`--prim`), used for the selected option and the input focus ring.
+### Tertiary (state)
+- **Pass Green**: accuracy of 80% and above, correct options, correct grid cells.
+- **Borderline Amber**: accuracy 60-79%, and the tinted caution callout.
+- **Fail Red**: accuracy under 60%, wrong options, errors, the destructive "기록 삭제" text. Each state colour has a matching low-alpha wash used behind it.
 
 ### Neutral
-- **Night Binder / Night Sheet / Night Card / Night Raised** (night-binder, night-sheet, night-card, night-raised): the four navy stock depths: page background, manual sheet and bars, controls and options, explanation header strip.
-- **Night Tab Stock** (night-tab-stock): the darker strip the index tabs sit on.
-- **Day Desk / Day Page / Day Raised / Day Tab Stock** (day-desk, day-page, day-raised, day-tab-stock): cool grey desk, white manual page, faint raised strip, tab stock.
-- **Hairline / Rule** (night-hairline, night-rule / day-hairline, day-rule): Hairline divides rows. Rule is the stronger border for controls, section heads and callout frames.
-- **Ink 1 / 2 / 3** (night-ink, night-ink-2, night-ink-3 / day-ink, day-ink-2, day-ink-3): body text, secondary meta, then quiet labels, running heads and unanswered states.
+- **Card White / Night Card**: the grouped-list surface. Each night space overrides the card with its own tinted dark (for example the 737 night card is a deep indigo-ink); the generic night card is the fallback.
+- **Ink, Ink Secondary, Ink Tertiary**: primary text, meta text and labels, tertiary hints and column headers.
+- **Raised**: a 4.5% ink tint (6% white at night) for inputs, segmented-tab tracks, option-number discs, progress-bar tracks.
+- **Divider**: a 7% ink line drawn as an inset shadow between rows; a 12% variant outlines ghost buttons.
 
 ### Named Rules
-**The One Action Colour Rule.** Anything you can press to move forward is Boeing Blue. No other hue fills a primary control.
+**The One Space Rule.** Only the active space's colour appears on a screen. Other spaces show only as the 8px dot on their switcher pill. Never mix two space colours in one view.
 
-**The Earned Green Rule.** Green means the answer was correct, or the accuracy is 80% or above. It is never used as a brand, success-banner or decoration colour.
+**The Figures-Only State Rule.** Green, amber and red mark figures (accuracy, scores, counts that are alarming) and answer-option states. They never colour headings, buttons, row backgrounds, or decoration. Primary actions are always the space fill.
 
-**The Manual Signal Rule.** Amber is CAUTION (review owed, 60 to 79%) and red is WARNING (wrong, below 60%). The 80 / 60 thresholds drive the rail, the chapter percentages and the history chips alike.
-
-**The Dark Room Rule.** Night stays navy end to end. No full-bleed white or bright fields appear in night, and white text sits only on Boeing Blue or the solid state fills.
+**The Night Ink Rule.** At night, space-coloured text uses the lighter night ink, never the fill. Fills stay saturated so white text on them keeps contrast; text in the space colour lifts toward pastel so it reads on the dark ground.
 
 ## Typography
 
-**Display Font:** IBM Plex Sans KR (with -apple-system, Apple SD Gothic Neo, Malgun Gothic)
-**Body Font:** IBM Plex Sans KR
-**Label Font:** IBM Plex Sans KR, uppercase only for Latin manual labels
+**Display Font:** Pretendard Variable (with Pretendard, -apple-system, Apple SD Gothic Neo, Malgun Gothic, system-ui)
+**Body Font:** Pretendard Variable
+**Label/Mono Font:** none distinct; the mono variable points at the same face.
 
-**Character:** One Korean grotesque across a wide weight range. Weight 900 does the work a display face would do (chapter numerals, question numbers, titles), and 400 to 600 carry the reading. Figures are tabular everywhere so percentages and counts line up in columns.
+**Character:** The Korean product standard, set heavy and tight like Toss: 800-weight titles with negative tracking, 600 for anything tappable, and tabular numerals with `ss06` across the whole document so every count, percentage and question number aligns.
 
 ### Hierarchy
-- **Display** (900, 40px, line-height 1, -0.04em): the cover title only.
-- **Question Number** (900, 30px, 34px at 860px and up, -0.03em): the big "Q n / total" numeral heading each question.
-- **Headline** (900, 24px, 21px at 420px and below, -0.02em): screen and document titles.
-- **Chapter Numeral** (900, 24px, 21px at 420px and below, -0.04em, heading blue, right-aligned in a 44px column): the heavy numeral on every chapter row.
-- **Title** (900, 17px): section heads. Volume titles step up to 20px and block heads down to 15px.
-- **Question** (600, 17px, 19px at 860px and up, line-height 1.8, pre-wrap, keep-all): question text, the largest reading size.
-- **Option** (400, 15.5px, 16.5px at 860px and up, line-height 1.65): answer options. Selected and correct options go to 700.
-- **Body** (400, 15px, line-height 1.85): explanations. Chapter names are 15px at 700.
-- **Meta** (400 to 600, 12.5px, line-height 1.5, ink-2): counts, dates and secondary facts.
-- **Label** (800, 11px, 0.12em, uppercase): running heads and table headers (0.08em). Callout labels CAUTION / WARNING / NOTE / CORRECT are 900 at 0.14em.
+- **Display** (800, 32px, 28px under 420px, 38px at 1100px and up, line-height 1.2, -0.04em): the home greeting ("○○님, 오늘도 …부터") and the 38px space-coloured title on the login cover.
+- **Question Number** (800, 32px, 36px at 860px and up, line-height 1, space ink): the big number heading each question.
+- **Headline** (800, 28px, -0.03em): screen titles.
+- **Hero Title** (800, 23px, -0.03em): the set name inside the resume card, single-line with ellipsis.
+- **Title** (800, 20px, -0.025em): section heads ("문제집", "단어장"); group titles step down to 18px/700 and 17px/700.
+- **Question** (600, 18px, 20px at 860px and up, line-height 1.75): question text, pre-wrapped, Korean keep-all breaking. Explanations drop to 15.5px at line-height 1.8.
+- **Body** (400-600, 16px, line-height 1.6): option text (17px on desktop), row names, inputs (16px to stop iOS zoom).
+- **Figure** (800, 16px, tabular): right-aligned chapter accuracy, history percentages; stat figures go to 24-28px.
+- **Label** (600, 13px, line-height 1.5, ink secondary): meta lines, column headers, run lines. No uppercase, no letterspaced caps.
 
 ### Named Rules
-**The Heavy Numeral Rule.** Chapter and question numbers are set at 900 with tight negative tracking and tabular figures. They are the visual anchors of the page, the way chapter numbers are in a manual.
+**The Tabular Rule.** Every numeral in the product is tabular. Accuracy columns are right-aligned with a fixed minimum width (46px) so figures line up down the list.
 
-**The Tabular Figures Rule.** `font-variant-numeric: tabular-nums` is set on body and buttons. Do not turn it off for any count, percentage or score.
-
-**The Reading First Rule.** The question text is always the largest non-numeral text on the screen and never drops below 17px.
+**The Heavy Title Rule.** Titles and figures are 800; interactive labels are 600-700; body is 400-600. Nothing lighter than 400 ships.
 
 ## Layout
 
-Home is **one manual sheet on a desk**. The sheet is a grid with a minmax(0,1fr) content column plus the index tab rail: a 40px rail with numbers only, widening to 168px with chapter names at 1100px and up. The sheet is capped at 880px, or 1240px from 1100px up. Content padding is 20px, or 36px at 1100px and up. In day the sheet shows white against the grey desk.
+A single centred column: 820px max on content screens (1080px for the home at desktop, with 32px side padding at 1100px and up), 680px for carry, 760px for the question column. Side gutter is 16px everywhere on phones. The home stacks: top bar (brand and icon buttons), sticky frosted space switcher, greeting, resume hero, a horizontal row of quick pills (오답 노트, 자주 틀림, 별표 with counts), then the section with a pill segmented control (목록 / 기록) and the grouped list.
 
-Every sheet opens with the **running head**: an 11px uppercase row with the manual title on the left and the reader or revision date on the right, ruled underneath in 2px Boeing blue. Sections are spaced 30px apart, and each section head carries a 1px rule. Chapter rows are ruled lists, not cards. At 1100px and up the home page splits into a 1.7fr / 1fr spread, and the right column is sticky.
+At 1100px the 737 space splits into a two-column spread (1.6fr chapters, minimum 300px sticky side column for the mock exam and tools). At 1180px the question screen adds a 250px sticky question-number grid beside the 760px question column.
 
-Working screens (quiz, exam, cards, weak) use a sticky 56px top bar with a 2px blue bottom rule and a 3px progress line. The question column is capped at 760px with 18px gutters. At 1180px and up a 250px sticky question grid joins on the right. A sticky footer carries the prev / next actions, and on home a **docked resume bar** sits sticky at the bottom of the sheet.
-
-Spacing rhythm: 4 / 6 / 8 / 12px inside components, 12px row padding, 20px page gutter, 24 to 30px between sections. Breakpoints observed: 420px (compact phone), 480px, 860px (desktop type sizes, keyboard hints, day default), 1100px (rail names, spread), 1180px (question grid).
+Rhythm: 6px between pills, 8px between options and stat tiles, 14px between groups, 30px between sections, 18px inside groups, rows at 13-15px by 14-16px. Sticky bars are 58px tall and frosted with the ground at 82-86% opacity plus an 18px blur; bottom docks respect the safe-area inset.
 
 ## Elevation & Depth
 
-The system is flat. Depth comes from stock colour (desk, then sheet, then card or raised) and from rules, never from shadows. Only two shadow values exist, and both act as lines rather than lift:
+Flat and tonal. Depth comes from the card sitting on a tinted ground, not from shadows. The only shadows are functional: inset 1px rings (row dividers, ghost-button outlines, option borders), a 1px-3px lift under the active segmented tab, and a 1.5px inset bottom edge on keyboard hint keys. Sticky bars use frosted translucency instead of drop shadows.
 
 ### Shadow Vocabulary
-- **Sheet edge** (`box-shadow: 0 0 0 1px var(--bd)`): a 1px hairline ring that separates the manual sheet from the desk.
-- **Focus wash** (`box-shadow: 0 0 0 3px var(--prim)`): a soft blue ring around a focused input, paired with a signal-blue border.
-
-Keyboard focus everywhere else is a 2px solid signal-blue outline offset 2px. Overlays are a flat navy scrim, `rgba(4,10,20,.6)`.
+- **Row divider** (`box-shadow: inset 0 1px 0 var(--bd)`): between rows in every grouped list.
+- **Ghost ring** (`box-shadow: inset 0 0 0 1px var(--bd2)`): ghost buttons at rest; becomes the space ink on hover.
+- **Option ring** (`box-shadow: inset 0 0 0 2px var(--sp)`): selected option; swaps to green or red on grading.
+- **Tab lift** (`box-shadow: 0 1px 3px rgba(17,19,34,.12)`): the active segment in a pill segmented control.
 
 ### Named Rules
-**The Ruled Not Raised Rule.** Separation is a 1px hairline, a 1.5px frame or a 2px blue structural rule. If something needs to feel separate, change the stock colour or add a rule. Do not add a drop shadow.
+**The Tint-Not-Shadow Rule.** Separate surfaces by tint (ground vs card vs raised), never by drop shadow. A new surface that seems to need a shadow needs a different tint step instead.
 
 ## Shapes
 
-Corners are small and square-shouldered: 4px on buttons, inputs, options, option indices, callouts, chips, keycaps and question-grid cells, and 6px on containers (lists, the question-grid panel, flash cards, the cover, overlays). Progress bars use a 2px radius. Spinners and the checkbox are the only round forms. Borders are hairlines of 1px. Callout frames and the option index ring are 1.5px. Structural rules (under the running head and top bar) and the current-question cell are 2px. Revision bars are a 3px amber strip outside the content edge. Keycaps get a 2px bottom border so they read as physical keys.
+Soft, nested radii that grow with the size of the object: 10px for small chips (tool icons, question-grid cells), 12px for controls (buttons, inputs, callouts, inner chapter lists), 16px for answer options and the carry primary button, 18px for grouped lists and stat tiles, 22px for the resume hero, 24px for flash cards, 28px for the login cover. Navigation, filters, icon buttons, progress bars and the space switcher are full pills (999px). No sharp corners and no visible borders on surfaces; outlines are drawn as inset rings.
 
 ## Components
 
 ### Buttons
-Compact and confident, with heavy labels on small corners.
-- **Shape:** gently squared (4px).
-- **Primary:** Boeing Blue fill, white 800-weight 14px label, 12px 18px padding. It darkens to Boeing Blue Pressed on hover and drops 1px on press.
-- **Ghost:** card fill with ink text and a 1px rule border. On hover it takes the hover stock and a signal-blue border.
-- **Caution:** ghost with amber text, used for review-type actions.
-- **Icon button:** 38px square (34px small), card fill, rule border, ink-2 icon. Icons are inline 2px-stroke SVG at 15, 18 or 22px.
-- **Disabled:** 35% opacity, not interactive.
+Solid, confident, colour-of-the-space.
+- **Shape:** gently rounded controls (12px); inside group action rows they become pills.
+- **Primary:** space fill with white 15px/700 text, 12px by 18px padding.
+- **Hover / Focus:** hover darkens to the pressed fill; press scales to 0.97; focus is a 2.5px space-ink outline at 2px offset.
+- **Ghost:** card background with a 1px inset ring; ring turns space ink on hover.
+- **Icon button:** 40px (34px small) circular card with secondary ink, turning space ink on hover; scales to 0.94 on press.
+- **Destructive:** isolated at the bottom of its section with a 28px gap, ghost style with red text.
 
-### Segments and Tabs
-A bordered strip with a 4px corner and 1px internal dividers. The active segment fills Boeing Blue with a white label. Inactive segments use 700-weight ink-2 text on the card stock.
+### Chips
+- **Space switcher pill:** card background, 14.5px/700 secondary ink, an 8px dot in the space's own colour. Active pill fills with the space colour, white text, white dot. The external carry link sits last with a chevron.
+- **Quick pill:** card background, label plus an 800 space-ink count.
+- **Segmented tabs:** a raised pill track (3px inset) with 13.5px/600 segments; the active segment is a card with the tab lift.
+- **Filter seg:** card pills; pressed state is the space fill with white text.
 
-### Inputs
-Card fill, 1px rule border, 4px corner, 13px 14px padding, 15px text. On focus the border turns signal blue and gets a 3px blue focus wash. Errors appear in a red-framed block on the red wash.
+### Cards / Containers
+- **Corner Style:** 18px for groups and stat tiles.
+- **Background:** card on the tinted ground.
+- **Shadow Strategy:** none; see Elevation.
+- **Border:** none.
+- **Internal Padding:** 18px for blocks; 13-16px rows inside lists.
 
-### Callouts (signature)
-A manual note block with a 1.5px frame, 4px corner and 11px 14px padding. It opens with a bold Latin label at 11px, 900, 0.14em.
-- **CAUTION:** amber frame, amber wash, amber label. Home uses it for the wrong-answer count.
-- **WARNING:** red frame, red wash. Used for the wrong-answer verdict and a failed mock exam.
-- **CORRECT:** green frame, green wash. Used for the right-answer verdict, a passed exam and empty states.
-- **NOTE:** neutral rule frame with a heading-blue label.
+### Inputs / Fields
+- **Style:** raised tint, no border, 12px radius, 14px by 16px padding, 16px text, tertiary-ink placeholder.
+- **Focus:** background lifts to card and a 2px space-ink ring appears.
+- **Error:** a red-washed 12px block with 13.5px/600 red text.
 
-### Quiz Options (signature)
-A full-width row: card fill, 1px rule border, 4px corner, 13px 14px padding. A 28px numbered index box with a 1.5px ring sits on the left. On hover the border turns signal blue over the hover stock.
-- **is-sel:** signal-blue border, blue wash, 700 weight. The index fills Boeing Blue.
-- **is-ok:** green border and wash, 700 weight. The index fills solid green.
-- **is-bad:** red border and wash. The index fills solid red.
-- **is-dim:** the remaining options at 72% opacity after grading.
-After grading, options are locked with `aria-disabled`. An explanation panel follows: a 1px rule box whose raised header strip reads "해설" in heading blue, with 15px / 1.85 body below.
+### Navigation
+- **Space switcher:** sticky at top, frosted ground, horizontally scrollable pills without a scrollbar.
+- **Top bar (quiz, exam, cards):** 58px frosted bar with a 3px true-length progress line in space ink along its bottom; 16px/700 title with ellipsis; counts at 14px/700.
 
-### Chapter Index Tab Rail (signature)
-A sticky full-height strip on the right edge of the home sheet, on tab stock with a rule on its left edge. There is one equal-height tab per chapter, split by hairlines. Each tab shows its number at 900, and from 1100px up the chapter name as well (12px, 700, ellipsized). Tabs are tinted by the member's accuracy: green wash at 80% or above, amber wash from 60 to 79%, red wash below 60%, ink-3 when unanswered. On hover a tab fills Boeing Blue. Tapping a tab jumps to the chapter row, which flashes the blue wash. The login cover repeats a static 16-tab rail.
+### Resume Hero (signature)
+The primary action on home. A full-width space-fill card (22px radius), white text: a small label, the set name at 23px/800, a 6px white progress bar on a 24% white track whose width is the true completion, and a footer with "done / total · %" and a play icon. Hover darkens to the pressed fill; press scales to 0.985.
 
-### Chapter Rows and Revision Bars (signature)
-A ruled row, not a card. It has three columns: a heavy chapter numeral (44px column), the name with a meta line (question count, amber wrong-answer count, blue resume percentage), and the accuracy figure (15px, 900, tinted by the same thresholds). Small icon buttons for restart and cards sit at the end. A chapter that still has wrong answers carries a **revision bar**: a 3px amber strip in the outer margin, outside the content edge.
+### Chapter Row (signature)
+A three-column grid: right-aligned space-ink number (17px/800), name (16px/600) with meta beneath, and a right-aligned accuracy figure (16px/800) tinted green, amber or red by score, or a dash when unattempted. On hover the other rows dim to 62%; on press the others dim to 55% and the pressed row scales to 0.99, so the focused row lifts while the rest recede.
 
-### Running Head
-An 11px, 800-weight uppercase row with 0.12em tracking in ink-3. The manual title sits left and the member name or revision date right, over a 2px Boeing-blue rule. It appears on every document-type sheet (home, cover, results, cards).
+### Answer Option (signature)
+A 16px-radius card with a 28px circular number disc on the raised tint. Hover draws a 1.5px space-ink ring; selection draws a 2px ring, the space wash, and fills the disc with the space colour. Grading swaps to green or red ring, wash and disc (dark text on the disc at night); unchosen options dim to 60%.
 
-### Docked Resume Bar
-A sticky bottom band on the sheet stock with a top rule and safe-area padding. It holds one full-width primary button: a play icon, "이어서 풀기 · set name" (ellipsized), and the progress percentage right-aligned at 85% opacity.
-
-### Question Grid and Keyboard Hints
-Square cells in an auto-fill grid with a minimum of 40px, 4px corners and 12px 800-weight figures. Correct cells are green, wrong cells red, answered (exam) cells blue wash, and the current cell has a 2px signal-blue border. On hover-capable screens at 860px and up, a centred hint line shows keycaps for 1 to 4 to select, the arrow keys to move, Enter for next and S to star. Keycaps are on raised stock with a 2px bottom border.
-
-### Flash Cards
-A 6px card at least 280px tall that flips 180° in 0.45s. The front has a rule border, and the back a 1.5px Boeing-blue frame. Each face opens with an 11px, 900, 0.12em heading-blue label over a hairline.
+### Flash Card
+24px-radius card that flips in 3D over 0.5s; the front is the card surface, the back is the space fill with white text.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** define every colour through the theme custom properties so night and day both resolve. A new surface must render correctly under `[data-theme=night]` and `[data-theme=day]`.
-- **Do** use Boeing Blue (the `--pri-s` role) for every primary action, and the signal-blue `--pri` role for focus, progress and selected borders.
-- **Do** colour accuracy with the 80 / 60 thresholds: green at 80% or above, amber from 60 to 79%, red below 60%.
-- **Do** report state as a manual callout (CAUTION / WARNING / NOTE / CORRECT) with a 1.5px frame and its wash.
-- **Do** set counts, percentages and numerals with tabular figures. Set chapter and question numerals at 900.
-- **Do** separate content with 1px hairlines and 2px blue structural rules, keeping corners at 4px (controls) and 6px (containers).
-- **Do** keep the question at 17px or larger with a line height of 1.8, and keep keyboard hints and full keyboard operation on desktop.
+- **Do** drive every identity colour from the active space's tokens (ink, fill, pressed fill, ground, wash) so a space switch re-tints everything at once.
+- **Do** define every new space as a full day and night set, with a lighter night ink and a tinted night ground and card.
+- **Do** put content in grouped inset lists (18px) on the tinted ground, rows separated by a 7% inset line.
+- **Do** set titles and important figures at 800 in Pretendard with tabular numerals, right-aligning accuracy columns.
+- **Do** draw progress bars at true proportion, 6px tall, full pill, space ink on the raised track.
+- **Do** use pills (999px) for navigation, filters and icon buttons; 12px for controls; 16px for options.
+- **Do** transition the ground colour over 0.45s and use the view transition for a space switch, with a reduced-motion fallback that removes it.
 
 ### Don't:
-- **Don't** use gradients, glows, coloured shadows or drop shadows for elevation. The only shadows are the 1px sheet ring and the 3px input focus wash.
-- **Don't** use green for anything except a correct answer or accuracy of 80% or above. Don't use amber or red decoratively.
-- **Don't** introduce a second action hue, or fill a primary control with anything other than Boeing Blue.
-- **Don't** put large bright fields in the night theme.
-- **Don't** wrap chapter rows in cards. Chapters are ruled manual rows with an index tab, not tiles.
-- **Don't** use emoji or glyph characters as UI icons. Icons are inline 2px-stroke SVG. Emoji inside question data render unchanged.
-- **Don't** add a third typeface. IBM Plex Sans KR covers text; IBM Plex Mono is reserved for index numerals, question numbers, percentages and option keys.
+- **Don't** use green, amber or red on anything but figures, answer-option states, and their washes.
+- **Don't** show two space colours in one view; other spaces appear only as switcher dots.
+- **Don't** separate surfaces with drop shadows or hairline borders; use tint steps and inset row lines.
+- **Don't** add a second typeface, uppercase letterspaced labels, or proportional numerals.
+- **Don't** put large bright fields on screen at night; the night ground is always the deep tinted dark.
+- **Don't** bring back manual costume devices: binder chrome, printed-manual CAUTION/WARNING plates, or hairline-only ruling.

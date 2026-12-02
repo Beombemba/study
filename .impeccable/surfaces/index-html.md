@@ -2,23 +2,23 @@
 version: 1
 slug: "index-html"
 primary_target: "index.html"
-related_targets: []
+related_targets: ["carry/index.html"]
 ---
 
-# Surface: ATP CBT app (all screens)
+# Surface: ATP CBT app (all screens) + carry (필기 이전)
 
-Mode: Operate. Audience: airline pilot study group (737 type written). Two scenes: phone at night/transit (dark), PC at desk (light).
+Mode: Operate. Audience: airline pilot study group (737 type written, ATP subjects, TOEIC) plus the carry manual-annotation tool. Phones and iPads between duties, often at night; PC at a desk. Craft bar named by the owner: Apple, Toss, Notion/Arc. Owner rejected the FCOM-manual look as "AI-like".
 
 ## Direction contract
 
-THESIS: The question bank is a flight-crew operations manual. Chapters are FCOM chapters with index tabs; weak spots carry revision marks. Refuses the generic gradient-card study app.
+THESIS: Every subject is its own colour space, the way Arc gives each workspace a colour. Switching subject re-tints the whole shell. Refuses both the generic white-card study app and the costume manual.
 
-OWN-WORLD: Night = navy-black manual binder (#0B1626) with paper-white ink, Boeing blue (#1D5FAD) for action and headings, CAUTION amber and WARNING red as the only state colors, green for correct. Day = white manual page on cool grey desk. Gothic A1 throughout, heavy chapter numerals, tabular figures, hairline rules, 4px radii, no gradients, no glow.
+OWN-WORLD: Pretendard throughout (the Korean product standard), heavy 800 titles, tabular figures. Ground is a soft tint of the current space; content sits on white (day) or raised ink (night) grouped inset lists with 18px corners, no hairline-only ruling. Spaces: 737 indigo #2F3FB5, ATP subjects teal #0F7C6E, TOEIC violet #7A4DE0, carry graphite-blue. State colours: green ≥80, amber 60-79, red <60, only on figures. Pill space switcher, 14px pill buttons, solid space-colour primary.
 
-STORY: Member opens app, sees which chapters are weak from the tab rail colors, resumes or drills one chapter, reads each question like a manual paragraph, gets correct/incorrect as NOTE/WARNING style blocks.
+STORY: Member opens the app, lands in the last space, sees a big greeting and the resume card in the space colour, scans chapters with right-aligned accuracy, taps one to drill. Switching space changes colour and content in one move.
 
-FIRST VIEWPORT: Home: document header (manual title, member, revision date, progress), CAUTION callout for wrong/weak counts, chapter list (number, name, count, accuracy) with right-edge chapter index tab rail coloured by accuracy, primary "이어서 풀기" bottom.
+FIRST VIEWPORT: Top: pill space switcher. Below: 34px greeting/title on the tinted ground, then the solid space-colour resume card with a true-proportion progress bar, then a white grouped list of chapters (number, name, count, accuracy). Primary action = resume card.
 
-FORM: Boeing FCOM manual, pick card (my rank 1). seed:0f4e2d7bddbde4a2
+FORM: Arc Spaces + Apple grouped lists, assigned direction (my rank 6). seed:771b71227bcc5d7e. Raises: aligned tabular figures (ikeda), isolated destructive actions (console), true-length progress bars (labanotation), focused row lifts while others dim (streaming).
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

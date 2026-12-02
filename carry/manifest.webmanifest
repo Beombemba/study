@@ -1,2 +1,2 @@
 { "name": "필기 이전", "short_name": "필기 이전", "start_url": "./", "scope": "./", "display": "standalone",
-  "background_color": "#0A1424", "theme_color": "#0A1424", "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }] }
+  "background_color": "#E7EBF1", "theme_color": "#E7EBF1", "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }] }
