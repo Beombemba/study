@@ -3,106 +3,189 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f1b33">
+<meta name="theme-color" content="#0A1424">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="필기 이전">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.png">
-<title>필기 이전 · 매뉴얼 개정판</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<title>필기 이전</title>
+<script>(function(){var t=null;try{t=JSON.parse(localStorage.getItem('v4_theme'))}catch(e){}if(t!=='day'&&t!=='night'){t=(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>=860)?'day':'night'}document.documentElement.setAttribute('data-theme',t)})()</script>
 <style>
-:root{--bg:#f3f5f8;--card:#fff;--ink:#16213a;--sub:#5d6880;--line:#e3e7ee;--accent:#0f1b33;--blue:#2563eb;--ok:#15803d;--warn:#b45309;--bad:#b91c1c}
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
-header{background:var(--accent);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 22px 18px}
-header h1{margin:0;font-size:21px;letter-spacing:-.2px}
-header p{margin:6px 0 0;font-size:13.5px;opacity:.78}
-main{max-width:760px;margin:0 auto;padding:18px 16px 60px}
-.card{background:var(--card);border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(15,27,51,.06),0 0 0 1px var(--line)}
-.card h2{margin:0 0 12px;font-size:15px;color:var(--sub);font-weight:600}
-.pick{display:flex;align-items:center;gap:12px;padding:14px;border:1.5px dashed #c8cfdb;border-radius:12px;cursor:pointer;margin-bottom:10px;background:#fafbfd}
-.pick:hover{border-color:var(--blue)}
-.pick.has{border-style:solid;border-color:#9fb7ea;background:#f4f7ff}
-.pick .tag{flex:none;width:56px;text-align:center;font-size:12px;font-weight:700;border-radius:8px;padding:6px 0;background:#e8ecf3;color:var(--sub)}
-.pick.has .tag{background:var(--blue);color:#fff}
-.pick .name{font-size:15px;word-break:break-all}
-.pick .meta{font-size:12.5px;color:var(--sub);margin-top:2px}
+:root{--mono:'IBM Plex Mono',ui-monospace,monospace;--fn:'IBM Plex Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--r:6px;--rs:4px;--blue:#1D5FAD}
+:root,[data-theme=night]{color-scheme:dark;--bg:#0A1424;--sf:#0D192C;--raised:#132339;--card:#0F1D32;--bd:#1C2F4A;--bd2:#28405F;--pri:#4A8EE0;--pri-s:#1D5FAD;--prit:#93BBEE;--prim:rgba(74,142,224,.13);--ok:#43C08A;--okm:rgba(67,192,138,.11);--bad:#F06A5D;--badm:rgba(240,106,93,.11);--warn:#E8BC45;--warnm:rgba(232,188,69,.11);--t:#E7ECF3;--t2:#A6B4C8;--t3:#7889A2;--tab:#081120;--hover:#16283F}
+[data-theme=day]{color-scheme:light;--bg:#E6EBF1;--sf:#FFFFFF;--raised:#F1F4F8;--card:#FFFFFF;--bd:#D8E0EA;--bd2:#BDC9D8;--pri:#1D5FAD;--pri-s:#1D5FAD;--prit:#164C8C;--prim:rgba(29,95,173,.08);--ok:#16804D;--okm:rgba(22,128,77,.08);--bad:#C0352A;--badm:rgba(192,53,42,.07);--warn:#8F6600;--warnm:#FBF0D0;--t:#0D1626;--t2:#435369;--t3:#64758C;--tab:#EDF1F6;--hover:#F3F6FA}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font-family:var(--fn);background:var(--bg);color:var(--t);min-height:100dvh;word-break:keep-all;overflow-wrap:break-word;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+button{font-family:var(--fn);cursor:pointer;border:none;background:none;color:inherit;font-variant-numeric:tabular-nums}
+a{color:inherit}
+::selection{background:var(--blue);color:#fff}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:3px}::-webkit-scrollbar-track{background:transparent}
+.ico{width:18px;height:18px;flex-shrink:0;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hidden{display:none!important}
+
+/* the sheet */
+.sheet{max-width:760px;margin:0 auto;min-height:100dvh;background:var(--sf);box-shadow:0 0 0 1px var(--bd);padding:0 20px calc(40px + env(safe-area-inset-bottom))}
+.run{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 0 10px;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--t3);text-transform:uppercase;border-bottom:2px solid var(--blue)}
+.run .r{display:flex;align-items:center;gap:12px;letter-spacing:.06em}
+.ib{width:34px;height:34px;border-radius:var(--rs);border:1px solid var(--bd2);background:var(--card);color:var(--t2);display:inline-flex;align-items:center;justify-content:center;transition:background .15s,color .15s,border-color .15s}
+.ib .ico{width:15px;height:15px}
+.title{padding:26px 0 4px}
+.h1{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.lede{margin-top:8px;font-size:14.5px;line-height:1.7;color:var(--t2);max-width:56ch}
+
+/* steps: numbered because the order is the procedure */
+.step{display:grid;grid-template-columns:36px minmax(0,1fr);gap:0 12px;margin-top:30px}
+.step>.n{font-family:var(--mono);font-size:24px;font-weight:600;line-height:1;letter-spacing:-.04em;color:var(--prit);text-align:right;padding-top:1px}
+.step-hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--bd2)}
+.step-hd h2{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.step-hd .meta{font-size:12.5px;color:var(--t3);font-weight:600}
+.step-bd{grid-column:2}
+
+/* file rows */
+.pick{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px solid var(--bd);cursor:pointer;transition:background .15s}
+.pick .tag{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--t3);line-height:1.35}
+.pick .tag b{display:block;font-size:13.5px;letter-spacing:0;color:var(--t);font-weight:700}
+.pick .name{font-size:15px;font-weight:600;color:var(--t2);word-break:break-all}
+.pick .meta{font-size:12.5px;color:var(--t3);margin-top:3px;line-height:1.5}
+.pick .act{font-size:13px;font-weight:700;color:var(--prit);padding:7px 12px;border:1px solid var(--bd2);border-radius:var(--rs);background:var(--card);white-space:nowrap}
+.pick.has .name{color:var(--t)}
+.pick.has .tag{color:var(--prit)}
 .pick input{display:none}
-.authors label{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
-.authors label:last-child{border:0}
-.authors input{width:20px;height:20px}
-.authors small{color:var(--sub);margin-left:auto}
-.hint{font-size:13px;color:var(--sub);line-height:1.55;margin:8px 0 0}
-button.primary{width:100%;padding:15px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-size:16.5px;font-weight:600;cursor:pointer}
-button.primary:disabled{background:#a9b6cf;cursor:default}
-button.sec{padding:11px 14px;border:1px solid #c8cfdb;border-radius:10px;background:#fff;font-size:15px;color:var(--ink);cursor:pointer}
-.bar{height:10px;background:#e6eaf1;border-radius:6px;overflow:hidden;margin:6px 0 10px}
-.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
-#status{font-size:14px;color:var(--sub);min-height:20px}
-.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 14px}
-.sum div{background:#f6f8fb;border-radius:10px;padding:12px;text-align:center}
-.sum b{display:block;font-size:24px}
+.pick:focus-within{outline:2px solid var(--pri);outline-offset:-2px}
+.note{display:flex;gap:10px;margin-top:14px;border:1.5px solid var(--bd2);border-radius:var(--rs);padding:11px 14px;font-size:13.5px;line-height:1.6;color:var(--t2)}
+.note>b{flex:none;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--prit);padding-top:2px}
+.note strong{color:var(--t);font-weight:600}
+#offDot{display:inline-block;width:7px;height:7px;border-radius:1px;background:var(--t3);margin-right:6px;vertical-align:1px}
+#offDot.on{background:var(--pri)}
+
+/* authors */
+.authors label{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--bd);font-size:15px;font-weight:600;cursor:pointer}
+.authors input{width:18px;height:18px;accent-color:var(--pri-s);flex:none}
+.authors small{margin-left:auto;font-family:var(--mono);font-size:13px;font-weight:500;color:var(--t2)}
+.authors label:has(input:not(:checked)){color:var(--t3);text-decoration:line-through;text-decoration-color:var(--bd2)}
+.hint{font-size:13px;color:var(--t2);line-height:1.65;margin-top:10px}
+
+/* run */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:var(--rs);border:1px solid transparent;font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.2;transition:background .15s,border-color .15s,transform .1s;touch-action:manipulation}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.35;pointer-events:none}
+.bp{background:var(--pri-s);color:#fff}
+.bgh{background:var(--card);color:var(--t);border-color:var(--bd2)}
+button.primary{width:100%;padding:15px 18px;font-size:15.5px}
+@media (hover:hover){.bp:hover{background:#174F92}.bgh:hover,.ib:hover{background:var(--hover);border-color:var(--pri);color:var(--t)}.pick:hover{background:var(--hover)}.pick:hover .act{border-color:var(--pri)}}
+#prog{margin-top:14px}
+.bar{height:3px;background:var(--bd);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pri);transition:width .3s cubic-bezier(.2,.7,.2,1)}
+#status{margin-top:10px;font-size:13.5px;font-weight:600;color:var(--t);min-height:20px;font-variant-numeric:tabular-nums}
+.err{margin-top:14px;padding:11px 14px;border:1.5px solid var(--bad);background:var(--badm);border-radius:var(--rs);color:var(--t);font-size:13px;line-height:1.6;white-space:pre-wrap}
+.err::before{content:"WARNING";display:block;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--bad);margin-bottom:2px}
+.caution{margin-top:14px;padding:11px 14px;border:1.5px solid var(--warn);background:var(--warnm);border-radius:var(--rs);font-size:13.5px;line-height:1.6}
+.caution::before{content:"CAUTION";font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--warn);margin-right:8px}
+
+/* result: a ruled tally, then the actions */
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--bd2)}
+.sum div{padding:16px 4px 14px;font-size:13px;font-weight:600;color:var(--t2);line-height:1.4}
+.sum div+div{border-left:1px solid var(--bd);padding-left:14px}
+.sum b{display:block;font-family:var(--mono);font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1;margin-bottom:8px}
 .sum .ok b{color:var(--ok)}.sum .warn b{color:var(--warn)}.sum .bad b{color:var(--bad)}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.row > *{flex:1 1 200px}
-iframe{width:100%;height:70vh;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:12px}
-.privacy{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--sub);line-height:1.55}
-.privacy b{color:var(--ink)}
-.dot{flex:none;width:9px;height:9px;border-radius:50%;background:#9aa3b5;margin-top:5px}
-.dot.on{background:#16a34a}
-.err{color:var(--bad);white-space:pre-wrap;font-size:13px}
-.hidden{display:none}
-.foot{text-align:center;font-size:12px;color:var(--sub);margin:4px 0 0}.foot a{color:var(--sub)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.row>.primary{flex:1 1 100%}
+.row>.bgh{flex:1 1 140px}
+.legend{margin-top:14px}
+iframe{display:block;width:100%;height:70vh;border:1px solid var(--bd2);border-radius:var(--r);background:var(--sf);margin-top:16px}
+.foot{margin-top:40px;padding-top:12px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--t3)}
+.foot a{text-decoration:underline;text-decoration-color:var(--bd2);text-underline-offset:3px}
+@media (max-width:420px){.h1{font-size:21px}.step{grid-template-columns:26px minmax(0,1fr);gap:0 10px}.step>.n{font-size:20px}.pick{grid-template-columns:52px minmax(0,1fr) auto;gap:10px}.sum b{font-size:24px}.sum div+div{padding-left:10px}}
+@media (min-width:860px){.sheet{padding:0 36px 48px}.title{padding-top:34px}}
 </style>
 </head>
 <body>
-<header>
-  <h1>필기 이전</h1>
-  <p>FCOM·FOM 개정판에 기존 하이라이트·펜 필기·메모·북마크를 같은 문장 위치로 옮겨요</p>
-</header>
-<main>
-  <div class="card">
-    <h2>1. 파일 선택</h2>
-    <label class="pick" id="pickOld"><span class="tag">구버전</span><div><div class="name">필기가 있는 예전 PDF</div><div class="meta">눌러서 선택</div></div><input type="file" accept="application/pdf,.pdf" id="fOld"></label>
-    <label class="pick" id="pickNew"><span class="tag">신버전</span><div><div class="name">새로 받은 개정판 PDF</div><div class="meta">눌러서 선택</div></div><input type="file" accept="application/pdf,.pdf" id="fNew"></label>
-    <div class="privacy"><span class="dot" id="offDot"></span><div><b>파일은 어디에도 업로드되지 않아요.</b> 모든 처리는 이 기기 안에서만 해요. <span id="offTxt">오프라인 준비 중…</span></div></div>
+<div class="sheet">
+  <div class="run">
+    <span>Manual Revision · Carry-over</span>
+    <span class="r"><span id="offWrap"><span id="offDot"></span><span id="offState">Caching</span></span><button class="ib" id="themeBtn" type="button"></button></span>
   </div>
 
-  <div class="card hidden" id="authCard">
-    <h2>2. 옮길 필기 (작성자별)</h2>
-    <div class="authors" id="authors"></div>
-    <p class="hint">회사가 배포본에 미리 칠해 둔 표시(예: 개정 부분 강조)는 체크를 해제하세요. 다음부터 기억해요.</p>
+  <div class="title">
+    <h1 class="h1">필기 이전</h1>
+    <p class="lede">FCOM·FOM 개정판이 나오면, 구버전에 해 둔 하이라이트·펜 필기·메모·북마크를 신버전의 같은 문장 위치로 옮겨요.</p>
   </div>
 
-  <div class="card">
-    <button class="primary" id="go" disabled>필기 옮기기</button>
-    <div id="prog" class="hidden">
-      <div class="bar"><i id="barI"></i></div>
-      <div id="status"></div>
-      <p class="hint">처리하는 동안 화면이 자동으로 꺼지지 않게 해 두었어요. 직접 잠그거나 다른 앱으로 가면 그동안 멈췄다가 돌아오면 이어서 해요.</p>
+  <section class="step">
+    <span class="n">1</span>
+    <div>
+      <div class="step-hd"><h2>파일 선택</h2></div>
+      <label class="pick" id="pickOld"><span class="tag">OLD<b>구버전</b></span><div><div class="name">필기가 있는 예전 PDF</div><div class="meta">눌러서 선택</div></div><span class="act">선택</span><input type="file" accept="application/pdf,.pdf" id="fOld"></label>
+      <label class="pick" id="pickNew"><span class="tag">NEW<b>신버전</b></span><div><div class="name">새로 받은 개정판 PDF</div><div class="meta">눌러서 선택</div></div><span class="act">선택</span><input type="file" accept="application/pdf,.pdf" id="fNew"></label>
+      <div class="note"><b>NOTE</b><div><strong>파일은 어디에도 업로드되지 않아요.</strong> 모든 처리는 이 기기 안에서만 해요. <span id="offTxt">오프라인 준비 중…</span></div></div>
     </div>
-    <div id="errBox" class="err hidden"></div>
-    <p id="resumeNote" class="hint hidden"></p>
-  </div>
+  </section>
 
-  <div class="card hidden" id="result">
-    <h2>결과</h2>
-    <div class="sum">
-      <div class="ok"><b id="cOk">0</b>✅ 그대로 옮김</div>
-      <div class="warn"><b id="cWarn">0</b>⚠️ 확인 필요</div>
-      <div class="bad"><b id="cBad">0</b>❌ 원문 없음</div>
+  <section class="step hidden" id="authCard">
+    <span class="n">2</span>
+    <div>
+      <div class="step-hd"><h2>옮길 필기</h2><span class="meta">작성자별</span></div>
+      <div class="authors" id="authors"></div>
+      <p class="hint">회사가 배포본에 미리 칠해 둔 표시(예: 개정 부분 강조)는 체크를 해제하세요. 다음부터 기억해요.</p>
     </div>
-    <div class="row">
-      <button class="primary" id="share">PDF를 Documents 등으로 보내기</button>
-      <button class="sec" id="dlPdf">PDF 저장</button>
-      <button class="sec" id="dlRep">리포트 저장</button>
-    </div>
-    <p class="hint">⚠️·❌ 위치에는 PDF 왼쪽 여백에 주황/빨강 메모가 붙어 있어요(작성자 “필기이전”). 확인 후 지워도 돼요.</p>
-    <iframe id="rep" title="리포트"></iframe>
-  </div>
+  </section>
 
-  <p class="foot">MuPDF.js (AGPL-3.0) · <a href="https://github.com/Beombemba/study/tree/main/carry">소스 코드</a></p>
-</main>
+  <section class="step">
+    <span class="n" id="runN">2</span>
+    <div>
+      <div class="step-hd"><h2>옮기기</h2></div>
+      <div style="margin-top:14px"><button class="btn bp primary" id="go" disabled>필기 옮기기</button></div>
+      <div id="prog" class="hidden">
+        <div class="bar"><i id="barI"></i></div>
+        <div id="status"></div>
+        <p class="hint">처리하는 동안 화면이 자동으로 꺼지지 않게 해 두었어요. 직접 잠그거나 다른 앱으로 가면 그동안 멈췄다가 돌아오면 이어서 해요.</p>
+      </div>
+      <div id="errBox" class="err hidden"></div>
+      <p id="resumeNote" class="caution hidden"></p>
+    </div>
+  </section>
+
+  <section class="step hidden" id="result">
+    <span class="n" id="resN">3</span>
+    <div>
+      <div class="step-hd"><h2>결과</h2></div>
+      <div class="sum">
+        <div class="ok"><b id="cOk">0</b>그대로 옮김</div>
+        <div class="warn"><b id="cWarn">0</b>확인 필요</div>
+        <div class="bad"><b id="cBad">0</b>원문 없음</div>
+      </div>
+      <div class="row">
+        <button class="btn bp primary" id="share">PDF를 Documents 등으로 보내기</button>
+        <button class="btn bgh" id="dlPdf">PDF 저장</button>
+        <button class="btn bgh" id="dlRep">리포트 저장</button>
+      </div>
+      <p class="hint legend">‘확인 필요’·‘원문 없음’ 위치에는 PDF 왼쪽 여백에 주황/빨강 메모가 붙어 있어요(작성자 “필기이전”). 확인 후 지워도 돼요.</p>
+      <iframe id="rep" title="리포트"></iframe>
+    </div>
+  </section>
+
+  <div class="foot"><span>MuPDF.js · AGPL-3.0</span><a href="https://github.com/Beombemba/study/tree/main/carry">소스 코드</a></div>
+</div>
+<script>
+// 테마: 문제은행(ATP CBT)과 같은 저장값(v4_theme)을 공유
+(function(){
+  var ICON={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'};
+  var btn=document.getElementById('themeBtn'),meta=document.querySelector('meta[name=theme-color]');
+  function paint(){var d=document.documentElement.getAttribute('data-theme')==='day';btn.innerHTML='<svg class="ico" viewBox="0 0 24 24">'+ICON[d?'moon':'sun']+'</svg>';btn.setAttribute('aria-label',d?'밤 모드로 전환':'낮 모드로 전환');btn.title=d?'밤 모드로':'낮 모드로';meta.setAttribute('content',d?'#E6EBF1':'#0A1424')}
+  btn.onclick=function(){var n=document.documentElement.getAttribute('data-theme')==='day'?'night':'day';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('v4_theme',JSON.stringify(n))}catch(e){}try{document.getElementById('rep').contentDocument.documentElement.setAttribute('data-theme',n)}catch(e){}paint()};
+  paint();
+  // 2단계(작성자)가 보이면 뒤 단계 번호를 하나씩 미룸
+  var auth=document.getElementById('authCard');
+  new MutationObserver(function(){var on=!auth.classList.contains('hidden');document.getElementById('runN').textContent=on?'3':'2';document.getElementById('resN').textContent=on?'4':'3'}).observe(auth,{attributes:true,attributeFilter:['class']});
+})();
+</script>
 <script type="module">
 const $ = (id) => document.getElementById(id);
 // 지난번 처리 중에 페이지가 정리(새로고침)됐는지 확인
@@ -119,9 +202,9 @@ const savedSkip = new Set(JSON.parse(localStorage.getItem(LS) || '["twayair"]'))
 // 오프라인 캐시
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(() => {
-    $("offDot").classList.add("on"); $("offTxt").textContent = "한 번 열어 두면 비행기 모드에서도 쓸 수 있어요.";
-  }).catch(() => { $("offTxt").textContent = ""; });
-} else $("offTxt").textContent = "";
+    $("offDot").classList.add("on"); $("offState").textContent = "Offline ready"; $("offTxt").textContent = "한 번 열어 두면 비행기 모드에서도 쓸 수 있어요.";
+  }).catch(() => { $("offTxt").textContent = ""; $("offWrap").classList.add("hidden"); });
+} else { $("offTxt").textContent = ""; $("offWrap").classList.add("hidden"); }
 
 let worker = null;      // 작성자 확인용 (짧게 씀)
 let job = null;         // 신버전 미리 읽기 + 실제 처리
@@ -134,7 +217,7 @@ function startPrep() {
   job.onmessage = (ev) => {
     const m = ev.data;
     if (m.type === "prep") { if (!running) setPick($("pickNew"), state.neuFile, `미리 읽는 중 ${Math.round(100 * m.done / m.total)}%`); }
-    else if (m.type === "prepDone") { prepState = "done"; if (!running) setPick($("pickNew"), state.neuFile, "미리 읽기 완료 ✓"); }
+    else if (m.type === "prepDone") { prepState = "done"; if (!running) setPick($("pickNew"), state.neuFile, "미리 읽기 완료"); }
     else if (m.type === "prepError") { prepState = "error"; setPick($("pickNew"), state.neuFile, "미리 읽기 실패 — 버튼을 누르면 다시 시도해요"); }
   };
   const copy = state.neu.buf.slice(0);
@@ -221,7 +304,7 @@ $("go").onclick = async () => {
       state.result = { pdf: new File([m.pdf], base + "_필기이전.pdf", { type: "application/pdf" }), report: new File([m.report], base + "_필기이전_리포트.html", { type: "text/html" }) };
       const c = m.summary.counts || {};
       $("cOk").textContent = c["✅"] || 0; $("cWarn").textContent = c["⚠️"] || 0; $("cBad").textContent = c["❌"] || 0;
-      $("rep").srcdoc = m.report;
+      $("rep").srcdoc = m.report.replace("<html lang=\"ko\">", `<html lang="ko" data-theme="${document.documentElement.getAttribute("data-theme")}">`);
       $("barI").style.width = "100%";
       $("status").textContent = `완료 · ${Math.round((Date.now() - t0) / 1000)}초` + (m.summary.skipped ? ` · 회사 표시 ${m.summary.skipped}개 제외` : "");
       $("result").classList.remove("hidden"); $("go").disabled = false;

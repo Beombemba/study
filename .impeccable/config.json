@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "ibm plex mono",
+        "createdAt": "2026-12-02T05:43:36.452Z",
+        "reason": "DESIGN.md prose sanctions IBM Plex Mono for numerals (Typography + Don'ts sections) and the main index.html loads it; only the frontmatter typography list omits it"
+      }
+    ]
+  }
+}

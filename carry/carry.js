@@ -1007,6 +1007,7 @@ function newRect(it, nw) {
   return firstRect(nw, r);
 }
 
+const SG = { "✅": "ok", "⚠️": "warn", "❌": "bad" };
 export function buildReport(mupdf, items, old, nw, oldDoc, outDoc, meta) {
   const cnt = { "✅": 0, "⚠️": 0, "❌": 0 };
   for (const it of items) if (it.kind !== "bookmark_group") cnt[STATUS_KO[it.status][0]]++;
@@ -1039,29 +1040,34 @@ export function buildReport(mupdf, items, old, nw, oldDoc, outDoc, meta) {
       if (b) imgs += `<figure><img src="data:image/png;base64,${b}"><figcaption>신버전</figcaption></figure>`;
     }
     const notes = it.notes.map((n) => `<li>${esc(n)}</li>`).join("");
-    return `<tr class="st-${it.status}"><td class="ic">${icon}</td><td class="ty">${TYPE_KO[it.atype] || it.atype}</td>
+    return `<tr class="st-${it.status}"><td class="ic"><i class="sg ${SG[icon] || ""}" title="${label}"></i></td><td class="ty">${TYPE_KO[it.atype] || it.atype}</td>
 <td class="pg">${esc(oldLab)}<br><small>p.${it.page >= 0 ? it.page + 1 : "-"}</small></td>
 <td class="pg">${esc(newLab)}<br><small>p.${it.new_page != null ? it.new_page + 1 : "-"}</small></td>
 <td><div class="lbl">${label}</div><div class="txt">${body}</div>${notes ? "<ul>" + notes + "</ul>" : ""}<div class="imgs">${imgs}</div></td></tr>`;
   });
-  const css = `body{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;margin:0;background:#f6f7f9;color:#1d2330}
-header{background:#14213d;color:#fff;padding:22px 28px}header h1{margin:0 0 6px;font-size:20px}header p{margin:0;opacity:.8;font-size:13px}
-.sum{display:flex;gap:12px;padding:16px 28px;flex-wrap:wrap}.card{background:#fff;border-radius:10px;padding:12px 18px;box-shadow:0 1px 3px rgba(0,0,0,.08);min-width:120px}.card b{font-size:24px;display:block}
-.filters{padding:0 28px 8px}.filters button{border:1px solid #c9ced8;background:#fff;border-radius:16px;padding:5px 12px;margin-right:6px;cursor:pointer;font-size:14px}.filters button.on{background:#14213d;color:#fff;border-color:#14213d}
-.wrap{overflow-x:auto;margin:0 16px 40px}table{border-collapse:collapse;width:100%;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-td{border-top:1px solid #eceef2;padding:10px 12px;vertical-align:top;font-size:14px}th{background:#eef0f4;text-align:left;padding:8px 12px;font-size:12px;color:#555}
-td.ic{font-size:18px;width:28px}td.pg{white-space:nowrap;font-family:ui-monospace,Menlo,monospace;font-size:13px}.lbl{font-size:12px;color:#6b7280;margin-bottom:4px}.txt{line-height:1.5}
-del{background:#fde2e1;color:#9b1c1c}ins{background:#dcfce7;color:#14532d;text-decoration:none}.memo{margin-top:4px;color:#7c4a03;font-size:13px}ul{margin:6px 0 0 18px;padding:0;font-size:12.5px;color:#9a3412}
-.imgs{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}figure{margin:0;flex:1 1 260px;max-width:360px;min-width:0}figure img{display:block;width:100%;height:auto;border:1px solid #ddd;border-radius:4px}figcaption{font-size:11px;color:#777}
-td.ty{white-space:nowrap;font-size:13px}@media (max-width:700px){td{padding:8px 6px}td.pg{font-size:12px}}`;
+  const css = `:root{--fn:'IBM Plex Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--blue:#1D5FAD;color-scheme:light;--bg:#E6EBF1;--sf:#FFFFFF;--raised:#F1F4F8;--bd:#D8E0EA;--bd2:#BDC9D8;--pri-s:#1D5FAD;--prit:#164C8C;--ok:#16804D;--okm:rgba(22,128,77,.08);--bad:#C0352A;--badm:rgba(192,53,42,.07);--warn:#8F6600;--warnm:#FBF0D0;--t:#0D1626;--t2:#435369;--t3:#64758C}
+[data-theme=night]{color-scheme:dark;--bg:#0A1424;--sf:#0D192C;--raised:#132339;--bd:#1C2F4A;--bd2:#28405F;--prit:#93BBEE;--ok:#43C08A;--okm:rgba(67,192,138,.11);--bad:#F06A5D;--badm:rgba(240,106,93,.11);--warn:#E8BC45;--warnm:rgba(232,188,69,.11);--t:#E7ECF3;--t2:#A6B4C8;--t3:#7889A2}
+*{box-sizing:border-box}body{font-family:var(--fn);margin:0;background:var(--sf);color:var(--t);font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+::selection{background:var(--blue);color:#fff}
+header{padding:12px 20px 0}.run{display:flex;justify-content:space-between;gap:12px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);padding-bottom:10px;border-bottom:2px solid var(--blue)}
+header h1{margin:20px 0 4px;font-size:21px;font-weight:700;letter-spacing:-.02em}header p{margin:0;font-size:12.5px;color:var(--t2);word-break:break-all}
+.sum{display:flex;flex-wrap:wrap;margin:16px 20px 0;border-top:1px solid var(--bd2);border-bottom:1px solid var(--bd2)}.card{flex:1 1 110px;padding:12px 12px 10px;font-size:12.5px;font-weight:600;color:var(--t2)}.card+.card{border-left:1px solid var(--bd)}.card b{display:block;font-family:var(--mono);font-size:22px;font-weight:600;letter-spacing:-.03em;color:var(--t);margin-bottom:4px}.card.ok b{color:var(--ok)}.card.warn b{color:var(--warn)}.card.bad b{color:var(--bad)}.card small{font-weight:400;color:var(--t3)}
+.filters{display:inline-flex;margin:16px 20px 10px;border:1px solid var(--bd2);border-radius:4px;overflow:hidden}.filters button{font-family:var(--fn);border:0;background:var(--sf);color:var(--t2);padding:7px 14px;cursor:pointer;font-size:13px;font-weight:600}.filters button+button{border-left:1px solid var(--bd2)}.filters button.on{background:var(--pri-s);color:#fff}
+.wrap{overflow-x:auto;margin:0 20px 40px}table{border-collapse:collapse;width:100%}
+td{border-top:1px solid var(--bd);padding:12px 10px;vertical-align:top;font-size:14px}th{text-align:left;padding:8px 10px;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--t3);border-bottom:1px solid var(--bd2)}
+td.ic{width:22px;padding-right:0}.sg{display:block;width:9px;height:9px;border-radius:1px;margin-top:6px;background:var(--t3)}.sg.ok{background:var(--ok)}.sg.warn{background:var(--warn)}.sg.bad{background:var(--bad)}
+td.pg{white-space:nowrap;font-family:var(--mono);font-size:12.5px;color:var(--t2)}td.pg small{color:var(--t3)}.lbl{font-size:12px;font-weight:700;color:var(--t2);margin-bottom:4px}tr.st-changed .lbl,tr.st-split .lbl{color:var(--warn)}tr.st-notfound .lbl{color:var(--bad)}.txt{line-height:1.6}
+del{background:var(--badm);color:var(--bad)}ins{background:var(--okm);color:var(--ok);text-decoration:none}.memo{margin-top:6px;color:var(--warn);font-size:13px}ul{margin:6px 0 0 18px;padding:0;font-size:12.5px;color:var(--t2)}
+.imgs{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}figure{margin:0;flex:1 1 260px;max-width:360px;min-width:0}figure img{display:block;width:100%;height:auto;border:1px solid var(--bd2);border-radius:4px;background:#fff}figcaption{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--t3);margin-top:4px}
+td.ty{white-space:nowrap;font-size:13px;font-weight:600}@media (max-width:700px){header{padding:10px 14px 0}.sum,.filters,.wrap{margin-left:14px;margin-right:14px}td{padding:10px 6px}td.pg{font-size:11.5px}}`;
   const js = `document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=b.dataset.f;document.querySelectorAll('tbody tr').forEach(tr=>{tr.style.display=(f==='all'||f.split(',').some(s=>tr.classList.contains('st-'+s)))?'':'none';});});document.querySelector('.filters button.on').click();`;
   const total = cnt["✅"] + cnt["⚠️"] + cnt["❌"];
   const skipped = meta.skipped ? `<div class="card"><b>${meta.skipped}</b>회사 배포 표시 (건너뜀)<br><small>${esc((meta.skippedAuthors || []).join(", "))}</small></div>` : "";
-  return { counts: cnt, html: `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>필기 이전 리포트</title><style>${css}</style></head><body>
-<header><h1>필기 이전 리포트</h1><p>${esc(meta.old || "")} → ${esc(meta.new || "")} · ${esc(meta.when || "")}</p></header>
-<div class="sum"><div class="card"><b>${total}</b>전체</div><div class="card"><b>${cnt["✅"]}</b>✅ 그대로 옮김</div><div class="card"><b>${cnt["⚠️"]}</b>⚠️ 옮김·확인 필요</div><div class="card"><b>${cnt["❌"]}</b>❌ 원문 없음</div>${skipped}</div>
+  return { counts: cnt, html: `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>필기 이전 리포트</title><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet"><style>${css}</style></head><body>
+<header><div class="run"><span>Manual Revision · Carry-over</span><span>Report</span></div><h1>필기 이전 리포트</h1><p>${esc(meta.old || "")} → ${esc(meta.new || "")} · ${esc(meta.when || "")}</p></header>
+<div class="sum"><div class="card"><b>${total}</b>전체</div><div class="card ok"><b>${cnt["✅"]}</b>그대로 옮김</div><div class="card warn"><b>${cnt["⚠️"]}</b>옮김·확인 필요</div><div class="card bad"><b>${cnt["❌"]}</b>원문 없음</div>${skipped}</div>
 <div class="filters"><button data-f="changed,split,notfound" class="on">확인할 것만</button><button data-f="all">전체</button></div>
-<div class="wrap"><table><thead><tr><th></th><th>종류</th><th>구버전</th><th>신버전</th><th>내용</th></tr></thead><tbody>${rows.join("")}</tbody></table></div><script>${js}</script></body></html>` };
+<div class="wrap"><table><thead><tr><th></th><th>종류</th><th>OLD</th><th>NEW</th><th>내용</th></tr></thead><tbody>${rows.join("")}</tbody></table></div><script>${js}</script></body></html>` };
 }
 
 // ---------------------------------------------------------------- 실행
