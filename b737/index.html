@@ -14,7 +14,7 @@
    PICTURE: 상단 FMA형 탭 띠와 과목별 계기 카드
    COLOUR and TYPE: 종이 흰색 + 계기판 검정, 자홍(FMC 경로색) 강조, IBM Plex Sans KR
    LAYOUT: 상단 고정 과목 탭 → 장 칩 → 본문 한 칼럼 → 이전/다음 */
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0e1012);--panel:light-dark(#ffffff,#171a1d);--ink:light-dark(#16181b,#e9eaec);--mute:light-dark(#5d636b,#9aa1a9);--line:light-dark(#e3e1dc,#2a2f34);--deck:#0b0d0f;--green:#3ddc84;--mag:light-dark(#c2188f,#ff5cc8);--fix:light-dark(#fde7f3,#4a1438);--fc:light-dark(#e6f4ff,#10304a);--fcink:light-dark(#0b5394,#8cc8ff)}
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0e1012);--panel:light-dark(#ffffff,#171a1d);--ink:light-dark(#16181b,#e9eaec);--mute:light-dark(#5d636b,#9aa1a9);--line:light-dark(#e3e1dc,#2a2f34);--deck:#0b0d0f;--green:#3ddc84;--mag:light-dark(#c2188f,#ff5cc8);--fix:light-dark(#fde7f3,#4a1438);--fc:light-dark(#e6f4ff,#10304a);--fcink:light-dark(#0b5394,#8cc8ff);--pm:light-dark(#e3f6ea,#0f3a24);--pmink:light-dark(#11703f,#5fe39a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
@@ -66,14 +66,15 @@ button{font:inherit;color:inherit}
 <main id="home" class="wrap" hidden>
   <section class="hero">
     <h1>B737 기종교육</h1>
-    <p>회사 교안 네 과목을 처음 보는 사람 기준으로 풀어 쓰고, B737-800 FCOM R.29와 다른 곳은 FCOM대로 고쳐 둔 정리본이에요. 과목을 고르면 장별 탭으로 넘겨 볼 수 있어요.</p>
+    <p>회사 교안 네 과목을 처음 보는 사람 기준으로 풀어 쓰고, B737-800 FCOM R.29와 다른 곳은 FCOM대로 고치고, 회사 POM Rev.30-1의 절차·콜아웃·리밋까지 보탠 정리본이에요. 과목을 고르면 장별 탭으로 넘겨 볼 수 있어요.</p>
   </section>
   <div class="cards" id="cards"></div>
   <div class="legend">
     <h3>표시 읽는 법</h3>
     <div><mark class="fix">FCOM 수정</mark> PPT 내용이 FCOM과 달라서 FCOM대로 고친 부분</div>
     <div><mark class="fc">FCOM</mark> PPT에 없거나 짧아서 FCOM 내용을 보탠 부분</div>
-    <div>MAX 내용은 -800용 FCOM으로 확인할 수 없어 교안 그대로 옮겼어요. 회사 POM·공지는 FCOM과 별개 규정이라 그대로 뒀어요.</div>
+    <div><mark class="pom">POM 4.1.4</mark> 회사 POM에서 가져온 절차·콜아웃·리밋 (숫자는 POM 장 번호). 과목마다 "POM으로 보는 회사 절차·리밋" 장에 모았어요.</div>
+    <div>MAX 내용은 -800용 FCOM으로 확인할 수 없어 교안 그대로 옮겼어요. 시스템 설명은 FCOM, 회사 절차·콜아웃·리밋은 POM을 기준으로 했어요. 색 이름은 조종석에서 쓰는 대로 amber·green·white처럼 영어로 적었어요.</div>
     <div>체크리스트의 체크 표시는 내 브라우저에만 저장돼요.</div>
   </div>
 </main>
@@ -113,6 +114,7 @@ td p,th p{margin:0}
 mark{border-radius:4px;padding:1px 6px;font-size:.86em;font-weight:600;white-space:nowrap}
 mark.fix{background:var(--fix);color:var(--mag)}
 mark.fc{background:var(--fc);color:var(--fcink)}
+mark.pom{background:var(--pm);color:var(--pmink)}
 .task-list{list-style:none;padding-left:0}
 .task-list li{padding:6px 0;border-bottom:1px dashed var(--line)}
 .task-list label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
