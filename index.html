@@ -1092,7 +1092,7 @@ function homeHTML(){
         <input id="pw-confirm" class="inp" type="password" placeholder="새 비밀번호 확인" autocomplete="new-password">
         <div id="pw-err" class="err"></div>
         <div style="display:flex;gap:8px"><button id="pw-cancel" class="btn bgh" style="flex:1">취소</button><button id="pw-save" class="btn bp" style="flex:1">변경</button></div></div></div>
-    <nav class="spaces" aria-label="과목">${spaceIds.map(id=>{const x=SPACES.find(y=>y[0]===id);return`<button class="spc${id===space?' on':''}" data-space-go="${id}" aria-pressed="${id===space}" style="--dot:${x[3]}"><i></i>${x[1]}</button>`}).join('')}<a class="spc ext" href="carry/">필기 이전${I('cr','')}</a></nav>
+    <nav class="spaces" aria-label="과목">${spaceIds.map(id=>{const x=SPACES.find(y=>y[0]===id);return`<button class="spc${id===space?' on':''}" data-space-go="${id}" aria-pressed="${id===space}" style="--dot:${x[3]}"><i></i>${x[1]}</button>`}).join('')}<a class="spc ext" href="b737/">B737 기종교육${I('cr','')}</a><a class="spc ext" href="carry/">필기 이전${I('cr','')}</a></nav>
     <div class="greet"><h1>${currentUser}님,<br>${recentIn?`오늘도 ${titleOf(recentIn).replace(/^737 · \d+\. /,'').replace(/\s*\(.*?\)\s*$/,'').split('(')[0]}부터`:`${SP[2]} 시작해요`}</h1><p class="num">${SP[2]}${allPct!=null?` · 전체 정답률 ${allPct}%`:''}</p></div>
     ${hero}
     <div class="quick">${st('btn-wrongs',wrongCount,'오답 노트')}${st('btn-weak',weakCount,'자주 틀림')}${st('btn-stars',starCount,'별표')}</div>
