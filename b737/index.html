@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>B737 공부노트</title>
+<meta name="claude:search" content="보잉 737 신입 부기장 교육용 공부노트 사이트. Automatic Flight, Flight Instruments, Flight Management, Engines·APU 네 과목을 탭으로 나누고, 과목마다 장별 하위 탭으로 읽는다. 회사 교안을 FCOM 기준으로 고친 부분이 표시되어 있고, 전체 검색과 외울 것 체크리스트가 있다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 조용한 교범, 읽기 편한 학습서
+   IDEA: 조종석 FMA 띠 — 검은 띠 위 초록·흰·자홍 글자가 지금 위치를 알려준다
+   PICTURE: 상단 FMA형 탭 띠와 과목별 계기 카드
+   COLOUR and TYPE: 종이 흰색 + 계기판 검정, 자홍(FMC 경로색) 강조, IBM Plex Sans KR
+   LAYOUT: 상단 고정 과목 탭 → 장 칩 → 본문 한 칼럼 → 이전/다음 */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0e1012);--panel:light-dark(#ffffff,#171a1d);--ink:light-dark(#16181b,#e9eaec);--mute:light-dark(#5d636b,#9aa1a9);--line:light-dark(#e3e1dc,#2a2f34);--deck:#0b0d0f;--green:#3ddc84;--mag:light-dark(#c2188f,#ff5cc8);--fix:light-dark(#fde7f3,#4a1438);--fc:light-dark(#e6f4ff,#10304a);--fcink:light-dark(#0b5394,#8cc8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<style>
+.deck{position:sticky;top:0;z-index:5;background:var(--deck);color:#fff;box-shadow:0 1px 0 #000}
+.deck-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px max(4vw,12px)}
+.brand{font-weight:700;font-size:15px;white-space:nowrap;color:#fff;text-decoration:none;cursor:pointer;background:none;border:0;padding:6px 0}
+.brand b{color:var(--green)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;background:transparent;border:1px solid #2b3036;border-radius:6px;color:#cfd3d8;padding:8px 12px;min-height:40px;font-size:14px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--green);border-color:var(--green);font-weight:600}
+.srch{flex:none;background:#1b1f23;border:1px solid #2b3036;color:#fff;border-radius:6px;padding:8px 10px;width:150px;font-size:16px}
+@media(max-width:700px){.deck-in{flex-wrap:wrap}.tabs{order:3;flex-basis:100%}.srch{flex:1;width:auto}}
+</style>
+<header class="deck">
+  <div class="deck-in">
+    <button class="brand" data-go="home">B737 <b>공부노트</b></button>
+    <nav class="tabs" id="tabs" role="tablist"></nav>
+    <input class="srch" id="q" type="search" placeholder="검색 (예: ALT INTV)" aria-label="전체 검색">
+  </div>
+</header>
+
+<style>
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
+.hero{padding:clamp(28px,5vw,56px) 0 20px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+.hero p{color:var(--mute);margin:0;max-width:640px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;padding:18px 0 8px}
+.card{background:var(--deck);color:#fff;border-radius:12px;padding:18px;border:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-height:170px}
+.card .fma{display:flex;gap:6px;font-size:12px;font-weight:700}
+.card .fma span{border:1px solid #2f353b;border-radius:3px;padding:2px 6px;color:var(--green)}
+.card .fma span+span{color:#fff}
+.card .fma span:last-child{color:#ff5cc8}
+.card h2{margin:0;font-size:21px;line-height:1.2}
+.card p{margin:0;color:#aeb4bb;font-size:14px}
+.card small{margin-top:auto;color:#8b929a;font-size:13px}
+.legend{display:grid;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0 40px}
+.legend h3{margin:0 0 4px;font-size:16px}
+.legend div{font-size:15px}
+</style>
+<main id="home" class="wrap" hidden>
+  <section class="hero">
+    <h1>B737 공부노트</h1>
+    <p>회사 교안 네 과목을 처음 보는 사람 기준으로 풀어 쓰고, B737-800 FCOM R.29와 다른 곳은 FCOM대로 고쳐 둔 정리본이에요. 과목을 고르면 장별 탭으로 넘겨 볼 수 있어요.</p>
+  </section>
+  <div class="cards" id="cards"></div>
+  <div class="legend">
+    <h3>표시 읽는 법</h3>
+    <div><mark class="fix">FCOM 수정</mark> PPT 내용이 FCOM과 달라서 FCOM대로 고친 부분</div>
+    <div><mark class="fc">FCOM</mark> PPT에 없거나 짧아서 FCOM 내용을 보탠 부분</div>
+    <div>MAX 내용은 -800용 FCOM으로 확인할 수 없어 교안 그대로 옮겼어요. 회사 POM·공지는 FCOM과 별개 규정이라 그대로 뒀어요.</div>
+    <div>체크리스트의 체크 표시는 내 브라우저에만 저장돼요.</div>
+  </div>
+</main>
+
+<style>
+.sub{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;padding:22px 0 60px}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;display:flex;flex-direction:column;gap:2px}
+.toc h2{font-size:13px;color:var(--mute);margin:0 0 6px;font-weight:600}
+.chip{flex:none;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:8px 10px;min-height:40px;font-size:14px;line-height:1.35;cursor:pointer;color:var(--mute);border-radius:0 6px 6px 0}
+.chip:hover{background:var(--panel)}
+.chip[aria-current=true]{color:var(--ink);border-left-color:var(--mag);background:var(--panel);font-weight:600}
+@media(max-width:860px){.sub{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:12px}.toc{position:sticky;top:var(--dh,56px);z-index:4;flex-direction:row;overflow-x:auto;max-height:none;background:var(--bg);padding:8px 0;scroll-snap-type:x proximity;scrollbar-width:none}.toc::-webkit-scrollbar{display:none}.toc h2{display:none}.chip{border:1px solid var(--line);border-radius:999px;white-space:nowrap;padding:8px 14px;scroll-snap-align:start}.chip[aria-current=true]{border-color:var(--mag);color:var(--mag)}}
+</style>
+<main id="subj" class="wrap" hidden>
+  <div class="sub">
+    <nav class="toc" id="toc" aria-label="장 목록"></nav>
+    <article id="art"></article>
+  </div>
+</main>
+
+<style>
+article{max-width:760px}
+article .kick{color:var(--mag);font-size:13px;font-weight:600;margin:0 0 4px}
+article h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 18px;text-wrap:balance}
+article h3{font-size:19px;margin:30px 0 8px;padding-top:6px;border-top:1px solid var(--line)}
+article h4{font-size:16px;margin:20px 0 6px}
+article p,article li{max-width:70ch}
+article ul,article ol{padding-left:1.3em}
+article li p{margin:4px 0}
+article img{display:block;max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);margin:14px 0;background:#fff}
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:light-dark(#f2f0eb,#20242a);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td p,th p{margin:0}
+mark{border-radius:4px;padding:1px 6px;font-size:.86em;font-weight:600;white-space:nowrap}
+mark.fix{background:var(--fix);color:var(--mag)}
+mark.fc{background:var(--fc);color:var(--fcink)}
+.task-list{list-style:none;padding-left:0}
+.task-list li{padding:6px 0;border-bottom:1px dashed var(--line)}
+.task-list label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.task-list input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--mag)}
+.task-list input:checked+*,.task-list label:has(input:checked){color:var(--mute);text-decoration:line-through}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:40px}
+.pn button{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-align:left;cursor:pointer;min-height:56px}
+.pn button:last-child{text-align:right}
+.pn small{display:block;color:var(--mute);font-size:13px}
+.pn button:disabled{visibility:hidden}
+.prog{font-size:13px;color:var(--mute);margin:0 0 10px}
+.res{max-width:760px;padding:22px 0 60px}
+.res h1{font-size:26px;margin:0 0 14px}
+.hit{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 10px;cursor:pointer}
+.hit b{display:block;font-size:15px}
+.hit span{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.hit em{font-style:normal;background:var(--fix);color:var(--mag);border-radius:3px;padding:0 2px}
+.load{padding:60px 0;color:var(--mute)}
+</style>
+<main id="search" class="wrap" hidden><div class="res" id="res"></div></main>
+<div class="wrap load" id="load">불러오는 중…</div>
+
+<script>
+{
+let D=[];
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const show=id=>{for(const m of ['home','subj','search'])$('#'+m).hidden=m!==id};
+const setDeckH=()=>document.documentElement.style.setProperty('--dh',$('.deck').offsetHeight+'px');
+
+function tabs(cur){
+  $('#tabs').innerHTML=D.map(s=>`<button class="tab" role="tab" data-go="${s.k}" aria-selected="${s.k===cur}">${esc(s.n)}</button>`).join('');
+  const a=$('#tabs [aria-selected=true]');if(a)a.scrollIntoView({block:'nearest',inline:'center'});
+}
+function home(){
+  tabs('');show('home');
+  $('#cards').innerHTML=D.map(s=>`<button class="card" data-go="${s.k}"><div class="fma"><span>${s.k.toUpperCase()}</span><span>${s.c.length}장</span><span>FCOM</span></div><h2>${esc(s.n)}</h2><p>${esc(s.d)}</p><small>${esc(s.c.slice(1,4).map(c=>c.s).join(' · '))} …</small></button>`).join('');
+}
+function chapter(k,i){
+  const s=D.find(x=>x.k===k);if(!s)return home();
+  i=Math.max(0,Math.min(s.c.length-1,i|0));
+  tabs(k);show('subj');
+  $('#toc').innerHTML='<h2>'+esc(s.n)+'</h2>'+s.c.map((c,j)=>`<button class="chip" data-go="${k}-${j}" aria-current="${j===i}">${esc(c.s)}</button>`).join('');
+  const c=s.c[i],p=s.c[i-1],n=s.c[i+1];
+  $('#art').innerHTML=`<p class="kick">${esc(s.n)} · ${i+1} / ${s.c.length}</p><h1>${esc(c.t)}</h1>${c.h}
+  <div class="pn"><button data-go="${k}-${i-1}" ${p?'':'disabled'}><small>이전</small>${p?esc(p.s):''}</button><button data-go="${k}-${i+1}" ${n?'':'disabled'}><small>다음</small>${n?esc(n.s):''}</button></div>`;
+  const saved=store.get('chk-'+k+'-'+i)||[];
+  $('#art').querySelectorAll('.task-list input').forEach((b,j)=>{b.disabled=false;b.checked=!!saved[j];b.onchange=()=>{store.set('chk-'+k+'-'+i,[...$('#art').querySelectorAll('.task-list input')].map(x=>x.checked))}});
+  const cur=$('#toc [aria-current=true]');if(cur)cur.scrollIntoView({block:'nearest',inline:'center'});
+  store.set('last-'+k,i);
+  window.scrollTo(0,0);
+}
+function search(q){
+  q=q.trim();if(!q)return route();
+  tabs('');show('search');
+  const ql=q.toLowerCase(),hits=[];
+  for(const s of D)s.c.forEach((c,j)=>{
+    const txt=(c.t+' '+c.h.replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ');
+    const at=txt.toLowerCase().indexOf(ql);
+    if(at>-1)hits.push({k:s.k,j,n:s.n,t:c.s,snip:txt.slice(Math.max(0,at-40),at+q.length+60),at:Math.min(at,40)});
+  });
+  $('#res').innerHTML=`<h1>“${esc(q)}” 검색 결과 ${hits.length}곳</h1>`+(hits.length?hits.map(h=>{const a=esc(h.snip.slice(0,h.at)),m=esc(h.snip.slice(h.at,h.at+q.length)),b=esc(h.snip.slice(h.at+q.length));return `<button class="hit" data-go="${h.k}-${h.j}"><b>${esc(h.n)} · ${esc(h.t)}</b><span>…${a}<em>${m}</em>${b}…</span></button>`}).join(''):'<p>찾는 말이 없어요. 영어 약어나 다른 표현으로 다시 찾아보세요.</p>');
+}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const m=h.match(/^([a-z]+)(?:-(\d+))?$/);
+  if(!m||m[1]==='home')return home();
+  chapter(m[1],m[2]!=null?+m[2]:(store.get('last-'+m[1])||0));
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-go]');if(!b||b.disabled)return;
+  const g=b.dataset.go;$('#q').value='';
+  if(location.hash==='#'+g)route();else location.hash=g;
+});
+let t;$('#q').addEventListener('input',e=>{clearTimeout(t);const v=e.target.value;t=setTimeout(()=>search(v),200)});
+addEventListener('hashchange',route);
+addEventListener('resize',setDeckH);
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input'))return;
+  const m=location.hash.slice(1).match(/^([a-z]+)-(\d+)$/);if(!m)return;
+  if(e.key==='ArrowRight')$('#art .pn button:last-child:not(:disabled)')?.click();
+  if(e.key==='ArrowLeft')$('#art .pn button:first-child:not(:disabled)')?.click();
+});
+fetch('content.json').then(r=>r.json()).then(j=>{D=j;$('#load').hidden=true;setDeckH();route()}).catch(()=>{$('#load').textContent='내용을 불러오지 못했어요. 새로고침해 보세요.'});
+}
+</script>
+</body>
+</html>
