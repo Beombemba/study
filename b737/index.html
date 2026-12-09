@@ -35,7 +35,7 @@ button{font:inherit;color:inherit}
 .tab{flex:none;background:transparent;border:1px solid #2b3036;border-radius:6px;color:#cfd3d8;padding:8px 12px;min-height:40px;font-size:14px;cursor:pointer;white-space:nowrap}
 .tab[aria-selected=true]{color:var(--green);border-color:var(--green);font-weight:600}
 .srch{flex:none;background:#1b1f23;border:1px solid #2b3036;color:#fff;border-radius:6px;padding:8px 10px;width:150px;font-size:16px}
-@media(max-width:700px){.deck-in{flex-wrap:wrap}.tabs{order:3;flex-basis:100%}.srch{flex:1;width:auto}}
+@media(max-width:700px){.deck-in{flex-wrap:wrap}.tabs{order:3;flex-basis:100%;flex-wrap:wrap;overflow:visible}.tab{padding:6px 10px;min-height:36px;font-size:13px}.srch{flex:1;width:auto}}
 </style>
 <header class="deck">
   <div class="deck-in">
@@ -200,7 +200,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')$('#art .pn button:last-child:not(:disabled)')?.click();
   if(e.key==='ArrowLeft')$('#art .pn button:first-child:not(:disabled)')?.click();
 });
-fetch('content.json').then(r=>r.json()).then(j=>{D=j;$('#load').hidden=true;setDeckH();route()}).catch(()=>{$('#load').textContent='내용을 불러오지 못했어요. 새로고침해 보세요.'});
+fetch('content.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;$('#load').hidden=true;setDeckH();route()}).catch(()=>{$('#load').textContent='내용을 불러오지 못했어요. 새로고침해 보세요.'});
 }
 </script>
 </body>
