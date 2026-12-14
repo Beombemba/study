@@ -674,7 +674,12 @@ function adminHTML(){
       <div style="font-weight:600;font-size:14px;margin-bottom:10px">멤버 관리 (${members.length}명)</div>
       <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">${mHTML}</div>
       <div style="display:flex;gap:8px;margin-bottom:6px"><input id="new-id" class="inp" placeholder="아이디" style="flex:1"><input id="new-pw" class="inp" placeholder="비밀번호" style="flex:1"></div>
-      <button id="add-member" class="btn bp" style="width:100%;padding:10px;font-size:13px">+ 멤버 추가</button></div>
+      <button id="add-member" class="btn bp" style="width:100%;padding:10px;font-size:13px">+ 멤버 추가</button>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)">
+        <div style="font-weight:600;font-size:13px;margin-bottom:4px">여러 명 한 번에 추가 · Limitations만</div>
+        <div class="meta" style="margin-bottom:8px">이름을 띄어쓰기·쉼표·줄바꿈으로 구분해 붙여넣기. 문제집 권한 없이 POM 4장 Limitations 암기만 열려요 (나중에 멤버별 권한에서 더 줄 수 있어요).</div>
+        <textarea id="bulk-ids" class="inp" rows="3" placeholder="홍길동 김철수 이영희" style="width:100%;resize:vertical;margin-bottom:6px"></textarea>
+        <div style="display:flex;gap:8px"><input id="bulk-pw" class="inp" value="1234" placeholder="비밀번호" style="flex:1"><button id="bulk-add" class="btn bp" style="flex:1;padding:10px;font-size:13px">한 번에 추가</button></div></div></div>
     <div style="background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:12px">
       <div style="font-weight:600;font-size:14px;margin-bottom:8px">문제집 관리</div>
       <div style="margin-bottom:10px">
@@ -770,6 +775,14 @@ function bindAdmin(){
     if(!id||!pw){alert('아이디와 비밀번호 모두 입력하세요');return}
     try{await mutateMembers(l=>{if(l.find(m=>midOf(m)===id))throw new Error('이미 존재하는 아이디');l.push({id,pw})});R()}
     catch(e){if(e.message==='이미 존재하는 아이디')alert(e.message);else syncFail(e)}
+  };
+  $('#bulk-add').onclick=async()=>{
+    const ids=[...new Set($('#bulk-ids').value.split(/[\s,]+/).map(x=>x.trim()).filter(Boolean))],pw=$('#bulk-pw').value.trim();
+    if(!ids.length||!pw){alert('이름과 비밀번호를 입력하세요');return}
+    const b=$('#bulk-add');b.disabled=true;b.textContent='추가 중...';let added=[],skip=[];
+    try{await mutateMembers(l=>{added=[];skip=[];const have=new Set(l.map(midOf));ids.forEach(id=>{if(have.has(id))skip.push(id);else{l.push({id,pw,access:[]});added.push(id)}})});
+      alert('추가 '+added.length+'명'+(added.length?': '+added.join(', '):'')+(skip.length?'\n이미 있어서 건너뜀: '+skip.join(', '):''));R()}
+    catch(e){syncFail(e);b.disabled=false;b.textContent='한 번에 추가'}
   };
   $$('.perm-m').forEach(b=>{b.onclick=()=>{const p=$('#perm-'+b.dataset.idx);p.style.display=p.style.display==='none'?'block':'none'}});
   $$('.perm-all').forEach(b=>{b.onclick=()=>{$$('.perm-cb-'+b.dataset.idx).forEach(c=>{c.checked=b.dataset.v==='1'})}});
@@ -1068,7 +1081,7 @@ function homeHTML(){
       ${sess?`<button class="ib ib-q" data-start="${q.id}" title="처음부터" aria-label="${nm} 처음부터">${I('redo','ico-s')}</button>`:''}
       <button class="ib ib-q" data-cards="${q.id}" title="카드로 보기" aria-label="${nm} 카드로 보기">${I('cards','ico-s')}</button></div>`};
   const listHTML=space==='toeic'?vocabHTML:space==='737'?spaceQuizzes.map(volHTML).join(''):spaceQuizzes.length?`<div class="sub-h"><span>과목</span><span>최고 점수</span></div><div class="chaps grp">${spaceQuizzes.map(rowHTML).join('')}</div>`:'<div class="callout" style="margin-top:14px">아직 열린 문제집이 없어요. 관리자에게 권한을 요청하세요.</div>';
-  const toolsLoose=space==='737'?'':`<div class="sec">${toolsHTML()}</div>`;
+  const toolsLoose=(space==='737'&&spaceQuizzes.length)?'':`<div class="sec">${toolsHTML()}</div>`;
 
   const histHTML=history.length?`<div>${history.slice(0,30).map(h=>{
     const dt=new Date(h.date),ds=`${dt.getMonth()+1}/${dt.getDate()} ${dt.getHours()}:${String(dt.getMinutes()).padStart(2,'0')}`,p=Math.round(h.correct/h.total*100);
@@ -1093,7 +1106,7 @@ function homeHTML(){
         <div id="pw-err" class="err"></div>
         <div style="display:flex;gap:8px"><button id="pw-cancel" class="btn bgh" style="flex:1">취소</button><button id="pw-save" class="btn bp" style="flex:1">변경</button></div></div></div>
     <nav class="spaces" aria-label="과목">${spaceIds.map(id=>{const x=SPACES.find(y=>y[0]===id);return`<button class="spc${id===space?' on':''}" data-space-go="${id}" aria-pressed="${id===space}" style="--dot:${x[3]}"><i></i>${x[1]}</button>`}).join('')}<a class="spc ext" href="b737/">B737 기종교육${I('cr','')}</a><a class="spc ext" href="carry/">필기 이전${I('cr','')}</a></nav>
-    <div class="greet"><h1>${currentUser}님,<br>${recentIn?`오늘도 ${titleOf(recentIn).replace(/^737 · \d+\. /,'').replace(/\s*\(.*?\)\s*$/,'').split('(')[0]}부터`:`${SP[2]} 시작해요`}</h1><p class="num">${SP[2]}${allPct!=null?` · 전체 정답률 ${allPct}%`:''}</p></div>
+    <div class="greet"><h1>${currentUser}님,<br>${recentIn?`오늘도 ${titleOf(recentIn).replace(/^737 · \d+\. /,'').replace(/\s*\(.*?\)\s*$/,'').split('(')[0]}부터`:(spaceQuizzes.length?`${SP[2]} 시작해요`:'POM 4장 Limitations<br>외워 봐요')}</h1><p class="num">${spaceQuizzes.length?SP[2]:'B737 POM Rev.30'}${allPct!=null?` · 전체 정답률 ${allPct}%`:''}</p></div>
     ${hero}
     <div class="quick">${st('btn-wrongs',wrongCount,'오답 노트')}${st('btn-weak',weakCount,'자주 틀림')}${st('btn-stars',starCount,'별표')}</div>
     <div class="sec"><div class="sec-hd"><span class="h2">${space==='toeic'?'단어장':'문제집'}</span>
