@@ -1820,6 +1820,239 @@
   ]
  },
  {
+  "k": "p1",
+  "n": "Performance ① T/O",
+  "d": "이륙 중량 제한, V speed, 오염 활주로, ATM·derate, OPT",
+  "c": [
+   {
+    "t": "이 자료와 읽는 법",
+    "s": "이 자료와 읽는 법",
+    "h": "<p>회사 교안 「PERFORMANCE 1 (T/O) INITIAL (NG, MAX)」(367쪽, 이용훈 교관, 2025.8 개정)을 처음 배우는 사람 눈높이로 정리했어요. <strong>이륙 성능</strong>: 이륙 중량을 무엇이 제한하는지, V speed, 젖은·오염 활주로, 감추력 이륙(ATM·derate), EEC ALTN, OPT 쓰는 법이에요.</p>\n<ul>\n<li>바탕 자료: 교안 PDF, 회사 <strong>POM Rev.30-1(2026.06.25)</strong>. 녹음 없이 교안만으로 정리했어요.</li>\n<li>FCOM <strong>PD·PI(성능 표)</strong>, FPPM, AFM, OPT 원본은 프로젝트에 없어요(FCOM은 SD·SP·NP·L 장만 있어요). 숫자와 예제는 교안 화면을 옮긴 거예요.</li>\n<li>교안 예제는 <strong>800W 26K</strong> 기준이에요(p.3).</li>\n<li>제목과 본문의 (p.N)은 교안 쪽 번호예요. <mark class=\"pom\">POM 장 번호</mark>는 확인한 곳이에요.</li>\n</ul>\n<h3 id=\"교안과-pom이-다른-점\">교안과 POM이 다른 점</h3>\n<p>다른 곳은 없었어요.</p>\n"
+   },
+   {
+    "t": "1. 회사 기단과 기본 개념 (p.8–34)",
+    "s": "1. 회사 기단과 기본 개념",
+    "h": "<ul>\n<li>2025년 11월 기준 <strong>NG 26대 + MAX 5대 = 33대</strong>. NG는 800W(Non-SFP) 15, SFP1 11, SFP2 2. 엔진은 24K 3, 26K 25, MAX 27K 5.</li>\n<li><strong>SFP2</strong>(Short Field Performance)는 Non-SFP보다 <strong>VREF가 약 7kt 낮고</strong>, 접근 pitch가 1° 높고, touchdown 자세가 1.6~1.9° 높아요 → tail skid 여유가 작아요(Tail Strike 과목).</li>\n<li>속도: <strong>IAS → CAS</strong>(계기·위치 오차 보정) → <strong>EAS</strong>(압축성 보정) → <strong>TAS</strong>(밀도 보정) → <strong>GS</strong>(TAS ± 바람).</li>\n<li>고도:\n<ul>\n<li><strong>기압고도(PA)</strong>: 1013.25hPa 기준. 대략 <strong>1hPa = 약 27~30ft</strong>. 예: 표고 500ft, QNH 1028 → PA ≈ 100ft.</li>\n<li><strong>밀도고도(DA)</strong>: 기온 보정. <strong>덥면 DA &gt; PA → 추력이 줄어요.</strong> 추우면 반대.</li>\n<li><strong>추우면 진고도 &lt; 지시고도</strong> → cold temperature correction이 필요해요.</li>\n</ul></li>\n<li>온도: <strong>SAT</strong>(정적 외기온도) / <strong>TAT</strong>(SAT + 램 상승). 지상에서 TAT는 엔진 성능 계산에 쓰여요.</li>\n<li><strong>모든 회사 기체는 carbon brake</strong>(brake category N)예요(p.40).</li>\n</ul>\n"
+   },
+   {
+    "t": "2. 이륙 중량을 제한하는 것 (p.53–59)",
+    "s": "2. 이륙 중량을 제한하는 것",
+    "h": "<p><img loading=\"lazy\" src=\"img/p1/image1.jpg\" alt=\"원본 p.53\" /></p>\n<p><em>원본 p.53 · AGTOW와 성능 제한 중량.</em></p>\n<ul>\n<li><strong>AGTOW</strong>(Allowable Gross T/O Weight)는 아래 중 <strong>가장 작은 값</strong>이에요(W&amp;B 과목에도 있어요):\n<ol type=\"1\">\n<li><strong>MTOW</strong>: 구조 강도</li>\n<li><strong>MLDW + trip fuel</strong>: 착륙할 때 MLDW를 넘지 않게</li>\n<li><strong>MZFW + T/O fuel</strong>: MZFW를 넘지 않게</li>\n<li><strong>RTOW</strong>(runway limit T/O weight): <strong>성능 제한 중량</strong></li>\n</ol></li>\n<li><strong>RTOW</strong>는 다시 아래 중 가장 작은 값이에요:</li>\n</ul>\n<div class=\"tw\"><table>\n<thead>\n<tr class=\"header\">\n<th>제한</th>\n<th>무엇 때문에</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td><strong>Field length</strong></td>\n<td>활주로 길이 (가속-정지, 가속-계속)</td>\n</tr>\n<tr class=\"even\">\n<td><strong>Climb</strong></td>\n<td>2nd segment 상승률</td>\n</tr>\n<tr class=\"odd\">\n<td><strong>Obstacle</strong></td>\n<td>이륙 경로 장애물</td>\n</tr>\n<tr class=\"even\">\n<td><strong>Brake energy</strong></td>\n<td>RTO 때 브레이크가 받는 에너지 (VMBE)</td>\n</tr>\n<tr class=\"odd\">\n<td><strong>Tire speed</strong></td>\n<td>타이어 속도 한계</td>\n</tr>\n<tr class=\"even\">\n<td>(MAX) <strong>Fuel jettison / RTL</strong></td>\n<td>회항해 착륙할 때 상승 제한</td>\n</tr>\n</tbody>\n</table></div>\n<ul>\n<li>이 값은 <strong>OPT</strong>(Onboard Performance Tool, EFB)로 구해요. 교안: OPT가 안 되면 FCOM PD·PI, FPPM, 공항 분석표(AAC), OCC로.</li>\n</ul>\n"
+   },
+   {
+    "t": "3. Field length 제한 (p.60–90)",
+    "s": "3. Field length 제한",
+    "h": "<p><img loading=\"lazy\" src=\"img/p1/image2.jpg\" alt=\"원본 p.61\" /></p>\n<p><em>원본 p.61 · V1의 두 가지 정의.</em></p>\n<ul>\n<li><strong>V1</strong>:\n<ul>\n<li>정지하려면 <strong>첫 동작(브레이크, 추력 줄이기, speedbrake)을 해야 하는 최대 속도</strong>.</li>\n<li>엔진 하나가 꺼져도 <strong>이륙을 계속해서 35ft에 도달할 수 있는 최소 속도</strong>.</li>\n<li><strong>V1은 결심 속도가 아니라 동작(action) 속도</strong>예요. 결심은 그 전에 끝나 있어야 해요(p.129).</li>\n</ul></li>\n</ul>\n<p><img loading=\"lazy\" src=\"img/p1/image3.jpg\" alt=\"원본 p.65\" /></p>\n<p><em>원본 p.65 · TORA·TODA·ASDA.</em></p>\n<div class=\"tw\"><table>\n<thead>\n<tr class=\"header\">\n<th>거리</th>\n<th>뜻</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td><strong>TORA</strong></td>\n<td>이륙 활주 가능 거리 = 활주로 길이</td>\n</tr>\n<tr class=\"even\">\n<td><strong>TODA</strong></td>\n<td>TORA + <strong>clearway</strong></td>\n</tr>\n<tr class=\"odd\">\n<td><strong>ASDA</strong></td>\n<td>TORA + <strong>stopway</strong></td>\n</tr>\n</tbody>\n</table></div>\n<ul>\n<li><strong>Stopway</strong>: 활주로 폭 이상, RTO 감속용, 비행기 무게를 버텨요. ICN은 노란 chevron으로 표시해요.</li>\n<li><strong>Clearway</strong>: 폭 500ft 이상, 1.25% 경사면 위로 장애물이 없어요. 이륙 공중 거리(liftoff~35ft)의 <strong>절반</strong>까지만 쳐줘요.</li>\n<li><strong>EMAS</strong>는 stopway와 달라요. RESA에 설치되고 <strong>ASDA에 포함되지 않아요</strong>.</li>\n<li><strong>Displaced threshold</strong>: 착륙 LDA에서 빠져요. 반대 방향 착륙 땐 포함돼요.</li>\n</ul>\n<p><img loading=\"lazy\" src=\"img/p1/image4.jpg\" alt=\"원본 p.75\" /></p>\n<p><em>원본 p.75 · Balanced V1. 정지 거리와 계속 거리가 같아지는 V1.</em></p>\n<ul>\n<li><strong>V1을 올리면 가속-계속 거리는 줄고, 가속-정지 거리는 늘어요.</strong> 둘이 같은 V1이 <strong>balanced V1</strong>이에요. <strong>OPT는 balanced V1</strong>로 계산해요.</li>\n<li><strong>Field length 제한에 영향</strong>: 활주로 길이, 추력, 외기온도, flap(<strong>flap이 클수록 유리</strong>), bleed, 바람, 기압, 활주로 상태, antiskid, 표고. 영향 없음: 장애물, 타이어 속도, 브레이크 에너지.</li>\n<li>교안 사례(p.82): <strong>사가(HSG)</strong> ASDA 2,000m라 field length로 제한돼요. 회사 기준: 이륙 26K·27K 65,000kg / 24K 64,000kg, 63,000kg 넘으면 No Engine Bleed 절차, 착륙 62,500kg.</li>\n<li>회사는 이륙 flap <strong>1, 5, 15</strong>를 써요.</li>\n</ul>\n"
+   },
+   {
+    "t": "4. Climb·Obstacle 제한 (p.91–108)",
+    "s": "4. Climb·Obstacle 제한",
+    "h": "<ul>\n<li><strong>Climb 제한</strong>은 <strong>2nd segment</strong> 상승률(엔진 하나 꺼짐, 기어 올림, 이륙 flap)로 정해요. 2발기 <strong>총(gross) 2.4%</strong>.</li>\n<li><strong>Climb 제한에 영향</strong>: 추력, 외기온도, <strong>flap(작을수록 유리)</strong>, bleed, 기압, 표고. <strong>영향 없음</strong>: 활주로 길이, 바람, 활주로 상태, 장애물, antiskid.</li>\n<li><strong>Obstacle 제한</strong>: 순(net) 경로로 장애물을 넘어야 해요. <strong>net = gross − 0.8%</strong>(2발기).</li>\n<li><strong>Flap이 작을수록 climb·obstacle은 유리, field length는 불리</strong>해요(p.88: PUS에서 F1이 F5보다 약 2,746kg 무거워도 돼요).</li>\n<li><strong>최소 flap retraction 높이</strong>: 회사 최소 <strong>800ft AGL</strong>, 장애물 때문에 활주로별로 더 높을 수 있어요(p.106).</li>\n</ul>\n"
+   },
+   {
+    "t": "5. Tire speed·Brake energy (p.109–118)",
+    "s": "5. Tire speed·Brake energy",
+    "h": "<p><img loading=\"lazy\" src=\"img/p1/image5.jpg\" alt=\"원본 p.110\" /></p>\n<p><em>원본 p.110 · 타이어 속도 한계.</em></p>\n<ul>\n<li><strong>Tire speed</strong>: NG <strong>225mph(약 195kt GS)</strong>, MAX <strong>235mph(약 204kt)</strong>. 무겁거나, 높고 더운 공항, 작은 flap, <strong>배풍</strong>일 때 liftoff GS가 커져요.</li>\n<li><strong>Brake energy</strong>: <strong>VMBE</strong>(RTO를 시작해도 되는 최대 속도)보다 <strong>V1이 작아야</strong> 해요. 덥고 높은 공항, 배풍, improved climb 때 확인해요. 넘으면 fuse plug 녹음·화재. <strong>Thermal fuse plug 177°C</strong>(p.344).</li>\n<li>(MAX) <strong>RTL / fuel jettison 제한</strong>: 이륙 후 15분 안에 돌아와 착륙할 때 상승 제한을 만족하는 중량. 15분 연료는 약 400~500kg. 착륙 flap을 작게 하면 늘어요(p.120–123).</li>\n</ul>\n"
+   },
+   {
+    "t": "6. 이륙 속도들 (p.124–145)",
+    "s": "6. 이륙 속도들",
+    "h": "<p><img loading=\"lazy\" src=\"img/p1/image6.jpg\" alt=\"원본 p.129\" /></p>\n<p><em>원본 p.129 · V1(MCG)와 V1.</em></p>\n<div class=\"tw\"><table>\n<thead>\n<tr class=\"header\">\n<th>속도</th>\n<th>뜻</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td><strong>VMCG</strong></td>\n<td>지상에서 엔진 하나가 꺼져도 <strong>방향을 잡을 수 있는 최소 속도</strong></td>\n</tr>\n<tr class=\"even\">\n<td><strong>V1(MCG)</strong></td>\n<td>VMCG에서 1초 더 가속한 속도. <strong>V1 ≥ V1(MCG)</strong></td>\n</tr>\n<tr class=\"odd\">\n<td><strong>V1</strong></td>\n<td>정지 첫 동작의 최대 속도. <strong>V1 ≤ VMBE, V1 ≤ VR</strong></td>\n</tr>\n<tr class=\"even\">\n<td><strong>VR</strong></td>\n<td>회전 속도. 엔진 꺼져도 35ft에서 V2가 되게</td>\n</tr>\n<tr class=\"odd\">\n<td><strong>VMCA</strong></td>\n<td>공중에서 엔진 꺼져도 <strong>bank 5° 이내</strong>로 직진 유지, heading 20° 넘게 안 돌아가는 최소 속도</td>\n</tr>\n<tr class=\"even\">\n<td><strong>VMU</strong></td>\n<td>꼬리를 대고도 뜰 수 있는 최소 속도. VLO는 이보다 커야</td>\n</tr>\n<tr class=\"odd\">\n<td><strong>VLO</strong></td>\n<td>실제 떠오르는 속도</td>\n</tr>\n<tr class=\"even\">\n<td><strong>V2</strong></td>\n<td>엔진 하나 꺼졌을 때 <strong>35ft 안전 속도</strong>. <strong>V2 ≥ 1.2 Vs, ≥ 1.1 VMCA</strong></td>\n</tr>\n</tbody>\n</table></div>\n<ul>\n<li><strong>V1(MCG) 제한</strong>은 보통 <strong>1,525m(5,000ft) 이하 짧은 활주로</strong>에서 걸려요(p.125). Fixed derate를 쓰면 V1(MCG)가 내려가요.</li>\n</ul>\n<p><img loading=\"lazy\" src=\"img/p1/image7.jpg\" alt=\"원본 p.141\" /></p>\n<p><em>원본 p.141 · Balanced V1. 엔진 고장 시 정지 거리 = 계속 거리.</em></p>\n<ul>\n<li><strong>Improved climb</strong>: field length 여유가 있으면 <strong>더 빨리 가속해서</strong> 상승률을 올려 climb·obstacle 제한 중량을 늘리는 방법. <strong>V1·VR·V2가 올라가요</strong>. 이때 QRH 표 속도는 못 쓰고, slippery·slush 보정과도 같이 못 써요.</li>\n</ul>\n"
+   },
+   {
+    "t": "7. 젖은·오염 활주로 (p.150–176)",
+    "s": "7. 젖은·오염 활주로",
+    "h": "<ul>\n<li><strong>Wet</strong>: 물·slush·눈·서리 <strong>3mm 이하</strong>.</li>\n<li><strong>Contaminated</strong>: 사용하는 활주로의 <strong>25% 넘게</strong> 3mm 넘는 물·slush·눈, 또는 얼음·다져진 눈.\n<ul>\n<li><strong>Fluid(loose)</strong>: 물·slush·눈. 마찰이 줄고 <strong>precipitation drag</strong>(물보라가 flap 등을 때리는 impingement drag, 타이어가 밀어내는 displacement drag)와 <strong>수막현상</strong>까지 → <strong>가속도 줄고</strong> 감속도 줄어요.</li>\n<li><strong>Hard(solid)</strong>: 얼음·다져진 눈. <strong>감속만</strong> 줄어요.</li>\n</ul></li>\n<li><strong>수막현상(hydroplaning) 속도 ≈ 9 × √타이어 압력(psi)</strong>. 예: 200psi → 약 127kt.</li>\n<li><strong>\"Slippery when wet\"</strong>: 고무 퇴적 등으로 젖으면 마찰이 ICAO 기준보다 낮은 활주로. NOTAM으로 알려줘요.</li>\n<li>오염 활주로: <strong>V1을 줄여요</strong>(최소 V1(MCG)까지). 제동이 나쁠수록 V1 감소가 커요.</li>\n<li><mark class=\"pom\">POM 4.1.2.10, 7.1.2</mark> slush·젖은 눈·고인 물 <strong>13mm(1/2인치)</strong>, 마른 눈 <strong>102mm(4인치)</strong> 넘으면 이착륙 금지(권장 안 함).</li>\n<li>제동 보고(FOM 별지 13·14): RCR = 마찰계수 × 32.</li>\n</ul>\n<h3 id=\"antiskid-inop-이륙-p177190\">Antiskid inop 이륙 (p.177–190)</h3>\n<ul>\n<li><strong>마른 활주로에서만</strong> 이륙 가능, <strong>ATM 금지</strong>(fixed derate는 가능), 착륙은 dry·wet 인증 조건에서만.</li>\n<li>교안 예(HSG): 계산으로 구한 제한값에서 <strong>8,500kg를 빼서</strong> 62,750kg.</li>\n</ul>\n"
+   },
+   {
+    "t": "8. 감추력 이륙: ATM과 Fixed derate (p.191–221)",
+    "s": "8. 감추력 이륙: ATM과 Fixed derate",
+    "h": "<p><img loading=\"lazy\" src=\"img/p1/image8.jpg\" alt=\"원본 p.194\" /></p>\n<p><em>원본 p.194 · ATM은 N1 bug가 그대로, fixed derate는 bug가 내려가요.</em></p>\n<div class=\"tw\"><table>\n<thead>\n<tr class=\"header\">\n<th></th>\n<th><strong>ATM</strong> (Assumed Temperature)</th>\n<th><strong>Fixed derate</strong> (TO-1, TO-2)</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>원리</td>\n<td>실제보다 <strong>더운 온도를 넣어</strong> 추력을 줄임</td>\n<td><strong>엔진 등급 자체를 낮춤</strong> (26K → 24K·22K)</td>\n</tr>\n<tr class=\"even\">\n<td>N1 bug</td>\n<td><strong>그대로</strong> (full rated 기준)</td>\n<td><strong>낮은 값으로 바뀜</strong></td>\n</tr>\n<tr class=\"odd\">\n<td>필요하면 full thrust</td>\n<td><strong>언제든 밀어도 돼요</strong></td>\n<td>낮춘 등급 기준이라 <strong>V1 전엔 더 밀면 안 돼요</strong>(VMCG 때문)</td>\n</tr>\n<tr class=\"even\">\n<td>장점</td>\n<td>엔진 수명</td>\n<td><strong>V1(MCG)가 내려감</strong> → 짧은 활주로·가벼운 중량에 유리</td>\n</tr>\n</tbody>\n</table></div>\n<ul>\n<li>쓸 수 있는 조건(교안 p.205): 실제 중량 &lt; 최대 허용 중량, assumed temp ≥ ISA+15, assumed temp &gt; 외기온도.</li>\n<li><strong>ATM 금지</strong> <mark class=\"pom\">POM 7.1.2, 교안 POM 5-81</mark>: <strong>오염 활주로</strong>(slush·눈·고인 물), <strong>slippery</strong>(얼음·다져진 눈), <strong>antiskid inop</strong>, <strong>windshear 가능성</strong>, <strong>EEC ALTN</strong>. 이때 fixed derate는 가능해요. 젖은 활주로는 정지 거리를 반영하면 ATM 가능.</li>\n<li>엔진별 등급: 27K(TO-1 26K, TO-2 24K), 26K(TO-1 24K, TO-2 22K), 24K(TO-1 22K). TO-1 약 10%, TO-2 약 20% 감소.</li>\n<li>OPT: <strong>assumed temp를 먼저 넣고, 그다음 속도</strong>. 속도를 넣은 뒤 ATM을 넣으면 속도가 지워져요. 더 큰 추력이 필요하면 assumed temp를 낮춰요.</li>\n<li>Fixed derate가 좋은 때: 26K·27K 기체, <strong>아주 가벼울 때</strong>(시험·페리·훈련 비행), ATM을 못 쓸 때.</li>\n</ul>\n"
+   },
+   {
+    "t": "9. 높은 공항과 EEC ALTN (p.222–240)",
+    "s": "9. 높은 공항과 EEC ALTN",
+    "h": "<ul>\n<li><strong>높은 공항</strong>: 추력 감소, TAS가 IAS보다 커져서 <strong>이륙·정지 거리 증가</strong>(교안: 1,000ft마다 약 3.5%), 선회 반경 증가, go-around 성능 감소. 착륙은 정확한 속도·touchdown 지점·제동이 핵심.</li>\n</ul>\n<p><img loading=\"lazy\" src=\"img/p1/image9.jpg\" alt=\"원본 p.228\" /></p>\n<p><em>원본 p.228 · EEC hard ALTN. 같은 lever 위치에서 추력이 같거나 더 커요.</em></p>\n<ul>\n<li><strong>EEC ALTN 모드</strong>(hard alternate): 같은 thrust lever 위치에서 <strong>정상 모드와 같거나 더 큰 추력</strong> → <strong>ATM·derate 금지</strong>. 26K·27K는 <strong>N1을 약 2.2% 낮춰</strong> 수동으로 맞추고, 중량·속도도 보정해요. 24K는 보정 없이 A/T 사용 가능(교안 표). MEL 73-11-01.</li>\n</ul>\n"
+   },
+   {
+    "t": "10. OPT 쓰는 법 (p.241–290)",
+    "s": "10. OPT 쓰는 법",
+    "h": "<ul>\n<li>입력: 공항(4글자), 활주로·intersection, <strong>활주로 상태</strong>(RCAM), 바람(HW 5, TW −6, 또는 010/10), OAT, QNH.</li>\n<li>고르는 것: <strong>Thrust rating</strong>(TO, TO-1, TO-2), <strong>ATM 여부</strong>, <strong>flap</strong>(1·5·15), <strong>Air cond</strong>(AUTO / OFF = No Engine Bleed·APU), <strong>anti-ice</strong>(ENG만 / ENG+WING), <strong>reverser</strong>(ALL OP / ONE INOP. 두 개 inop은 출발 불가).</li>\n<li><strong>TOW 칸을 비우고 CALC</strong> → 제한 중량(TOGW) 계산.</li>\n<li><strong>MEL/CDL</strong>, <strong>NOTAM</strong>(활주로 단축) 반영 가능. intersection 이륙이면 \"Rwy Graphic\"에서 실제 TORA·TODA·ASDA 확인.</li>\n<li>엔진 고장 절차 표시: <strong>파란 띠 = 활주로별 special procedure</strong>, <strong>흰 띠 = no emergency turn</strong>(예: CJU 25·31, MFM 16).</li>\n<li>(MAX) <strong>TKO ALL ENGINE</strong>: SID 상승률 요구를 만족하는지 확인.</li>\n</ul>\n"
+   },
+   {
+    "t": "11. RTO 판단과 80kt (p.342–343)",
+    "s": "11. RTO 판단과 80kt",
+    "h": "<ul>\n<li><mark class=\"pom\">POM 8.2.5</mark> <strong>80kt 전</strong>: master caution, 계통 고장, 이상한 소리·진동, 타이어, 느린 가속, takeoff config warning, 옆 창문, 화재, 엔진 고장, PWS warning, 비행 불가 → RTO. <strong>80kt~V1</strong>: 화재, 엔진 고장, PWS warning, 비행 불가만.</li>\n<li><strong>\"80 knots\" 콜의 의미</strong>: 고속 구간 진입, <strong>두 속도계 일치 확인</strong>, 동료 이상(incapacitation) 조기 발견.</li>\n</ul>\n"
+   },
+   {
+    "t": "POM으로 보는 회사 절차·리밋",
+    "s": "POM으로 보는 회사 절차·리밋",
+    "h": "<ul>\n<li><mark class=\"pom\">POM 4.1.2.9</mark> 기체별 최대 중량(예: HL8565 MTOW 79,000kg, MLW 66,360kg).</li>\n<li><mark class=\"pom\">POM 4.1.2.10</mark> Slush·젖은 눈·고인 물 13mm, 마른 눈 102mm 넘으면 이착륙 권장 안 함.</li>\n<li><mark class=\"pom\">POM 7.1.2</mark> 오염·slippery 활주로 ATM 금지, wet은 정지 거리 반영 시 가능, V1은 최소 V1까지 줄일 수 있음.</li>\n<li><mark class=\"pom\">POM 8.2.5</mark> RTO 판단 기준.</li>\n</ul>\n"
+   },
+   {
+    "t": "꼭 외울 것 체크리스트",
+    "s": "꼭 외울 것 체크리스트",
+    "h": "<p>설명할 수 있게 되면 체크하세요.</p>\n<ul class=\"task-list\">\n<li><label><input type=\"checkbox\" />AGTOW = MTOW, MLDW+trip, MZFW+T/O fuel, RTOW 중 최소</label></li>\n<li><label><input type=\"checkbox\" />RTOW = field, climb, obstacle, brake energy, tire speed (MAX는 RTL) 중 최소</label></li>\n<li><label><input type=\"checkbox\" />V1은 동작 속도, V1(MCG) ≤ V1 ≤ VR, V1 ≤ VMBE</label></li>\n<li><label><input type=\"checkbox\" />TODA = TORA + clearway, ASDA = TORA + stopway, EMAS는 ASDA 아님</label></li>\n<li><label><input type=\"checkbox\" />V1 ↑ → 가속-계속 ↓, 가속-정지 ↑, OPT는 balanced V1</label></li>\n<li><label><input type=\"checkbox\" />Flap 크면 field 유리, 작으면 climb·obstacle 유리</label></li>\n<li><label><input type=\"checkbox\" />2nd segment gross 2.4%, net = gross − 0.8%</label></li>\n<li><label><input type=\"checkbox\" />Tire speed NG 225mph(195kt), MAX 235mph(204kt)</label></li>\n<li><label><input type=\"checkbox\" />Fuse plug 177°C</label></li>\n<li><label><input type=\"checkbox\" />V2 ≥ 1.2 Vs, VMCA는 bank 5° 이내</label></li>\n<li><label><input type=\"checkbox\" />Contaminated = 25% 넘게 3mm 넘음, 수막 9√P</label></li>\n<li><label><input type=\"checkbox\" />13mm / 102mm 넘으면 이착륙 금지</label></li>\n<li><label><input type=\"checkbox\" />Antiskid inop: dry만, ATM 금지</label></li>\n<li><label><input type=\"checkbox\" />ATM은 bug 그대로·언제든 full 가능, derate는 bug 내려가고 V1(MCG) 감소</label></li>\n<li><label><input type=\"checkbox\" />ATM 금지: 오염·slippery, antiskid inop, windshear, EEC ALTN</label></li>\n<li><label><input type=\"checkbox\" />OPT: assumed temp 먼저, 그다음 속도</label></li>\n<li><label><input type=\"checkbox\" />EEC ALTN: ATM·derate 금지, N1 약 −2.2%</label></li>\n<li><label><input type=\"checkbox\" />80kt 콜: 고속 구간, 속도계 비교, incapacitation 확인</label></li>\n</ul>\n"
+   }
+  ]
+ },
+ {
+  "k": "p2",
+  "n": "Performance ② Planning",
+  "d": "Unreliable airspeed, LRC, OPT·MAX ALT, step climb, 강하",
+  "c": [
+   {
+    "t": "이 자료와 읽는 법",
+    "s": "이 자료와 읽는 법",
+    "h": "<p>회사 교안 「PERFORMANCE 2 (Planning)」(78쪽)을 처음 배우는 사람 눈높이로 정리했어요. <strong>비행 중 성능</strong>: unreliable airspeed, LRC·MRC, optimum·max altitude, step climb, 바람과 고도 비교, 강하, 연료 계획이에요.</p>\n<ul>\n<li>바탕 자료: 교안 PDF, 회사 <strong>POM Rev.30-1</strong>, 프로젝트의 FCOM(SD·SP·NP·L 장).</li>\n<li>FCOM <strong>PI(성능 표)</strong>·QRH는 프로젝트에 없어요. 표 숫자와 예제는 교안 화면을 옮긴 거예요.</li>\n<li>(p.N)은 교안 쪽 번호예요.</li>\n</ul>\n<h3 id=\"교안과-pom이-다른-점\">교안과 POM이 다른 점</h3>\n<p>다른 곳은 없었어요.</p>\n"
+   },
+   {
+    "t": "1. Unreliable airspeed (p.26–35)",
+    "s": "1. Unreliable airspeed",
+    "h": "<p><img loading=\"lazy\" src=\"img/p2/image1.jpg\" alt=\"원본 p.26\" /></p>\n<p><em>원본 p.26 · 원인. pitot이 막혔는지 static이 막혔는지에 따라 반대로 움직여요.</em></p>\n<ul>\n<li>원인: pitot 계통이 <strong>막히거나 얼거나</strong>, radome이 크게 손상되거나 떨어짐, 심한 난기류.</li>\n</ul>\n<div class=\"tw\"><table>\n<thead>\n<tr class=\"header\">\n<th>막힌 곳</th>\n<th>상승하면</th>\n<th>강하하면</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td><strong>Pitot 입구만</strong> (drain 열림)</td>\n<td>속도 0 쪽으로 떨어짐</td>\n<td>—</td>\n</tr>\n<tr class=\"even\">\n<td><strong>Pitot 입구 + drain 둘 다</strong></td>\n<td><strong>IAS 증가</strong> (고도계처럼 행동)</td>\n<td><strong>IAS 감소</strong></td>\n</tr>\n<tr class=\"odd\">\n<td><strong>Static port</strong></td>\n<td><strong>IAS 감소</strong></td>\n<td><strong>IAS 증가</strong></td>\n</tr>\n</tbody>\n</table></div>\n<ul>\n<li>위험: pitot이 막힌 채 상승하면 속도가 <strong>늘어나 보여서</strong> 기수를 들고 → 실제로는 <strong>실속</strong> 쪽으로 가요. 반대로 강하하면 속도가 줄어 보여 → 과속.</li>\n<li><strong>믿을 수 있는 정보</strong>: <strong>자세(pitch·bank)</strong>, <strong>N1</strong>, <strong>GPS GS</strong>, <strong>radio altimeter</strong>. 속도·고도·VSI는 의심.</li>\n</ul>\n<p><img loading=\"lazy\" src=\"img/p2/image2.jpg\" alt=\"원본 p.31\" /></p>\n<p><em>원본 p.31 · 믿을 수 있는 속도계를 찾았을 때와 못 찾았을 때.</em></p>\n<ul>\n<li><strong>찾았을 때</strong>: 그 속도계로 계속 비행.\n<ul>\n<li><strong>STBY ASI만</strong> 믿을 수 있으면 → <strong>AP, A/T, FD 쓰지 마세요.</strong></li>\n<li>CAPT나 F/O 쪽 하나만 믿을 수 있으면 → 그쪽 FD SW ON, AP는 그쪽 써도 되지만 <strong>A/T는 쓰지 마세요.</strong> AP는 안 걸리거나 저절로 풀릴 수 있어요.</li>\n</ul></li>\n<li><strong>처음에 못 찾았을 때</strong>: QRH PI <strong>\"Flight with Unreliable Airspeed / Turbulent Air Penetration\"</strong> 표의 <strong>pitch와 N1</strong>로 비행.</li>\n<li>판단 기준(교안): 속도계 차이 <strong>20kt 또는 0.03 Mach 넘으면 unreliable</strong>, 그 이하면 reliable.</li>\n</ul>\n"
+   },
+   {
+    "t": "2. LRC와 MRC (p.40–45)",
+    "s": "2. LRC와 MRC",
+    "h": "<p><img loading=\"lazy\" src=\"img/p2/image3.jpg\" alt=\"원본 p.41\" /></p>\n<p><em>원본 p.41 · LRC는 MRC 연비의 99%.</em></p>\n<ul>\n<li><strong>MRC</strong>(Maximum Range Cruise): 연료 1kg당 <strong>가장 멀리</strong> 가는 속도.</li>\n<li><strong>LRC</strong>(Long Range Cruise): MRC 연비의 <strong>99퍼센트</strong>를 주는, MRC보다 빠른 속도.\n<ul>\n<li>MRC보다 <strong>10~25kt 빨라요.</strong></li>\n<li>연비 1%만 손해 보고 <strong>속도 2~4% 증가, 비행 시간 단축</strong>.</li>\n<li>최적 고도 근처에서 약 <strong>M.79</strong>.</li>\n</ul></li>\n<li><strong>Cost index(CI)</strong>: 0이면 MRC, 클수록 빨라요(시간 비용 중시).</li>\n</ul>\n"
+   },
+   {
+    "t": "3. Optimum·Max altitude와 step climb (p.46–58)",
+    "s": "3. Optimum·Max altitude와 step climb",
+    "h": "<p><img loading=\"lazy\" src=\"img/p2/image4.jpg\" alt=\"원본 p.49\" /></p>\n<p><em>원본 p.49 · Step climb은 OPT보다 2,000ft 아래에서 시작, 2,000ft 위에서 끝.</em></p>\n<ul>\n<li><strong>Optimum altitude</strong>: 주어진 무게·속도 계획에서 <strong>연비가 가장 좋은 고도</strong>. 연료를 태워 가벼워질수록 <strong>올라가요.</strong></li>\n<li><strong>Step climb</strong>: OPT보다 <strong>2,000ft 아래에서 시작</strong> → OPT보다 <strong>2,000ft 위에서 끝</strong>. 4,000ft씩 올라가는 셈이에요.</li>\n<li>OPT에서 멀리 벗어날수록 연비 손해가 커져요. 교안 p.49 표(LRC 기준)로 고도별 손해(%)를 확인해요.</li>\n</ul>\n<p><img loading=\"lazy\" src=\"img/p2/image5.jpg\" alt=\"원본 p.51\" /></p>\n<p><em>원본 p.51 · Max operating altitude.</em></p>\n<ul>\n<li><strong>MAX ALT</strong>는 아래 중 <strong>가장 낮은 값</strong>:\n<ul>\n<li><strong>Thrust limited</strong>: 남는 상승률 <strong>100fpm</strong>이 나오는 고도. FMC·표에는 별표(*)로 표시.</li>\n<li><strong>Maneuver(buffet) limited</strong>: <strong>1.3g</strong>(약 40° bank 선회)에서 buffet이 안 나는 고도.</li>\n<li><strong>Certified</strong>: <strong>41,000ft</strong>.</li>\n</ul></li>\n<li>MAX ALT 위에서 <strong>bank 15° 넘게</strong> 계속 돌면 속도·고도를 잃을 수 있어요.</li>\n<li><strong>Cruise CG 효과</strong>(교안 p.54–55): PERF INIT에 <strong>뒤쪽 CG</strong>를 넣으면 buffet 제한 고도가 올라가요. 교안 예: CRZ CG 5.0%(JAA 기준) 36,900ft vs 26.2%(FAA 기준) 37,900ft.</li>\n</ul>\n"
+   },
+   {
+    "t": "4. 바람과 고도 비교 (p.59–61)",
+    "s": "4. 바람과 고도 비교",
+    "h": "<p><img loading=\"lazy\" src=\"img/p2/image6.jpg\" alt=\"원본 p.60\" /></p>\n<p><em>원본 p.60 · Wind-altitude trade 표.</em></p>\n<ul>\n<li>높은 고도에서 맞바람이 세면 <strong>낮은 고도가 더 나을 수</strong> 있어요. FCOM PI의 <strong>wind-altitude trade 표</strong>로 계산해요.</li>\n<li>방법(교안 예, 70,000kg, 현재 FL310 맞바람 50kt):\n<ol type=\"1\">\n<li>현재 고도 wind factor 읽기(21)</li>\n<li>새 고도 wind factor 읽기(0, FL350)</li>\n<li>차이(0 − 21 = −21)</li>\n<li><strong>Break-even wind</strong> = 현재 바람 + 차이 = −50 + (−21) = <strong>−71kt</strong></li>\n</ol></li>\n<li>뜻: FL350의 맞바람이 <strong>71kt보다 약하면 FL350이 유리</strong>해요. FMC CRZ 페이지(OPT, step)도 같은 걸 보여줘요.</li>\n</ul>\n"
+   },
+   {
+    "t": "5. 강하와 holding (p.62–68)",
+    "s": "5. 강하와 holding",
+    "h": "<p><img loading=\"lazy\" src=\"img/p2/image7.jpg\" alt=\"원본 p.62\" /></p>\n<p><em>원본 p.62 · 강하 계획.</em></p>\n<ul>\n<li>강하 속도 계획: <strong>M.78 / 280kt / 250kt</strong>(10,000ft 아래).</li>\n<li>표는 <strong>flight idle 강하, 바람 없음</strong> 기준. 직진 강하, 접근 때 기어 내리고 착륙 flap으로 outer marker까지 포함.</li>\n<li>TOD부터 시간, 연료, 거리를 구해요.</li>\n<li><strong>Holding</strong>: 최소 연비 속도 근처(flap up maneuvering 속도 이상). 표에 fuel flow가 나와요.</li>\n</ul>\n"
+   },
+   {
+    "t": "6. 연료 계획 (p.69–78)",
+    "s": "6. 연료 계획",
+    "h": "<ul>\n<li>Trip fuel·time 표는 <strong>280kt / M.78</strong> 기준(LRC 표도 있어요).</li>\n<li><strong>Tankering</strong>(출발지에서 연료를 더 싣는 것): 무게가 늘어 <strong>추가로 타는 연료</strong>와 목적지 연료 가격을 비교해서 결정해요.</li>\n<li><strong>승무원 산소</strong>: 출발 전 확인. <mark class=\"pom\">POM 5.3.8</mark></li>\n</ul>\n"
+   },
+   {
+    "t": "POM으로 보는 회사 절차·리밋",
+    "s": "POM으로 보는 회사 절차·리밋",
+    "h": "<ul>\n<li><mark class=\"pom\">POM 5.3.8</mark> 승무원 산소 압력 확인.</li>\n<li>회사 실제 순항·강하 속도는 OFP와 FMC CI를 따라요.</li>\n</ul>\n"
+   },
+   {
+    "t": "꼭 외울 것 체크리스트",
+    "s": "꼭 외울 것 체크리스트",
+    "h": "<p>설명할 수 있게 되면 체크하세요.</p>\n<ul class=\"task-list\">\n<li><label><input type=\"checkbox\" />Pitot+drain 막힘: 상승 → IAS 증가 / Static 막힘: 상승 → IAS 감소</label></li>\n<li><label><input type=\"checkbox\" />믿을 수 있는 정보: pitch, N1, GS, RA</label></li>\n<li><label><input type=\"checkbox\" />STBY ASI만 믿을 때 AP·A/T·FD 안 씀, 한쪽만 믿을 때 A/T 안 씀</label></li>\n<li><label><input type=\"checkbox\" />차이 20kt / 0.03M 넘으면 unreliable</label></li>\n<li><label><input type=\"checkbox\" />LRC = MRC 연비 99%, 10~25kt 빠름, 약 M.79</label></li>\n<li><label><input type=\"checkbox\" />Step climb: OPT −2,000 → +2,000</label></li>\n<li><label><input type=\"checkbox\" />MAX ALT = thrust(100fpm, *), buffet 1.3g, certified 41,000ft 중 최저</label></li>\n<li><label><input type=\"checkbox\" />Break-even wind 계산 방법</label></li>\n<li><label><input type=\"checkbox\" />강하 M.78 / 280 / 250</label></li>\n</ul>\n"
+   }
+  ]
+ },
+ {
+  "k": "p3",
+  "n": "Performance ③ APP·L/D",
+  "d": "VREF, 착륙 거리 NC·NNC, G/A 상승률, brake cooling, BTMS",
+  "c": [
+   {
+    "t": "이 자료와 읽는 법",
+    "s": "이 자료와 읽는 법",
+    "h": "<p>회사 교안 「PERFORMANCE 3 (APP/LD)」(143쪽)을 처음 배우는 사람 눈높이로 정리했어요. <strong>접근·착륙 성능</strong>: VREF, 착륙 중량 제한, 착륙 거리(NC·NNC), go-around 상승률, brake cooling, quick turnaround, 엔진 하나로 순항(drift down)이에요.</p>\n<ul>\n<li>바탕 자료: 교안 PDF, 회사 <strong>POM Rev.30-1</strong>.</li>\n<li>FCOM <strong>PI·PD</strong>, QRH, FOM, AFM은 프로젝트에 없어요. 표 숫자와 예제는 교안 화면을 옮긴 거예요.</li>\n<li>(p.N)은 교안 쪽 번호예요.</li>\n</ul>\n<h3 id=\"교안과-pom이-다른-점\">교안과 POM이 다른 점</h3>\n<p>다른 곳은 없었어요.</p>\n"
+   },
+   {
+    "t": "1. VREF (p.5–10)",
+    "s": "1. VREF",
+    "h": "<p><img loading=\"lazy\" src=\"img/p3/image1.jpg\" alt=\"원본 p.6\" /></p>\n<p><em>원본 p.6 · VREF의 정의.</em></p>\n<ul>\n<li><strong>착륙 속도</strong>: 정상 착륙에서 <strong>50ft 높이의 최소 속도</strong>.</li>\n<li><strong>VREF ≥ 1.23 Vs1g</strong> (767-300 이후 모델). 예전 모델은 1.3 Vs.</li>\n<li><strong>VREF = 착륙 flap 형태의 착륙 속도</strong>. FMC APPROACH REF 페이지에 flap별로 나와요.</li>\n<li>접근 속도 = VREF + 바람 보정(보통 +5, 최대 +20).</li>\n</ul>\n"
+   },
+   {
+    "t": "2. 착륙 중량을 제한하는 것 (p.11–30)",
+    "s": "2. 착륙 중량을 제한하는 것",
+    "h": "<ul>\n<li><strong>착륙 dispatch 제한 중량</strong>은 아래 중 <strong>가장 작은 값</strong>:\n<ul>\n<li><strong>Field length</strong>(활주로 길이)</li>\n<li><strong>Landing climb</strong>(착륙 형태로 go-around)</li>\n<li><strong>Approach climb</strong>(엔진 하나, G/A flap)</li>\n<li><strong>Tire speed</strong>, <strong>Brake energy</strong></li>\n<li><strong>Certified MLW</strong></li>\n</ul></li>\n<li><strong>Field limit WT</strong>(FAR 25.119): 인증 착륙 거리가 LDA와 같아지는 중량.\n<ul>\n<li><strong>인증 착륙 거리</strong> = 실측 거리(threshold 50ft → 정지, 최대 수동 제동·spoiler) <strong>÷ 0.6</strong> → 즉 <strong>활주로의 60%</strong> 안에 서야 해요.</li>\n<li>계획 단계에서 써요.</li>\n</ul></li>\n<li><strong>Dispatch field length</strong>(Boeing 자료) = 최대 수동 제동 거리 <strong>× 1.15</strong>.</li>\n<li><strong>Climb 제한</strong>:\n<ul>\n<li><strong>Landing climb</strong>(FAR 25.119): 착륙 flap, 기어 다운, 양 엔진, VREF.</li>\n<li><strong>Approach climb</strong>(FAR 25.121): <strong>엔진 하나</strong>, <strong>APP flap = G/A flap</strong>, VREF + 5.</li>\n<li>덥고 높은 공항, 무거울 때 걸려요.</li>\n</ul></li>\n</ul>\n<p><img loading=\"lazy\" src=\"img/p3/image2.jpg\" alt=\"원본 p.22\" /></p>\n<p><em>원본 p.22 · 젖은 활주로 착륙 거리 요구.</em></p>\n<ul>\n<li>활주로가 <strong>dry</strong>면 → dry 착륙 거리.</li>\n<li>활주로가 <strong>wet·slippery</strong>거나, 또는 <strong>시정 1,200m 미만</strong>(RVR 1,200m 미만)이면 → <strong>wet 착륙 거리</strong>를 만족해야 해요(교안: FOM 5.3.2.2).</li>\n<li>비정상 형태(<strong>NNC</strong>)일 때는 NNC 실제 착륙 거리도 만족해야 해요. 둘 중 <strong>긴 쪽</strong>.</li>\n</ul>\n"
+   },
+   {
+    "t": "3. 착륙 거리: NC와 NNC (p.40–55)",
+    "s": "3. 착륙 거리: NC와 NNC",
+    "h": "<p><img loading=\"lazy\" src=\"img/p3/image3.jpg\" alt=\"원본 p.44\" /></p>\n<p><em>원본 p.44 · 정상 형태 착륙 거리표의 기준.</em></p>\n<ul>\n<li><strong>정상 형태(NC) 표의 기준</strong>: 해면, 표준 대기, 바람·경사 없음, VREF, 양 엔진, <strong>reverse 미사용</strong>, auto brake.\n<ul>\n<li>공중 거리(flare): NG <strong>455m(1,500ft)</strong>, MAX <strong>7초</strong>.</li>\n<li><strong>모든 기준 거리와 보정에 15%가 더해져 있어요.</strong></li>\n</ul></li>\n<li><strong>Auto brake L/D 거리 = MAN L/D 거리 × 1.15</strong>.</li>\n<li><mark class=\"pom\">POM 5.8.1.2</mark> <strong>Autobrake 3 이상</strong>: LDA <strong>9,000ft 미만</strong>이거나 활주로가 dry가 아닐 때. <strong>MAX</strong>: 최소 정지 거리가 필요할 때(그래도 최대 수동 제동보다는 약해요).</li>\n</ul>\n<p><img loading=\"lazy\" src=\"img/p3/image4.jpg\" alt=\"원본 p.46\" /></p>\n<p><em>원본 p.46 · NC는 15% 여유 포함, NNC는 여유 없음.</em></p>\n<div class=\"tw\"><table>\n<thead>\n<tr class=\"header\">\n<th></th>\n<th>NC (Normal Config)</th>\n<th>NNC (Non-Normal Config)</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>표</td>\n<td>15% 여유 포함 (factored)</td>\n<td><strong>여유 없음</strong> (unfactored)</td>\n</tr>\n<tr class=\"even\">\n<td>공중 거리</td>\n<td>NG 455m, MAX 7초</td>\n<td>같음</td>\n</tr>\n<tr class=\"odd\">\n<td>쓰는 곳</td>\n<td>정상 착륙</td>\n<td>고장 착륙 (QRH NNC 표)</td>\n</tr>\n</tbody>\n</table></div>\n<ul>\n<li>NNC 거리에는 여유가 없으니 <strong>조종사가 판단해서 여유를 더해야</strong> 해요.</li>\n<li><strong>고장이 여러 개면</strong>: 가장 나쁜 flap·VREF 보정 하나를 쓰고, 다른 보정은 더해요(교안).</li>\n</ul>\n<h3 id=\"antiskid-inop-착륙-p64\">Antiskid inop 착륙 (p.64)</h3>\n<p><img loading=\"lazy\" src=\"img/p3/image5.jpg\" alt=\"원본 p.64\" /></p>\n<p><em>원본 p.64 · 사가(HSG) antiskid inop 착륙 예.</em></p>\n<ul>\n<li>교안 예(HSG, LDA 2,000m): 무게가 늘면 15% 여유를 더한 거리가 LDA를 넘어요. 60,000kg에서 −225m.</li>\n</ul>\n"
+   },
+   {
+    "t": "4. Go-around 상승률 (p.74–79)",
+    "s": "4. Go-around 상승률",
+    "h": "<p><img loading=\"lazy\" src=\"img/p3/image6.jpg\" alt=\"원본 p.75\" /></p>\n<p><em>원본 p.75 · 엔진 하나 G/A 상승률 표. DA/DH 선택에 쓰여요.</em></p>\n<ul>\n<li><strong>엔진 하나 go-around 상승률</strong>은 접근 절차의 <strong>missed approach 상승률 요구</strong>와 비교해서 DA/DH 선택에 써요.</li>\n<li>교안 예(OAT 30°C, 65,000kg, 해면, VREF40+10, flap 15): 기준 6.19% → 무게 보정 → <strong>4.91%</strong> → 속도 보정 → <strong>5.01%</strong>.</li>\n<li>교안 계산 예(p.138): 200ft/NM = 3.29%(gross), net = 3.29 − 0.8 = 2.5%.</li>\n</ul>\n"
+   },
+   {
+    "t": "5. Brake cooling schedule (p.80–92)",
+    "s": "5. Brake cooling schedule",
+    "h": "<p><img loading=\"lazy\" src=\"img/p3/image7.jpg\" alt=\"원본 p.88\" /></p>\n<p><em>원본 p.88 · Brake cooling 표. CAUTION과 FUSE PLUG MELT ZONE.</em></p>\n<ul>\n<li>표에서 <strong>브레이크 에너지</strong>(백만 ft·lb)를 구하고 → 냉각 시간(분)을 읽어요. Category N = <strong>carbon brake</strong>.</li>\n<li><strong>Caution zone</strong>: wheel fuse plug가 녹을 수 있어요.\n<ul>\n<li>이륙을 미루고 <strong>1시간 후 점검</strong>.</li>\n<li>이륙 후 과열(OVHT) 나오면 <strong>기어를 내려 최소 7분</strong>.</li>\n</ul></li>\n<li><strong>Fuse plug melt zone</strong>:\n<ul>\n<li><strong>즉시 활주로를 비워요.</strong> 1시간 동안 기어 근처에 가거나 taxi 금지.</li>\n<li>타이어·휠·브레이크 교체 필요할 수 있어요.</li>\n<li>이륙 후 과열이면 <strong>기어를 내려 최소 12분</strong>.</li>\n</ul></li>\n<li><strong>꼭 필요하지 않으면 parking brake 걸지 마세요.</strong></li>\n<li><strong>BTMS</strong>는 완전 정지 후 <strong>10~15분</strong>에 보거나, 비행 중 기어 올린 상태에서 봐요.</li>\n</ul>\n"
+   },
+   {
+    "t": "6. Quick turnaround limit (p.93–97)",
+    "s": "6. Quick turnaround limit",
+    "h": "<p><img loading=\"lazy\" src=\"img/p3/image8.jpg\" alt=\"원본 p.97\" /></p>\n<p><em>원본 p.97 · BTMS로 확인하는 방법.</em></p>\n<ul>\n<li>착륙 직후 다시 이륙하면 브레이크가 아직 뜨거워요. <strong>Quick turnaround limit WT</strong>보다 무거웠으면 대기가 필요해요.</li>\n<li><strong>BTMS로 확인</strong>(주차 후 10~15분):\n<ul>\n<li><strong>BRAKE TEMP light 꺼짐</strong> → 지상 대기 필요 없음.</li>\n<li><strong>BRAKE TEMP light 켜짐</strong> → <strong>steel 67분, carbon 48분</strong> 지나야 출발. 또는 BTMS가 <strong>3.0(carbon) 미만</strong>이고 light가 꺼질 때까지.</li>\n<li>출발 전 <strong>thermal plug가 녹지 않았는지</strong> 확인.</li>\n</ul></li>\n</ul>\n"
+   },
+   {
+    "t": "7. 엔진 하나로 순항 (p.98–110)",
+    "s": "7. 엔진 하나로 순항",
+    "h": "<ul>\n<li><strong>Drift down</strong>: 엔진이 꺼지면 MCT로 천천히 내려가 <strong>level off 고도</strong>에 도달해요.</li>\n<li><strong>Net level off gradient = gross − 1.1%</strong>. 장애물 위 2,000ft 여유 판단에 써요.</li>\n<li>초기 MCT %N1은 <strong>M.79</strong> 기준 표.</li>\n<li><strong>기어를 내린 채 비행</strong>(gear down ferry): FMC 예측(연료·고도)이 맞지 않아서 <strong>쓰면 안 돼요</strong>. 표로 계획해요.</li>\n</ul>\n"
+   },
+   {
+    "t": "POM으로 보는 회사 절차·리밋",
+    "s": "POM으로 보는 회사 절차·리밋",
+    "h": "<ul>\n<li><mark class=\"pom\">POM 5.8.1.2</mark> Autobrake 3 이상: LDA 9,000ft 미만 또는 non-dry. MAX: 최소 정지 거리 필요 시.</li>\n<li><mark class=\"pom\">POM 4.1.2.10</mark> 13mm / 102mm 넘는 오염 활주로 이착륙 권장 안 함.</li>\n<li>착륙 tail strike 9.0°(POM 5.9.1.4)는 Tail Strike·UPRT 탭.</li>\n</ul>\n"
+   },
+   {
+    "t": "꼭 외울 것 체크리스트",
+    "s": "꼭 외울 것 체크리스트",
+    "h": "<p>설명할 수 있게 되면 체크하세요.</p>\n<ul class=\"task-list\">\n<li><label><input type=\"checkbox\" />VREF ≥ 1.23 Vs1g, 50ft 최소 속도</label></li>\n<li><label><input type=\"checkbox\" />착륙 제한 = field, landing climb, approach climb, tire, brake, MLW 중 최소</label></li>\n<li><label><input type=\"checkbox\" />인증 착륙 거리 = 실측 ÷ 0.6 (60%)</label></li>\n<li><label><input type=\"checkbox\" />Wet 요구: wet·slippery 또는 시정 1,200m 미만</label></li>\n<li><label><input type=\"checkbox\" />NC 표 15% 여유, NNC 표 여유 없음</label></li>\n<li><label><input type=\"checkbox\" />공중 거리 NG 455m, MAX 7초</label></li>\n<li><label><input type=\"checkbox\" />Auto L/D = MAN × 1.15</label></li>\n<li><label><input type=\"checkbox\" />Autobrake 3+: LDA 9,000ft 미만 또는 non-dry</label></li>\n<li><label><input type=\"checkbox\" />Caution zone: 1시간 후 점검, 이륙 후 OVHT면 기어 다운 7분</label></li>\n<li><label><input type=\"checkbox\" />Melt zone: 즉시 비움, 1시간 접근 금지, 이륙 후 기어 다운 12분</label></li>\n<li><label><input type=\"checkbox\" />Quick turnaround: carbon 48분, steel 67분, BTMS 3.0</label></li>\n<li><label><input type=\"checkbox\" />Net level off = gross − 1.1%</label></li>\n</ul>\n"
+   }
+  ]
+ },
+ {
+  "k": "wb",
+  "n": "Weight & Balance",
+  "d": "무게 이름, AGTOW·ACL, CG·index, load sheet, tolerance 320kg",
+  "c": [
+   {
+    "t": "이 자료와 읽는 법",
+    "s": "이 자료와 읽는 법",
+    "h": "<p>회사 교안 「WEIGHT &amp; BALANCE」(127쪽)를 처음 배우는 사람 눈높이로 정리했어요. <strong>무게의 이름, AGTOW·ACL, 무게중심(CG)과 index, load sheet 읽기, LMC, tolerance, ballast fuel</strong>이에요.</p>\n<ul>\n<li>바탕 자료: 교안 PDF, 회사 <strong>POM Rev.30-1</strong>.</li>\n<li>FOM·W&amp;B Manual은 프로젝트에 없어요. 계산식과 예제는 교안 화면을 옮긴 거예요.</li>\n<li>(p.N)은 교안 쪽 번호예요.</li>\n</ul>\n<h3 id=\"교안과-pom이-다른-점\">교안과 POM이 다른 점</h3>\n<p>다른 곳은 없었어요.</p>\n"
+   },
+   {
+    "t": "1. 무게의 이름 (p.35–45)",
+    "s": "1. 무게의 이름",
+    "h": "<p><img loading=\"lazy\" src=\"img/wb/image1.jpg\" alt=\"원본 p.40\" /></p>\n<p><em>원본 p.40 · 무게가 쌓이는 순서.</em></p>\n<div class=\"tw\"><table>\n<thead>\n<tr class=\"header\">\n<th>이름</th>\n<th>뜻</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td><strong>MEW</strong> (Manufacturer's Empty Weight)</td>\n<td>제작사가 만든 빈 비행기</td>\n</tr>\n<tr class=\"even\">\n<td><strong>BEW</strong> (Basic Empty Weight)</td>\n<td>MEW + <strong>standard items</strong>(고정 장비, 남는 연료·오일 등)</td>\n</tr>\n<tr class=\"odd\">\n<td><strong>SOW</strong> (Standard Operating Weight)</td>\n<td>BEW + <strong>operating items</strong>(승무원, 승무원 짐, 기내식, 서류 등)</td>\n</tr>\n<tr class=\"even\">\n<td><strong>ZFW</strong> (Zero Fuel Weight)</td>\n<td>SOW + <strong>payload</strong>(승객, 짐, 화물). <strong>≤ MZFW</strong></td>\n</tr>\n<tr class=\"odd\">\n<td><strong>TW</strong> (Taxi Weight)</td>\n<td>ZFW + ramp fuel. <strong>≤ MTW</strong></td>\n</tr>\n<tr class=\"even\">\n<td><strong>TOW</strong> (Takeoff Weight)</td>\n<td>TW − taxi fuel. <strong>≤ MTOW</strong></td>\n</tr>\n<tr class=\"odd\">\n<td><strong>LW</strong> (Landing Weight)</td>\n<td>TOW − trip fuel. <strong>≤ MLDW</strong></td>\n</tr>\n</tbody>\n</table></div>\n<ul>\n<li>교안: <strong>OEW = DOW = SOW = BOW</strong>(이름만 다르고 같은 개념).</li>\n<li><strong>MZFW</strong>가 있는 이유: 날개 연료는 날개를 아래로 눌러 날개 뿌리 굽힘을 줄여줘요. 연료 없이 동체만 무거우면 날개 뿌리가 버티기 힘들어요.</li>\n<li>승객 표준 무게: <strong>73kg</strong>(교안).</li>\n</ul>\n"
+   },
+   {
+    "t": "2. AGTOW와 ACL (p.42–60)",
+    "s": "2. AGTOW와 ACL",
+    "h": "<p><img loading=\"lazy\" src=\"img/wb/image2.jpg\" alt=\"원본 p.42\" /></p>\n<p><em>원본 p.42 · AGTOW는 네 가지 중 가장 작은 값.</em></p>\n<ul>\n<li><strong>AGTOW</strong>(Allowable Gross T/O Weight): 매 비행 계산하고, <strong>어떤 경우에도 넘으면 안 돼요.</strong> 아래 중 <strong>최소</strong>:\n<ol type=\"1\">\n<li><strong>MTOW</strong>: 구조 강도</li>\n<li><strong>MLDW + trip fuel</strong>: 착륙 때 MLDW 안 넘게</li>\n<li><strong>MZFW + T/O fuel</strong>: MZFW 안 넘게</li>\n<li><strong>RTOW</strong>: 활주로·장애물·온도 등 <strong>성능 제한</strong>(Performance ① 탭)</li>\n</ol></li>\n</ul>\n<p><img loading=\"lazy\" src=\"img/wb/image3.jpg\" alt=\"원본 p.56\" /></p>\n<p><em>원본 p.56 · ACL = AGTOW − SOW − T/O fuel.</em></p>\n<ul>\n<li><strong>ACL</strong>(Allowable Cabin Load) = <strong>최대 payload</strong>(MPLD) = Allowable Traffic Load\n<ul>\n<li><strong>ACL = AGTOW − SOW − TOF</strong></li>\n</ul></li>\n<li><strong>Under load</strong> = ACL − 실제 payload. 남는 여유예요.</li>\n<li>교안 팁: payload <strong>1,000kg 늘면 trip fuel 약 139kg 증가</strong>(교안 예).</li>\n<li><strong>Center tank pump 고장</strong>(MEL): center 연료를 못 쓰니까 그만큼 <strong>ACL이 줄어요.</strong></li>\n<li><strong>AGTOW가 제한될 때 연료를 더 싣는 법</strong>: 어떤 제한이 걸렸는지에 따라 달라요. MLDW 제한이면 tankering 불가, MZFW 제한이면 연료를 더 실을 수 있어요(교안 p.42 질문에 대한 원리 설명).</li>\n</ul>\n"
+   },
+   {
+    "t": "3. 무게중심(CG)과 Index (p.78–100)",
+    "s": "3. 무게중심(CG)과 Index",
+    "h": "<p><img loading=\"lazy\" src=\"img/wb/image4.jpg\" alt=\"원본 p.82\" /></p>\n<p><em>원본 p.82 · Index와 CG %MAC 계산식.</em></p>\n<ul>\n<li><strong>Moment = 무게 × arm</strong>(기준점에서 거리). B737-800 기준점(BA 0)은 기수 앞쪽.</li>\n<li>숫자가 너무 커서 <strong>Index</strong>로 줄여 써요:\n<ul>\n<li><strong>IU = 무게 × (BA − 658.3) ÷ 35,000 + 45</strong></li>\n</ul></li>\n<li><strong>CG %MAC</strong>(평균 공력 시위 앞에서부터의 %):\n<ul>\n<li><strong>CG %MAC = (BA − 627.1) ÷ 1.558</strong></li>\n<li>LEMAC = BA 627.1, MAC 길이 155.8인치.</li>\n</ul></li>\n<li><strong>CG가 앞쪽</strong>: 안정적이지만 꼬리 하향력이 커서 <strong>연비 손해</strong>, 회전에 힘이 더 들어요.</li>\n<li><strong>CG가 뒤쪽</strong>: 연비 좋지만 <strong>불안정</strong>, tail strike·tip-over 위험.</li>\n<li><strong>Stab trim</strong>은 CG와 무게로 정해요(FMC에 CG를 넣으면 trim 나와요).\n<ul>\n<li>NG: ATM이든 full이든 trim이 같아요.</li>\n<li>MAX: <strong>ATM일 때 trim이 더 커요</strong>(교안).</li>\n</ul></li>\n</ul>\n<p><img loading=\"lazy\" src=\"img/wb/image5.jpg\" alt=\"원본 p.99\" /></p>\n<p><em>원본 p.99 · Ballast fuel. CG가 MACZFW 뒤쪽 한계를 넘을 때.</em></p>\n<ul>\n<li><strong>Ballast fuel</strong>: ZFW CG가 <strong>뒤쪽 한계를 넘으면</strong> 연료를 실어 CG를 앞으로 옮겨요. 이 연료는 <strong>쓰면 안 되는 연료</strong>라 착륙까지 남아 있어야 해요.</li>\n</ul>\n"
+   },
+   {
+    "t": "4. Load sheet 읽기 (p.61–77)",
+    "s": "4. Load sheet 읽기",
+    "h": "<p><img loading=\"lazy\" src=\"img/wb/image6.jpg\" alt=\"원본 p.77\" /></p>\n<p><em>원본 p.77 · EFB load sheet 예.</em></p>\n<ul>\n<li>종류: <strong>Tango</strong>(회사 시스템), <strong>Excel</strong>, <strong>수기(Manual)</strong>, <strong>EFB</strong>.</li>\n<li>꼭 볼 것:\n<ul>\n<li>편명, 날짜, 기체, <strong>SOW</strong></li>\n<li><strong>ZFW, TOW, LW</strong>가 각 최대값 이하인지</li>\n<li><strong>MACZFW, MACTOW</strong>(%MAC)</li>\n<li><strong>TRIM SET</strong>(flap별 stab trim)</li>\n<li><strong>ACL / actual payload, AGTOW, under load</strong></li>\n<li>확인자(CHKD BY), 승인자(APPROVED BY, 기장 전자서명)</li>\n</ul></li>\n<li><mark class=\"pom\">POM 5.3.11</mark> 기장이 load sheet를 <strong>다른 승무원에게 또렷하게 읽어주고</strong>, 필요한 성능 값을 FMS-CDU에 넣어요.</li>\n</ul>\n"
+   },
+   {
+    "t": "5. LMC와 Tolerance (p.20–30)",
+    "s": "5. LMC와 Tolerance",
+    "h": "<p><img loading=\"lazy\" src=\"img/wb/image7.jpg\" alt=\"원본 p.21\" /></p>\n<p><em>원본 p.21 · 이륙 중량 변경 허용 한계 320kg.</em></p>\n<ul>\n<li><strong>LMC</strong>(Last Minute Change): load sheet 나온 뒤 승객·짐이 바뀌는 것(교안: FOM 5.7.2).</li>\n<li><mark class=\"pom\">POM 5.3.11</mark> <strong>이륙 중량 변화가 320kg 이하</strong>면 W/B sheet를 <strong>다시 만들지 않고</strong> 출발 가능해요(FOM도 320kg, 교안: <strong>MLDW × 0.5%</strong>).\n<ul>\n<li>단, <strong>ACL을 넘으면</strong> 적용 안 돼요.</li>\n<li>지상직원이 CG 변화가 <strong>±0.5% MAC</strong> 안이고 CG 한계를 안 넘는지 확인해요. <strong>Stab trim 허용 ±0.75 unit</strong>.</li>\n</ul></li>\n</ul>\n<p><img loading=\"lazy\" src=\"img/wb/image8.jpg\" alt=\"원본 p.24\" /></p>\n<p><em>원본 p.24 · FMC 무게와 manifest 비교 예.</em></p>\n<ul>\n<li>교안 예: FMC GW 75,500 − manifest TOW 75,014 = 486 &lt; (taxi 200 + 320) = 520 → <strong>허용 범위</strong>.</li>\n<li>차이가 <strong>taxi fuel + 320을 넘으면 새 W&amp;B가 필요</strong>해요.</li>\n</ul>\n"
+   },
+   {
+    "t": "POM으로 보는 회사 절차·리밋",
+    "s": "POM으로 보는 회사 절차·리밋",
+    "h": "<ul>\n<li><mark class=\"pom\">POM 4.1.2.9</mark> 기체별 MTW·MTOW·MLW·MZFW(예: HL8565 MTOW 79,000kg, MLW 66,360kg, MZFW 62,731kg).</li>\n<li><mark class=\"pom\">POM 5.3.11</mark> Load sheet 확인: 편명·날짜·SOW, 실제 ZFW 비교, GW·TOW와 FMC 비교, tolerance 320kg(ACL 넘으면 미적용), CG ±0.5% MAC, trim ±0.75 unit, 기장이 읽어주기.</li>\n</ul>\n"
+   },
+   {
+    "t": "꼭 외울 것 체크리스트",
+    "s": "꼭 외울 것 체크리스트",
+    "h": "<p>설명할 수 있게 되면 체크하세요.</p>\n<ul class=\"task-list\">\n<li><label><input type=\"checkbox\" />MEW → BEW → SOW → ZFW → TW → TOW → LW</label></li>\n<li><label><input type=\"checkbox\" />OEW = DOW = SOW = BOW</label></li>\n<li><label><input type=\"checkbox\" />MZFW가 있는 이유 (날개 뿌리 굽힘)</label></li>\n<li><label><input type=\"checkbox\" />AGTOW = MTOW, MLDW+trip, MZFW+TOF, RTOW 중 최소</label></li>\n<li><label><input type=\"checkbox\" />ACL = AGTOW − SOW − TOF</label></li>\n<li><label><input type=\"checkbox\" />승객 73kg</label></li>\n<li><label><input type=\"checkbox\" />IU = WT × (BA − 658.3) / 35,000 + 45</label></li>\n<li><label><input type=\"checkbox\" />CG %MAC = (BA − 627.1) / 1.558</label></li>\n<li><label><input type=\"checkbox\" />CG 앞쪽: 안정·연비 손해 / 뒤쪽: 불안정·tail strike</label></li>\n<li><label><input type=\"checkbox\" />Ballast fuel은 쓰면 안 되는 연료</label></li>\n<li><label><input type=\"checkbox\" />Tolerance 320kg, ACL 넘으면 미적용</label></li>\n<li><label><input type=\"checkbox\" />CG ±0.5% MAC, trim ±0.75 unit</label></li>\n<li><label><input type=\"checkbox\" />FMC GW − TOW ≤ taxi + 320</label></li>\n</ul>\n"
+   }
+  ]
+ },
+ {
   "k": "sim",
   "n": "기타: SIM 팁",
   "d": "Landing·Energy·Checklist·Weather radar",
