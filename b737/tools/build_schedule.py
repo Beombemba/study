@@ -3,7 +3,10 @@ raw=json.load(open(sys.argv[1]))['events']
 M=[(r'^Automatic flight','af'),(r'^Flight instruments','fi'),(r'^Flight management','fm'),(r'^Engines','eng'),(r'^Hydraulics','hyd'),
 (r'^Electrical','el'),(r'^Fire protection','fire'),(r'^Airplane general','ag'),(r'^Air system','air'),(r'^Anti-ice','ai'),
 (r'^Communications','com km'),(r'^Flight controls','fc'),(r'^Fuel','fuel'),(r'^Landing gear','lg'),(r'NG / MAX Difference|^Aircraft difference','diff'),
-(r'^CAT-I','cat'),(r'^MEL$','mel'),(r'^MEL, PERFORMANCE','mel diff'),(r'^Non-normal procedures','qa qb qc'),(r'^기타과목','sim')]
+(r'^CAT-I','cat'),(r'^MEL$','mel'),(r'^MEL, PERFORMANCE','mel diff'),(r'^Non-normal procedures','qa qb qc'),(r'^기타과목','sim'),
+(r'^PAR','par'),(r'^UPRT','up'),(r'TCAS','tc'),(r'^Warning systems','ws'),
+(r'Performance & Dispatch \(1/3\)','p1'),(r'Performance & Dispatch \(2/3\)','p2 p3'),(r'Weight & Balance','wb'),
+(r'^특수항법|RVSM','sn'),(r'^EDTO','ed')]
 def keys(t):
     out=[]
     for p,k in M:
