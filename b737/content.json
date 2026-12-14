@@ -1661,6 +1661,68 @@
   ]
  },
  {
+  "k": "tc",
+  "n": "TCAS",
+  "d": "TA 40초·RA 25초, 상대 장비별 보호, ND 심볼, RA aural, 억제 고도, 엔진 고장 시 TA ONLY",
+  "c": [
+   {
+    "t": "이 자료와 읽는 법",
+    "s": "이 자료와 읽는 법",
+    "h": "<p>회사 교안 「ACAS / TCAS B737-800 · B737-8」(260쪽, 박만원 교관, 2025.12.11 개정)을 처음 배우는 사람 눈높이로 정리했어요. 교안은 대부분 <strong>TBC 737-800 CBT 화면</strong>이라 글이 적어요. 그래서 내용은 <strong>FCOM SD 15 TCAS</strong>와 POM으로 채웠어요.</p>\n<ul>\n<li>바탕 자료: 교안 PDF, 프로젝트의 <strong>B737-800 FCOM R.29</strong> (SD 15, SD 10), 회사 <strong>POM Rev.30-1(2026.06.25)</strong>. 녹음 없이 교안만으로 정리했어요.</li>\n<li>QRH의 Traffic Avoidance 원본은 프로젝트에 없어요. 실제 회피 조작은 QRH 원본으로 확인하세요.</li>\n<li>제목과 본문의 (p.N)은 교안 쪽 번호예요. <mark class=\"fc\">FCOM</mark>, <mark class=\"pom\">POM 장 번호</mark>는 확인한 곳이에요.</li>\n</ul>\n<h3 id=\"교안과-fcom이-다른-점\">교안과 FCOM이 다른 점</h3>\n<p>다른 곳은 없었어요. 교안의 \"CPA(Closest Point of Approach)\"를 CBT에선 NPA(Nearest Point of Approach)라고 불러요. 같은 말이에요.</p>\n"
+   },
+   {
+    "t": "1. TCAS가 하는 일 (p.6–26)",
+    "s": "1. TCAS가 하는 일",
+    "h": "<ul>\n<li><strong>다른 비행기의 transponder에 물어봐서(interrogate)</strong> 거리·방위·고도를 알아내고, 경로를 예측해서 경고해요 <mark class=\"fc\">FCOM</mark>.</li>\n<li><strong>지상 ATC와 독립</strong>이에요.</li>\n<li><strong>transponder가 꺼진 비행기는 아예 못 봐요.</strong> 경고도 표시도 없어요.</li>\n<li>제공하는 것: <strong>경고(alert), 회피 지시(flight path guidance), 주변 traffic 표시</strong>.</li>\n</ul>\n<div class=\"tw\"><table>\n<thead>\n<tr class=\"header\">\n<th>경고</th>\n<th>언제</th>\n<th>소리</th>\n<th>할 일</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td><strong>TA</strong> (Traffic Advisory)</td>\n<td>CPA <strong>약 40초 전</strong></td>\n<td>\"<strong>TRAFFIC, TRAFFIC</strong>\" (한 번)</td>\n<td>주의, 눈으로 찾기</td>\n</tr>\n<tr class=\"even\">\n<td><strong>RA</strong> (Resolution Advisory)</td>\n<td>CPA <strong>약 25초 전</strong></td>\n<td>\"CLIMB, CLIMB\" 등</td>\n<td><strong>지시대로 조종</strong></td>\n</tr>\n</tbody>\n</table></div>\n<p><img loading=\"lazy\" src=\"img/tc/image1.jpg\" alt=\"원본 p.36\" /></p>\n<p><em>원본 p.36 · TA는 가장 가까워지기 약 40초 전에 나와요.</em></p>\n<ul>\n<li>상대 transponder에 <strong>고도 정보가 없으면 RA는 안 나와요</strong> <mark class=\"fc\">FCOM</mark>.</li>\n</ul>\n"
+   },
+   {
+    "t": "2. 상대 장비에 따라 달라지는 보호 (p.60)",
+    "s": "2. 상대 장비에 따라 달라지는 보호",
+    "h": "<p><img loading=\"lazy\" src=\"img/tc/image2.jpg\" alt=\"원본 p.60\" /></p>\n<p><em>원본 p.60 · 내 TCAS II와 상대 장비 조합에 따른 보호 수준.</em></p>\n<div class=\"tw\"><table>\n<thead>\n<tr class=\"header\">\n<th>상대 비행기</th>\n<th>내가 받는 것</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td><strong>Mode A transponder만</strong></td>\n<td><strong>TA만</strong> (거리·방위)</td>\n</tr>\n<tr class=\"even\">\n<td><strong>Mode C 또는 Mode S</strong></td>\n<td><strong>TA + vertical RA</strong> (고도·수직 움직임 포함)</td>\n</tr>\n<tr class=\"odd\">\n<td><strong>TCAS I</strong></td>\n<td>TA + vertical RA</td>\n</tr>\n<tr class=\"even\">\n<td><strong>TCAS II</strong></td>\n<td>TA + <strong>coordinated vertical RA</strong> (서로 반대 방향으로 맞춰서 회피)</td>\n</tr>\n</tbody>\n</table></div>\n<ul>\n<li><strong>TA가 나오는 최소 장비는 Mode A transponder</strong>, <strong>coordinated RA는 TCAS II끼리</strong>예요(p.257 요약).</li>\n</ul>\n"
+   },
+   {
+    "t": "3. 조작: Transponder panel (p.62–68, 210–224)",
+    "s": "3. 조작: Transponder panel",
+    "h": "<p><img loading=\"lazy\" src=\"img/tc/image3.jpg\" alt=\"원본 p.63\" /></p>\n<p><em>원본 p.63 · Transponder panel. 모드 선택기를 TA/RA로.</em></p>\n<div class=\"tw\"><table>\n<thead>\n<tr class=\"header\">\n<th>모드 선택기</th>\n<th>뜻</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td><strong>STBY</strong></td>\n<td>transponder·TCAS 꺼짐</td>\n</tr>\n<tr class=\"even\">\n<td>ALT OFF / ALT ON</td>\n<td>transponder만 (TCAS 없음)</td>\n</tr>\n<tr class=\"odd\">\n<td><strong>TA</strong> (TA ONLY)</td>\n<td><strong>TA만</strong> 표시</td>\n</tr>\n<tr class=\"even\">\n<td><strong>TA/RA</strong></td>\n<td>TA와 RA 다</td>\n</tr>\n<tr class=\"odd\">\n<td>TEST</td>\n<td>시험</td>\n</tr>\n</tbody>\n</table></div>\n<ul>\n<li><strong>IDENT</strong>: 관제사가 \"squawk ident\"라고 하면 <strong>한 번 눌렀다 떼요</strong>. 관제 화면에서 내 비행기가 강조돼요.</li>\n<li><mark class=\"pom\">POM 5.2.6</mark> <strong>transponder와 altitude 선택은 autopilot과 같은 쪽</strong>으로. PF가 자기 쪽을 골라요.</li>\n<li><mark class=\"pom\">POM 5.3.6</mark> <strong>Transponder(TCAS) test는 IRS 정렬이 끝난 뒤에</strong> 해요. 그 전에 하면 TCAS FAIL이 걸려서 TA/RA를 골랐을 때 \"TCAS FAIL\"이 떠요.</li>\n<li><mark class=\"pom\">POM 6.11.1.1</mark> 시험: 모드 선택기 TEST → FAIL 등 켜짐, 숫자 세그먼트 다 켜짐 → ND에 TCAS TEST, 약 8초 뒤 결과 → aural \"TCAS TEST OK\" 또는 \"<strong>TCAS SYSTEM TEST OK</strong>\"(기체별).</li>\n<li><mark class=\"pom\">POM 5.10.1</mark> 착륙 후: 지상 추적이 없는 공항은 <strong>STBY</strong>, 지상 추적하는 공항은 <strong>transponder는 켜 두되 TCAS 모드는 아니게</strong>.</li>\n<li>교안(p.68–70): ND에서 <strong>TFC</strong> 스위치로 traffic 표시. 모드 선택기가 TCAS 위치일 때 ND에 cyan <strong>TFC</strong>가 떠요.</li>\n</ul>\n"
+   },
+   {
+    "t": "4. ND의 traffic 심볼 (p.115–141)",
+    "s": "4. ND의 traffic 심볼",
+    "h": "<div class=\"tw\"><table>\n<thead>\n<tr class=\"header\">\n<th>심볼</th>\n<th>뜻</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td><strong>빨간 네모</strong> (red filled square)</td>\n<td><strong>RA</strong> traffic</td>\n</tr>\n<tr class=\"even\">\n<td><strong>amber 동그라미</strong> (filled circle)</td>\n<td><strong>TA</strong> traffic</td>\n</tr>\n<tr class=\"odd\">\n<td><strong>흰색 꽉 찬 마름모</strong> (solid white diamond)</td>\n<td><strong>Proximate</strong>: <strong>6NM, ±1,200ft 안</strong>이지만 TA·RA 아님</td>\n</tr>\n<tr class=\"even\">\n<td><strong>흰색 빈 마름모</strong> (hollow white diamond)</td>\n<td><strong>Other</strong>: 그 바깥</td>\n</tr>\n</tbody>\n</table></div>\n<p><img loading=\"lazy\" src=\"img/tc/image4.jpg\" alt=\"원본 p.116\" /></p>\n<p><em>원본 p.116 · Proximate traffic은 흰색 꽉 찬 마름모.</em></p>\n<ul>\n<li>심볼 옆 숫자: 내 고도와의 <strong>차이(100ft 단위)</strong>. 위면 +, 아래면 −.</li>\n<li>화살표: 상대가 <strong>500fpm 이상</strong> 오르거나 내리면 붙어요. 500fpm 미만이면 없어요.</li>\n<li>예(p.124): \"+04 ↑\" = 400ft 위, 500fpm 넘게 상승 중.</li>\n<li><strong>방위를 모르는 traffic</strong>은 심볼 대신 TRAFFIC 아래 <strong>글자 블록</strong>(거리·고도·수직 움직임)으로 보여요.</li>\n<li>ND range 밖이면 <strong>OFFSCALE</strong>.</li>\n<li><strong>꼭 other → proximate → TA → RA 순서로 바뀌는 건 아니에요.</strong> 갑자기 RA로 나올 수도 있어요(p.258).</li>\n<li>TA·RA가 나왔는데 두 사람 다 TFC를 안 켰으면 <strong>MAP·VOR·APP 모드에서 자동으로</strong> 보여줘요 <mark class=\"fc\">FCOM</mark>.</li>\n</ul>\n"
+   },
+   {
+    "t": "5. RA가 나오면 (p.92–114, 153–183)",
+    "s": "5. RA가 나오면",
+    "h": "<p><img loading=\"lazy\" src=\"img/tc/image5.jpg\" alt=\"원본 p.96\" /></p>\n<p><em>원본 p.96 · RA 때는 빨간 pitch 영역 밖으로 비행기 심볼을 둬요.</em></p>\n<ul>\n<li><strong>PFD 자세계의 빨간 영역(TCAS pitch command)</strong>: 피해야 하는 pitch 영역이에요. <strong>비행기 심볼이 빨간 영역 밖에 있어야</strong> 해요.</li>\n</ul>\n<p><img loading=\"lazy\" src=\"img/tc/image6.jpg\" alt=\"원본 p.102\" /></p>\n<p><em>원본 p.102 · Vertical speed tape의 빨간 부분은 피해야 할 상승·강하율.</em></p>\n<ul>\n<li><strong>Vertical speed tape의 빨간 부분</strong>: 피하거나 벗어나야 할 수직속도예요(일부 기체).</li>\n<li><mark class=\"pom\">POM 5.2.3.1, 8.3.5</mark> RA가 나오면 PF가 \"<strong>TCAS RA</strong>\"라고 콜하고, <strong>QRH Traffic Avoidance</strong> 조작을 해요.</li>\n</ul>\n<h3 id=\"ra-aural\">RA aural</h3>\n<div class=\"tw\"><table>\n<thead>\n<tr class=\"header\">\n<th>소리</th>\n<th>할 일</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td><strong>MONITOR VERTICAL SPEED</strong></td>\n<td>지금 pitch가 빨간 영역 밖. 계속 밖에 있게</td>\n</tr>\n<tr class=\"even\">\n<td><strong>MAINTAIN VERTICAL SPEED, MAINTAIN</strong></td>\n<td>지금 수직속도 유지</td>\n</tr>\n<tr class=\"odd\">\n<td><strong>CLIMB, CLIMB</strong> / <strong>DESCEND, DESCEND</strong></td>\n<td>표시된 pitch로 상승·강하</td>\n</tr>\n<tr class=\"even\">\n<td><strong>LEVEL OFF, LEVEL OFF</strong></td>\n<td>수직속도를 0으로</td>\n</tr>\n<tr class=\"odd\">\n<td><strong>CLIMB, CROSSING CLIMB</strong> / <strong>DESCEND, CROSSING DESCEND</strong></td>\n<td>상대 고도를 <strong>지나쳐서</strong> 상승·강하</td>\n</tr>\n<tr class=\"even\">\n<td><strong>INCREASE CLIMB</strong> / <strong>INCREASE DESCENT</strong></td>\n<td>더 세게</td>\n</tr>\n<tr class=\"odd\">\n<td><strong>CLIMB – CLIMB NOW</strong> / <strong>DESCEND – DESCEND NOW</strong></td>\n<td><strong>반대 방향으로 뒤집기(reversal)</strong></td>\n</tr>\n<tr class=\"even\">\n<td><strong>CLEAR OF CONFLICT</strong></td>\n<td>끝. 원래 허가로 돌아가요</td>\n</tr>\n</tbody>\n</table></div>\n"
+   },
+   {
+    "t": "6. 억제(Inhibit) (p.186–195)",
+    "s": "6. 억제(Inhibit)",
+    "h": "<p><img loading=\"lazy\" src=\"img/tc/image7.jpg\" alt=\"원본 p.195\" /></p>\n<p><em>원본 p.195 · 고도에 따른 TCAS 억제.</em></p>\n<p><mark class=\"fc\">FCOM</mark></p>\n<div class=\"tw\"><table>\n<thead>\n<tr class=\"header\">\n<th>Radio altitude</th>\n<th>억제되는 것</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td><strong>1,500ft 아래</strong></td>\n<td><strong>INCREASE DESCENT</strong> RA</td>\n</tr>\n<tr class=\"even\">\n<td><strong>1,100ft 아래</strong></td>\n<td><strong>DESCEND</strong> RA</td>\n</tr>\n<tr class=\"odd\">\n<td><strong>1,000ft 아래</strong></td>\n<td><strong>모든 RA</strong> → TA/RA를 골라 둬도 <strong>자동으로 TA ONLY</strong>, ND에 \"TA ONLY\"</td>\n</tr>\n<tr class=\"even\">\n<td><strong>500ft 아래</strong></td>\n<td><strong>모든 TCAS 음성</strong></td>\n</tr>\n</tbody>\n</table></div>\n<ul>\n<li><strong>GPWS와 windshear 경고가 나오면 TCAS 경고는 전부 억제</strong>돼요. 땅이 더 급하니까요.</li>\n</ul>\n"
+   },
+   {
+    "t": "7. 비정상 표시와 엔진 고장 (p.197–209)",
+    "s": "7. 비정상 표시와 엔진 고장",
+    "h": "<p><img loading=\"lazy\" src=\"img/tc/image8.jpg\" alt=\"원본 p.204\" /></p>\n<p><em>원본 p.204 · TCAS FAIL은 TCAS가 정보를 못 준다는 뜻.</em></p>\n<ul>\n<li><strong>TCAS FAIL</strong>, <strong>TCAS OFF</strong>, <strong>TA ONLY</strong> 같은 ND 표시는 <strong>상태만 알려줘요</strong>. 따로 할 절차는 없어요.</li>\n<li><strong>TCAS FAIL</strong>: 내 TCAS가 자세계나 ND에 정보를 못 줘요. 그래도 transponder가 살아 있으면 <strong>다른 비행기 TCAS는 나를 봐요</strong>(교안 그림 \"TCAS cannot see you, but I can see you!\"). 내 쪽에서 남을 못 볼 뿐이에요.</li>\n</ul>\n<p><img loading=\"lazy\" src=\"img/tc/image9.jpg\" alt=\"원본 p.209\" /></p>\n<p><em>원본 p.209 · 엔진 하나가 꺼지면 TA ONLY로.</em></p>\n<ul>\n<li><strong>엔진 하나가 고장 나면 TA ONLY로</strong> 바꿔요. 엔진 하나로는 못 따라갈 <strong>climb RA</strong>가 나오는 걸 막고, 다른 비행기 TCAS에도 \"이 비행기는 RA에 제약이 있다\"고 알려줘요.</li>\n</ul>\n"
+   },
+   {
+    "t": "8. NG와 MAX (p.256)",
+    "s": "8. NG와 MAX",
+    "h": "<ul>\n<li>교안은 제목만 있고 차이를 따로 적지 않았어요. 패널 모양과 test aural(\"TCAS SYSTEM TEST OK\")은 기체별로 달라요 <mark class=\"pom\">POM 6.11.1.1</mark>.</li>\n</ul>\n"
+   },
+   {
+    "t": "POM으로 보는 회사 절차·리밋",
+    "s": "POM으로 보는 회사 절차·리밋",
+    "h": "<ul>\n<li><mark class=\"pom\">POM 5.2.3.1</mark> Escape maneuver 콜에 \"<strong>TCAS RA</strong>\".</li>\n<li><mark class=\"pom\">POM 5.2.6</mark> Transponder·altitude 선택은 autopilot과 같은 쪽.</li>\n<li><mark class=\"pom\">POM 5.3.6</mark> TCAS test는 <strong>IRS 정렬 후</strong>.</li>\n<li><mark class=\"pom\">POM 5.10.1</mark> 착륙 후 STBY 또는 TCAS 아닌 transponder 모드.</li>\n<li><mark class=\"pom\">POM 6.11.1.1</mark> Transponder test 절차.</li>\n<li><mark class=\"pom\">POM 8.3.5</mark> TA·RA 때 QRH traffic avoidance, RA 콜.</li>\n</ul>\n"
+   },
+   {
+    "t": "꼭 외울 것 체크리스트",
+    "s": "꼭 외울 것 체크리스트",
+    "h": "<p>설명할 수 있게 되면 체크하세요.</p>\n<ul class=\"task-list\">\n<li><label><input type=\"checkbox\" />TA 약 40초, RA 약 25초 전 (CPA 기준)</label></li>\n<li><label><input type=\"checkbox\" />Transponder 없는 비행기는 못 봄, 고도 정보 없으면 RA 없음</label></li>\n<li><label><input type=\"checkbox\" />Mode A → TA만, Mode C/S → TA+RA, TCAS II끼리 → coordinated RA</label></li>\n<li><label><input type=\"checkbox\" />심볼: RA 빨간 네모, TA amber 동그라미, proximate 꽉 찬 흰 마름모(6NM·±1,200ft), other 빈 흰 마름모</label></li>\n<li><label><input type=\"checkbox\" />화살표는 500fpm 이상</label></li>\n<li><label><input type=\"checkbox\" />꼭 other→proximate→TA→RA 순서는 아님</label></li>\n<li><label><input type=\"checkbox\" />빨간 pitch 영역 밖에 비행기 심볼, VSI 빨간 띠 피하기</label></li>\n<li><label><input type=\"checkbox\" />RA 콜 \"TCAS RA\", QRH traffic avoidance</label></li>\n<li><label><input type=\"checkbox\" />억제: 1,500 INCREASE DESCENT, 1,100 DESCEND, 1,000 모든 RA(자동 TA ONLY), 500 음성</label></li>\n<li><label><input type=\"checkbox\" />GPWS·windshear가 TCAS보다 우선</label></li>\n<li><label><input type=\"checkbox\" />엔진 고장 → TA ONLY</label></li>\n<li><label><input type=\"checkbox\" />TCAS test는 IRS 정렬 후</label></li>\n<li><label><input type=\"checkbox\" />IDENT는 한 번 눌렀다 떼기</label></li>\n</ul>\n"
+   }
+  ]
+ },
+ {
   "k": "sim",
   "n": "기타: SIM 팁",
   "d": "Landing·Energy·Checklist·Weather radar",
