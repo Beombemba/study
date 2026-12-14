@@ -63,11 +63,30 @@ button{font:inherit;color:inherit}
 .legend h3{margin:0 0 4px;font-size:16px}
 .legend div{font-size:15px}
 </style>
+<style>
+.today{background:var(--deck);color:#fff;border-radius:12px;padding:16px 18px;margin:4px 0 6px;border:1px solid #2b3036}
+.today h2{margin:0 0 10px;font-size:15px;color:var(--green);font-weight:700;letter-spacing:.02em}
+.today h2 small{color:#8b929a;font-weight:500;margin-left:6px}
+.today ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.today li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:start}
+.today .tm{font-variant-numeric:tabular-nums;color:#aeb4bb;font-size:14px;padding-top:2px}
+.today .tt{font-size:15px;line-height:1.4}
+.today .go{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.today .go button{background:transparent;border:1px solid var(--green);color:var(--green);border-radius:6px;padding:4px 10px;font-size:13px;cursor:pointer;min-height:32px}
+.today li.now .tm{color:#ff5cc8;font-weight:700}
+.today .nowb{margin-left:8px;font-size:12px;color:#ff5cc8;border:1px solid #ff5cc8;border-radius:3px;padding:1px 5px;vertical-align:2px}
+.today li.done{opacity:.45}
+.tab.hl{border-color:var(--green)}
+.tab.hl::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:1px}
+.card.hl{outline:2px solid var(--green);outline-offset:-2px}
+.card .when{color:var(--green);font-size:13px;font-weight:700}
+</style>
 <main id="home" class="wrap" hidden>
   <section class="hero">
     <h1>B737 기종교육</h1>
     <p>회사 교안 스물두 과목을 처음 보는 사람 기준으로 풀어 쓰고, B737-800 FCOM R.29와 다른 곳은 FCOM대로 고치고, 회사 POM Rev.30-1의 절차·콜아웃·리밋까지 보탠 정리본이에요. 과목을 고르면 장별 탭으로 넘겨 볼 수 있어요.</p>
   </section>
+  <section class="today" id="today" hidden></section>
   <div class="cards" id="cards"></div>
   <div class="legend">
     <h3>표시 읽는 법</h3>
@@ -147,13 +166,36 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch
 const show=id=>{for(const m of ['home','subj','search'])$('#'+m).hidden=m!==id};
 const setDeckH=()=>document.documentElement.style.setProperty('--dh',$('.deck').offsetHeight+'px');
 
+let S=[],HL={};
+const kst=()=>{const d=new Date(Date.now()+9*36e5);return{d:d.toISOString().slice(0,10),t:d.toISOString().slice(11,16)}};
+const WD='일월화수목금토';
+function plan(){
+  HL={};if(!S.length)return null;
+  const n=kst();let day=n.d;
+  let ev=S.filter(e=>e.d===day);
+  const left=ev.filter(e=>!e.e||e.e>n.t);
+  let label='오늘';
+  if(!ev.length||!left.length){const nx=S.find(e=>e.d>n.d);if(!nx)return null;day=nx.d;ev=S.filter(e=>e.d===day);label='다음 수업일'}
+  for(const e of ev)for(const k of e.k||[])if(!HL[k]||e.s<HL[k])HL[k]=e.s||'종일';
+  return{day,ev,label,n};
+}
+function today(){
+  const P=plan(),el=$('#today');if(!P){el.hidden=true;return}
+  const dt=new Date(P.day+'T00:00:00+09:00'),md=`${+P.day.slice(5,7)}/${+P.day.slice(8)} (${WD[new Date(P.day+'T12:00:00Z').getUTCDay()]})`;
+  const nm=k=>(D.find(s=>s.k===k)||{}).n;
+  el.innerHTML=`<h2>${P.label} · ${md}<small>26-4 일정 기준</small></h2><ul>`+P.ev.map(e=>{
+    const st=P.day===P.n.d&&e.s?(e.e<=P.n.t?'done':(e.s<=P.n.t?'now':'')):'';
+    const go=(e.k||[]).filter(nm).map(k=>`<button data-go="${k}">${esc(nm(k))}</button>`).join('');
+    return `<li class="${st}"><span class="tm">${e.s?e.s+'–'+e.e:'종일'}</span><div class="tt">${esc(e.t)}${st==='now'?'<span class="nowb">진행 중</span>':''}${go?`<div class="go">${go}</div>`:''}</div></li>`}).join('')+'</ul>';
+  el.hidden=false;
+}
 function tabs(cur){
-  $('#tabs').innerHTML=D.map(s=>`<button class="tab" role="tab" data-go="${s.k}" aria-selected="${s.k===cur}">${esc(s.n)}</button>`).join('');
+  $('#tabs').innerHTML=D.map(s=>`<button class="tab${HL[s.k]?' hl':''}" role="tab" data-go="${s.k}" aria-selected="${s.k===cur}"${HL[s.k]?' title="오늘 수업"':''}>${esc(s.n)}</button>`).join('');
   const a=$('#tabs [aria-selected=true]');if(a)a.scrollIntoView({block:'nearest',inline:'center'});
 }
 function home(){
-  tabs('');show('home');
-  $('#cards').innerHTML=D.map(s=>`<button class="card" data-go="${s.k}"><div class="fma"><span>${s.k.toUpperCase()}</span><span>${s.c.length}장</span><span>FCOM</span></div><h2>${esc(s.n)}</h2><p>${esc(s.d)}</p><small>${esc(s.c.slice(1,4).map(c=>c.s).join(' · '))} …</small></button>`).join('');
+  plan();tabs('');show('home');today();
+  $('#cards').innerHTML=D.map(s=>`<button class="card${HL[s.k]?' hl':''}" data-go="${s.k}">${HL[s.k]?`<span class="when">● ${HL[s.k]==='종일'?'수업 있음':HL[s.k]+' 수업'}</span>`:''}<div class="fma"><span>${s.k.toUpperCase()}</span><span>${s.c.length}장</span><span>FCOM</span></div><h2>${esc(s.n)}</h2><p>${esc(s.d)}</p><small>${esc(s.c.slice(1,4).map(c=>c.s).join(' · '))} …</small></button>`).join('');
 }
 function chapter(k,i){
   const s=D.find(x=>x.k===k);if(!s)return home();
@@ -200,7 +242,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')$('#art .pn button:last-child:not(:disabled)')?.click();
   if(e.key==='ArrowLeft')$('#art .pn button:first-child:not(:disabled)')?.click();
 });
-fetch('content.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;$('#load').hidden=true;setDeckH();route()}).catch(()=>{$('#load').textContent='내용을 불러오지 못했어요. 새로고침해 보세요.'});
+Promise.all([fetch('content.json',{cache:'no-cache'}).then(r=>r.json()),fetch('schedule.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>[])]).then(([j,sc])=>{D=j;S=sc;plan();$('#load').hidden=true;setDeckH();route()}).catch(()=>{$('#load').textContent='내용을 불러오지 못했어요. 새로고침해 보세요.'});
 }
 </script>
 </body>
