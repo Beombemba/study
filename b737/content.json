@@ -1542,6 +1542,58 @@
   ]
  },
  {
+  "k": "par",
+  "n": "PAR·ASR",
+  "d": "레이더 접근: HDG SEL·V/S, 하강률 공식, lost comm 5·15초·1분, 관제사 콜",
+  "c": [
+   {
+    "t": "이 자료와 읽는 법",
+    "s": "이 자료와 읽는 법",
+    "h": "<p>회사 교안 「PAR/ASR approach B737-800 / B737-8」(86쪽, 박만원 교관, 2025.12.11 개정)을 처음 배우는 사람 눈높이로 정리했어요. <strong>레이더로 관제사가 말로 불러 주며 내리는 접근</strong>이에요.</p>\n<ul>\n<li>바탕 자료: 교안 PDF, 회사 <strong>POM Rev.30-1(2026.06.25) 5.9.9 PAR/ASR Approach</strong>. 녹음 없이 교안만으로 정리했어요.</li>\n<li>FOM·Jeppesen 원본은 프로젝트에 없어서, 교안에 실린 화면으로 옮겼어요.</li>\n<li>제목과 본문의 (p.N)은 교안 쪽 번호예요. <mark class=\"pom\">POM 장 번호</mark>는 확인한 곳이에요.</li>\n</ul>\n<h3 id=\"교안과-pom이-다른-점\">교안과 POM이 다른 점</h3>\n<ul>\n<li>교안은 <strong>POM Rev.24 쪽 번호</strong>(5-101~5-104)를 써요. 지금 POM Rev.30에선 5.9.9가 5-136~5-139쪽에 있어요. 내용은 같아요.</li>\n<li>교안 p.47 \"Set the DA(H)\"는 PAR 기준이에요. <mark class=\"pom\">POM 5.9.9.3</mark> <strong>ASR이면 MCP에 MDA+50ft</strong>를 넣어요.</li>\n</ul>\n"
+   },
+   {
+    "t": "1. PAR와 ASR가 뭐냐 (p.5–16)",
+    "s": "1. PAR와 ASR가 뭐냐",
+    "h": "<div class=\"tw\"><table>\n<thead>\n<tr class=\"header\">\n<th></th>\n<th><strong>PAR</strong> (Precision Approach Radar)</th>\n<th><strong>ASR</strong> (Airport Surveillance Radar)</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>관제사가 주는 것</td>\n<td><strong>방위(azimuth) + 고도(elevation)</strong></td>\n<td><strong>방위만</strong></td>\n</tr>\n<tr class=\"even\">\n<td>접근 종류</td>\n<td><strong>정밀접근</strong> (DH)</td>\n<td><strong>비정밀접근</strong> (MDA)</td>\n</tr>\n<tr class=\"odd\">\n<td>내려가라는 말</td>\n<td>\"<strong>BEGIN DESCENT</strong>\"</td>\n<td>\"(n) MILES FROM RUNWAY. <strong>DESCEND TO YOUR MINIMUM DESCENT ALTITUDE</strong>\"</td>\n</tr>\n<tr class=\"even\">\n<td>결심</td>\n<td><strong>DH</strong>에서</td>\n<td><strong>MAP</strong>까지 MDA 유지</td>\n</tr>\n</tbody>\n</table></div>\n<p><img loading=\"lazy\" src=\"img/par/image1.jpg\" alt=\"원본 p.7\" /></p>\n<p><em>원본 p.7 · FOM 6.7.4.1 회사가 인가받은 계기접근. PAR는 정밀, ASR는 비정밀.</em></p>\n<ul>\n<li><mark class=\"pom\">POM 5.9.9.1</mark> PAR: 관제사가 <strong>heading을 불러 주며</strong> 활주로 연장선에 맞춰 줘요. ASR: 관제사가 MAP까지 방위를 잡아 주고, 활주로 끝이나 MAP까지 <strong>권장 고도</strong>를 알려줘요.</li>\n<li>ASR 레이더 범위는 약 <strong>60NM</strong>이고, 고도 정보는 없어요(Jeppesen 정의).</li>\n<li><strong>ASR은 조종사가 Approach Category를 알려주고</strong>, 관제사는 내려가기 전에 <strong>MDA</strong>를 알려줘요 <mark class=\"pom\">POM 5.9.9.1</mark>.</li>\n<li>교안에는 <strong>대구(RKTN)·광주(RKJJ)</strong> 같은 군 공용 공항의 PAR·ASR 차트가 실려 있어요(p.18–20은 광주).</li>\n</ul>\n<p><img loading=\"lazy\" src=\"img/par/image2.jpg\" alt=\"원본 p.9\" /></p>\n<p><em>원본 p.9 · FOM 6.7.9.2 ASR. 착륙 외장과 checklist를 내려가기 전에 끝내요.</em></p>\n"
+   },
+   {
+    "t": "2. 자동비행 모드와 선회 (p.12–16)",
+    "s": "2. 자동비행 모드와 선회",
+    "h": "<ul>\n<li><mark class=\"pom\">POM 5.9.9.1</mark> <strong>Primary flight modes: roll은 HDG SEL, pitch는 V/S.</strong> 관제사가 heading을 주고, 조종사가 하강률을 맞춰요.</li>\n</ul>\n<p><img loading=\"lazy\" src=\"img/par/image3.jpg\" alt=\"원본 p.14\" /></p>\n<p><em>원본 p.14 · Final 전 선회는 standard rate, 최대 30°.</em></p>\n<div class=\"tw\"><table>\n<thead>\n<tr class=\"header\">\n<th>구간</th>\n<th>선회</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td><strong>Final 전</strong> (vector, dog leg)</td>\n<td><strong>standard rate turn</strong>, <strong>30° 넘지 않기</strong></td>\n</tr>\n<tr class=\"even\">\n<td><strong>Final 위</strong></td>\n<td>필요한 만큼만, <strong>최대 half standard rate</strong></td>\n</tr>\n</tbody>\n</table></div>\n<ul>\n<li><strong>Standard rate turn</strong> = 초당 3°(2분에 360°). 필요한 bank는 대략 TAS/10 + 7도예요. 예: TAS 160kt → 약 23°.</li>\n<li>관제사가 선회나 강하를 지시하면 <strong>즉시</strong> 해요 <mark class=\"pom\">POM 5.9.9.2</mark>.</li>\n<li><strong>Final은 touchdown 약 8NM 전</strong>부터예요. Dog leg이 final로 들어가는 전환 구간이에요.</li>\n<li>관제사가 주는 기상: <strong>altimeter, ceiling, visibility</strong>. 시정은 <strong>3마일 이하</strong>일 때, ceiling은 <strong>1,500ft(민간 공항 1,000ft)와 circling MDA 중 높은 것보다 낮을 때</strong> 알려줘요 <mark class=\"pom\">POM 5.9.9.2</mark>.</li>\n</ul>\n"
+   },
+   {
+    "t": "3. Final에서 조종사가 할 일 (p.41–52)",
+    "s": "3. Final에서 조종사가 할 일",
+    "h": "<p><img loading=\"lazy\" src=\"img/par/image4.jpg\" alt=\"원본 p.42\" /></p>\n<p><em>원본 p.42 · FOM. PAR·ASR은 내려가기 전에 착륙 외장과 checklist를 끝내요.</em></p>\n<ol type=\"1\">\n<li><strong>착륙 외장 + Landing checklist는 \"Begin Descent\" 전에 끝내요</strong> <mark class=\"pom\">POM 5.9.9.3</mark>. FOM도 같아요: 보통은 FAF나 1,500ft AFE 전에 끝내지만, PAR·ASR은 <strong>강하 시작 전</strong>이에요.</li>\n<li>Final 고도에서 <strong>ALT HOLD</strong> 뒤 MCP에 <strong>DH(PAR)</strong> 또는 <strong>MDA+50</strong>(ASR)를 넣어요.</li>\n<li>\"<strong>BEGIN DESCENT</strong>\"가 오면 V/S로 내려가요.</li>\n<li>강하를 시작한 뒤 MCP에 <strong>missed approach altitude</strong>를 넣어요.</li>\n</ol>\n<p><img loading=\"lazy\" src=\"img/par/image5.jpg\" alt=\"원본 p.47\" /></p>\n<p><em>원본 p.47 · Descent rate. 3°면 GS × 10 / 2.</em></p>\n<h3 id=\"하강률-공식\">하강률 공식</h3>\n<div class=\"tw\"><table>\n<thead>\n<tr class=\"header\">\n<th>Glide path</th>\n<th>하강률</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td><strong>3°</strong></td>\n<td><strong>GS × 10 / 2</strong> fpm (예: GS 140kt → 700fpm)</td>\n</tr>\n<tr class=\"even\">\n<td><strong>2.5°</strong></td>\n<td><strong>(GS × 10 / 2) − 100</strong> fpm</td>\n</tr>\n</tbody>\n</table></div>\n<ul>\n<li>Glide path를 고칠 땐 <strong>pitch ±1° 안에서</strong> 조금씩 해요.</li>\n<li>바람이 바뀌면 GS가 바뀌니까 하강률도 다시 맞춰요.</li>\n</ul>\n<h3 id=\"dh\">DH</h3>\n<ul>\n<li>PAR의 DH는 <strong>계기의 고도와 관제사의 \"AT DECISION HEIGHT\" 중 먼저 오는 것</strong>으로 적용해요.</li>\n<li>DH 이상(또는 MAP 전)에서 활주로가 보이면: \"<strong>FIELD(RUNWAY) IN SIGHT, PROCEED VISUALLY</strong>\"</li>\n<li>관제사가 \"AT DECISION HEIGHT\"(ASR은 \"OVER MISSED APPROACH POINT\")라고 하면: \"<strong>PROCEED VISUALLY</strong>\" 또는 \"<strong>MISSED APPROACH</strong>\"</li>\n</ul>\n"
+   },
+   {
+    "t": "4. 통신 두절 (p.26, 50–52)",
+    "s": "4. 통신 두절",
+    "h": "<div class=\"tw\"><table>\n<thead>\n<tr class=\"header\">\n<th>어디서</th>\n<th>이만큼 무응답이면</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>Final로 가는 <strong>vector·pattern</strong></td>\n<td><strong>1분</strong></td>\n</tr>\n<tr class=\"even\">\n<td><strong>ASR final</strong></td>\n<td><strong>15초</strong></td>\n</tr>\n<tr class=\"odd\">\n<td><strong>PAR final</strong></td>\n<td><strong>5초</strong></td>\n</tr>\n</tbody>\n</table></div>\n<ul>\n<li>그러면 <mark class=\"pom\">POM 5.9.9.1</mark>:\n<ol type=\"1\">\n<li><strong>보조(secondary) 주파수나 tower</strong>로 시도</li>\n<li>가능하면 <strong>VFR</strong>로</li>\n<li>안 되면 <strong>인가된 non-radar 접근</strong>이나 그 공항의 <strong>lost comm 절차</strong></li>\n</ol></li>\n<li>관제사가 이렇게 미리 알려줘요: \"IF NO TRANSMISSIONS ARE RECEIVED FOR 1 MINUTE IN THE PATTERN OR <strong>FIVE/FIFTEEN SECONDS</strong> ON FINAL APPROACH, ATTEMPT CONTACT ON ..., AND PROCEED VFR. IF UNABLE PROCEED WITH ...\"</li>\n<li>관제사가 lost comm을 따로 안 말해도 <strong>공시된 절차대로 하는 걸로 자동 인가</strong>돼요. 그래서 <strong>접근 전에 NAVAID를 미리 맞춰</strong> 둬요 <mark class=\"pom\">POM 5.9.9.3</mark>.</li>\n<li>관제사가 \"<strong>DO NOT ACKNOWLEDGE FURTHER TRANSMISSIONS</strong>\"라고 하면 그 뒤로는 <strong>read back 안 해요</strong>(p.79).</li>\n</ul>\n"
+   },
+   {
+    "t": "5. 관제사가 하는 말 (p.53–60)",
+    "s": "5. 관제사가 하는 말",
+    "h": "<p><img loading=\"lazy\" src=\"img/par/image6.jpg\" alt=\"원본 p.31\" /></p>\n<p><em>원본 p.31 · POM 5.9.9.4 Controller procedure on final.</em></p>\n<div class=\"tw\"><table>\n<thead>\n<tr class=\"header\">\n<th>언제</th>\n<th>관제사 말</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>Glide path 도달 <strong>10~30초 전</strong></td>\n<td>\"<strong>APPROACHING GLIDE PATH</strong>\"</td>\n</tr>\n<tr class=\"even\">\n<td>조종사가 물으면</td>\n<td>\"<strong>DECISION ALTITUDE</strong> (MSL)\"</td>\n</tr>\n<tr class=\"odd\">\n<td>강하 시작점</td>\n<td>\"<strong>BEGIN DESCENT</strong>\" (PAR)</td>\n</tr>\n<tr class=\"even\">\n<td>수시로</td>\n<td>\"ON GLIDEPATH\", \"SLIGHTLY/WELL ABOVE/BELOW GLIDEPATH\", \"GOING LEFT/RIGHT OF COURSE\", \"HEADING (---)\"</td>\n</tr>\n<tr class=\"odd\">\n<td><strong>1마일마다</strong></td>\n<td>\"(n) MILES FROM TOUCHDOWN\"</td>\n</tr>\n<tr class=\"even\">\n<td>DH</td>\n<td>\"<strong>AT DECISION HEIGHT</strong>\"</td>\n</tr>\n</tbody>\n</table></div>\n<ul>\n<li><strong>유도가 끝나는 때</strong> <mark class=\"pom\">POM 5.9.9.4</mark>: 조종사가 원할 때, 안전한 접근이 의심될 때, <strong>threshold를 지날 때</strong>, 조종사가 활주로·접근등이 보인다며 visual로 가겠다고 할 때. 끝난 뒤에도 관제사는 계속 지켜봐요.</li>\n<li><strong>주파수</strong>: 따로 지시가 없으면 <strong>touchdown까지 final controller 주파수</strong>에 있어요. 예: \"CONTACT GWANGJU TOWER 118.05 AFTER LANDING\".</li>\n</ul>\n"
+   },
+   {
+    "t": "6. 요약과 퀴즈 (p.78–84)",
+    "s": "6. 요약과 퀴즈",
+    "h": "<p><img loading=\"lazy\" src=\"img/par/image7.jpg\" alt=\"원본 p.78\" /></p>\n<p><em>원본 p.78 · 요약 다섯 가지.</em></p>\n<ul>\n<li>퀴즈 답:\n<ul>\n<li>PAR은 <strong>azimuth와 elevation</strong>을 줘요.</li>\n<li>\"Begin descent\" 전에 착륙 외장 유지 → <strong>True</strong></li>\n<li>PAR final 무응답 기준은 10초가 아니라 <strong>5초</strong></li>\n<li>Pitch 수정은 <strong>±1.0°</strong> 이내</li>\n</ul></li>\n<li>NG와 MAX(-8)의 절차 차이는 교안에 따로 없어요. 같은 절차예요.</li>\n</ul>\n"
+   },
+   {
+    "t": "POM으로 보는 회사 절차·리밋",
+    "s": "POM으로 보는 회사 절차·리밋",
+    "h": "<ul>\n<li><mark class=\"pom\">POM 5.9.9.1</mark> PAR = 방위+고도, ASR = 방위만. Primary mode <strong>HDG SEL / V/S</strong>. Lost comm 1분 / 15초 / 5초.</li>\n<li><mark class=\"pom\">POM 5.9.9.2</mark> Final 약 8NM. 선회 standard rate, 최대 30°. 시정 3마일 이하, ceiling 1,500(민간 1,000)ft와 circling MDA 중 높은 것보다 낮으면 통보.</li>\n<li><mark class=\"pom\">POM 5.9.9.3</mark> Begin descent 전에 착륙 외장·checklist. DH(PAR) 또는 MDA+50(ASR) 설정. 3°: GS×10/2, 2.5°: 거기서 −100. Pitch ±1°. 강하 시작 후 MA altitude. DH는 계기나 관제사 콜 중 먼저.</li>\n<li><mark class=\"pom\">POM 5.9.9.4</mark> 관제사 콜, 1마일마다 거리, touchdown까지 final 주파수.</li>\n</ul>\n"
+   },
+   {
+    "t": "꼭 외울 것 체크리스트",
+    "s": "꼭 외울 것 체크리스트",
+    "h": "<p>설명할 수 있게 되면 체크하세요.</p>\n<ul class=\"task-list\">\n<li><label><input type=\"checkbox\" />PAR = azimuth + elevation (정밀, DH), ASR = azimuth만 (비정밀, MDA)</label></li>\n<li><label><input type=\"checkbox\" />Primary mode: HDG SEL + V/S</label></li>\n<li><label><input type=\"checkbox\" />Final은 touchdown 약 8NM 전</label></li>\n<li><label><input type=\"checkbox\" />Final 전 standard rate (최대 30°), final 위 최대 half standard rate</label></li>\n<li><label><input type=\"checkbox\" />Standard rate bank ≈ TAS/10 + 7</label></li>\n<li><label><input type=\"checkbox\" />착륙 외장 + landing checklist는 Begin Descent 전</label></li>\n<li><label><input type=\"checkbox\" />MCP: DH(PAR) 또는 MDA+50(ASR), 강하 시작 후 MA altitude</label></li>\n<li><label><input type=\"checkbox\" />3°: GS×10/2 fpm, 2.5°: 그 값 −100</label></li>\n<li><label><input type=\"checkbox\" />Pitch 수정 ±1°</label></li>\n<li><label><input type=\"checkbox\" />DH는 계기 고도와 관제사 콜 중 먼저</label></li>\n<li><label><input type=\"checkbox\" />Lost comm: 패턴 1분, ASR final 15초, PAR final 5초 → 다른 주파수 → VFR → non-radar 접근</label></li>\n<li><label><input type=\"checkbox\" />\"Do not acknowledge further transmissions\" → read back 안 함</label></li>\n<li><label><input type=\"checkbox\" />Touchdown까지 final controller 주파수</label></li>\n</ul>\n"
+   }
+  ]
+ },
+ {
   "k": "sim",
   "n": "기타: SIM 팁",
   "d": "Landing·Energy·Checklist·Weather radar",
