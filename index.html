@@ -1195,7 +1195,8 @@ function srHL(text,terms){
   for(let i=0;i<text.length;i++){if(on[i]&&!open){out+='<mark class="srm">';open=true}else if(!on[i]&&open){out+='</mark>';open=false}out+=srEsc(text[i])}
   return out+(open?'</mark>':'');
 }
-function srScopes(){const l=userQuizList().filter(q=>q.id!=='__toeic');return[...l.filter(q=>q.id==='__tw'),...l.filter(q=>q.id!=='__tw')]}
+function srScopes(){const l=userQuizList().filter(q=>q.id!=='__toeic'),sp=curSpace(),me=q=>spaceOf(q.id)===sp;return[...l.filter(me),...l.filter(q=>!me(q))]}
+function srDefault(){const sc=srScopes(),mine=sc.filter(q=>spaceOf(q.id)===curSpace());return mine.length===1?mine[0].id:'all'}
 async function srLoad(ids){
   S.srIdx=S.srIdx||{};
   for(const qid of ids){if(S.srIdx[qid])continue;
@@ -1231,7 +1232,7 @@ function srRun(){
 }
 function searchHTML(){
   const sc=srScopes();
-  if(!S.srScope||(S.srScope!=='all'&&!sc.some(q=>q.id===S.srScope)))S.srScope=sc.some(q=>q.id==='__tw')?'__tw':'all';
+  if(!S.srScope||(S.srScope!=='all'&&!sc.some(q=>q.id===S.srScope)))S.srScope=srDefault();
   const chip=(v,l)=>`<button class="sr-sc" data-v="${v}" style="white-space:nowrap;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600;border:1.5px solid ${S.srScope===v?'var(--pri)':'var(--bd)'};background:${S.srScope===v?'var(--prim)':'var(--card)'};color:${S.srScope===v?'var(--pri)':'var(--t2)'}">${srEsc(l)}</button>`;
   return`<style>.srm{background:rgba(245,183,49,.45);color:inherit;border-radius:3px;padding:0 1px}</style>
   <div style="min-height:100dvh;max-width:760px;margin:0 auto">
@@ -1252,10 +1253,10 @@ function bindSearch(){
   x.onclick=()=>{inp.value='';go();inp.focus()};
   $('#sr-back').onclick=()=>{S.screen='home';R()};
   $('#sr-oa').onchange=e=>{S.srOnlyAns=e.target.checked;LC.set('srOnlyAns',S.srOnlyAns);srRun()};
-  $$('.sr-sc').forEach(b=>{b.onclick=()=>{S.srScope=b.dataset.v;LC.set('srScope',S.srScope);S.srLim=40;R()}});
+  $$('.sr-sc').forEach(b=>{b.onclick=()=>{S.srScope=b.dataset.v;LC.set('srScope_'+curSpace(),S.srScope);S.srLim=40;R()}});
   srLoad(srIds()).then(()=>{srRun();if(!S.srQ)inp.focus()});
 }
-function openSearch(){if(S.srScope===undefined)S.srScope=LC.get('srScope');if(S.srOnlyAns===undefined)S.srOnlyAns=!!LC.get('srOnlyAns');S.srLim=40;S.screen='search';R()}
+function openSearch(){S.srScope=LC.get('srScope_'+curSpace())||srDefault();if(S.srOnlyAns===undefined)S.srOnlyAns=!!LC.get('srOnlyAns');S.srLim=40;S.screen='search';R()}
 
 // ═══ START QUIZ ═══
 // 737 전체 풀기에서는 보관(hid) 문제를 뺀다. 번호(_oidx)는 원래 번호 그대로.
