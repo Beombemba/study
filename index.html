@@ -226,6 +226,13 @@ html{scroll-behavior:smooth}
 .spc.ext .ico{width:14px;height:14px;opacity:.7}
 @media (hover:hover){.spc:not(.on):hover{color:var(--t)}}
 .greet{padding:20px 4px 18px}
+.launch{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0 0}
+@media (min-width:760px){.launch{grid-template-columns:repeat(4,1fr)}}
+.lt{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:var(--card);color:var(--t);text-decoration:none;text-align:left;min-height:58px;transition:transform .12s var(--ease)}
+.lt:active{transform:scale(.98)}
+.lt .ico{flex-shrink:0;color:var(--sp)}
+.lt b{display:block;font-size:13.5px;font-weight:700;line-height:1.3}
+.lt small{display:block;font-size:11.5px;color:var(--t2);font-weight:600;margin-top:1px}
 .greet h1{font-size:32px;font-weight:800;letter-spacing:-.04em;line-height:1.2}
 .greet p{margin-top:8px;font-size:14.5px;font-weight:600;color:var(--sp)}
 .quick{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}.quick::-webkit-scrollbar{display:none}
@@ -589,6 +596,13 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 // ═══ AUTH (아이디 + 비번 직접 입력) ═══
 // 이 사이트에 있는 다른 학습 페이지 (로그인 없이 열림)
 const HUB=[['normal/','plane','B737 노말 연습','POM 기준 노말 · Go-Around · NPA 대본, 주파수'],['b737/','book','B737 기종교육','교안 과목별 정리'],['carry/','folder','필기 이전','개정판 매뉴얼에 기존 필기 옮기기']];
+function launchHTML(){
+  let lim='';
+  if(canAccess('__lim')){const sk=limSkip(),all=LIM.map(c=>({...c,_k:limKey(c)})).filter(c=>!sk[c._k]),st=limStats(all),due=st.due+Math.min(st.nw,20);
+    lim=`<button id="lt-lim" class="lt">${I('book','ico-s')}<span><b>Limitations 암기</b><small>${due?'오늘 복습 '+due+'장':'POM 4장 구술'}</small></span></button>`}
+  const tile=([h,ic,t])=>`<a class="lt" href="${h}">${I(ic,'ico-s')}<span><b>${t.replace('B737 ','')}</b><small>${{'normal/':'대본 · 주파수','b737/':'교안 정리','carry/':'매뉴얼 개정'}[h]}</small></span></a>`;
+  return`<nav class="launch" aria-label="바로가기">${lim}${HUB.map(tile).join('')}</nav>`;
+}
 const hubLinks=()=>HUB.map(([h,ic,t,d])=>`<a class="tool" href="${h}" style="text-decoration:none">${I(ic,'ico-s')}<span class="tool-t">${t}<span class="meta" style="font-weight:500">${d}</span></span>${I('cr','ico-s')}</a>`).join('');
 function authHTML(){
   const d=new Date();
@@ -1073,7 +1087,7 @@ function homeHTML(){
         <button class="btn ${tcSess?'bgh':'bp'}" data-toeic-cards="all">${tcSess?I('redo','ico-s')+' 처음부터':I('cards','ico-s')+' 전체 카드'}</button>
         ${sN?`<button class="btn bgh" data-toeic-stars="1">${I('star','ico-s',1)} 별표 ${sN}</button>`:''}</div></div>`}).join('');
 
-  const toolsHTML=()=>`<div class="blk tools"><button id="btn-search" class="tool">${I('search','ico-s')}<span class="tool-t">족보 검색</span>${I('cr','ico-s')}</button>${limHomeHTML()}${hubLinks()}</div>`;
+  const toolsHTML=()=>`<div class="blk tools"><button id="btn-search" class="tool">${I('search','ico-s')}<span class="tool-t">족보 검색</span>${I('cr','ico-s')}</button></div>`;
   const volHTML=q=>{const sess=sessions[q.id],prog=sess?Math.round((sess.checked||[]).length/q.count*100):0;
     const past=history.filter(h=>h.quizId===q.id);const best=past.length?Math.max(...past.map(h=>Math.round(h.correct/h.total*100))):null;
     return`<section class="volb"><div class="vhd"><div style="min-width:0"><div class="vt">${q.id==='__737'?'챕터':q.title.replace(/\s*\(.*?\)\s*$/,'')}</div>
@@ -1115,7 +1129,8 @@ function homeHTML(){
         <input id="pw-confirm" class="inp" type="password" placeholder="새 비밀번호 확인" autocomplete="new-password">
         <div id="pw-err" class="err"></div>
         <div style="display:flex;gap:8px"><button id="pw-cancel" class="btn bgh" style="flex:1">취소</button><button id="pw-save" class="btn bp" style="flex:1">변경</button></div></div></div>
-    <nav class="spaces" aria-label="과목">${spaceIds.map(id=>{const x=SPACES.find(y=>y[0]===id);return`<button class="spc${id===space?' on':''}" data-space-go="${id}" aria-pressed="${id===space}" style="--dot:${x[3]}"><i></i>${x[1]}</button>`}).join('')}<a class="spc ext" href="b737/">B737 기종교육${I('cr','')}</a><a class="spc ext" href="normal/">노말 연습${I('cr','')}</a><a class="spc ext" href="carry/">필기 이전${I('cr','')}</a></nav>
+    <nav class="spaces" aria-label="과목">${spaceIds.map(id=>{const x=SPACES.find(y=>y[0]===id);return`<button class="spc${id===space?' on':''}" data-space-go="${id}" aria-pressed="${id===space}" style="--dot:${x[3]}"><i></i>${x[1]}</button>`}).join('')}</nav>
+    ${launchHTML()}
     <div class="greet"><h1>${currentUser}님,<br>${recentIn?`오늘도 ${titleOf(recentIn).replace(/^737 · \d+\. /,'').replace(/\s*\(.*?\)\s*$/,'').split('(')[0]}부터`:(spaceQuizzes.length?`${SP[2]} 시작해요`:canAccess('__lim')?'POM 4장 Limitations<br>외워 봐요':'아직 열린<br>문제집이 없어요')}</h1><p class="num">${spaceQuizzes.length||!canAccess('__lim')?SP[2]:'B737 POM Rev.30'}${allPct!=null?` · 전체 정답률 ${allPct}%`:''}</p></div>
     ${hero}
     <div class="quick">${st('btn-wrongs',wrongCount,'오답 노트')}${st('btn-weak',weakCount,'자주 틀림')}${st('btn-stars',starCount,'별표')}</div>
@@ -1156,7 +1171,7 @@ function bindHome(){
   $('#btn-wrongs').onclick=()=>startSpecial('wrongs');
   $('#btn-stars').onclick=()=>startSpecial('stars');
   $('#btn-search').onclick=openSearch;
-  const bl=$('#btn-lim');if(bl)bl.onclick=()=>{S.limMode='menu';S.screen='lim';R();window.scrollTo(0,0)};
+  const bl=$('#btn-lim')||$('#lt-lim');if(bl)bl.onclick=()=>{S.limMode='menu';S.screen='lim';R();window.scrollTo(0,0)};
   $('#btn-weak').onclick=()=>{S.weakMax=S.weakMax===undefined?null:S.weakMax;S.screen='weak';R()};
   $$('[data-cards]').forEach(el=>{el.onclick=e=>{e.stopPropagation();startCards(el.dataset.cards)}});
   $$('[data-toeic-cards]').forEach(el=>{el.onclick=e=>{e.stopPropagation();startToeicCards(false)}});
