@@ -1620,7 +1620,7 @@ const LIM=[
 {s:"GEN",q:"Photoluminescent floor emergency lighting은?",a:"승인 절차대로 충전 (FCOM 1장 40.6~40.18 충전표)",p:"4-3"},
 {s:"GEN",q:"Flight deck door access system test 주기는?",a:"매 비행일(flight day) 1회 작동 점검 확인",p:"4-3"},
 {s:"GEN",q:"Escape slide girt bar(retention bar)는 언제 장착?",a:"Revenue flight에서 Taxi · Takeoff · Landing 중",p:"4-3"},
-{s:"GEN",q:"HF radio 사용 제한은?",a:"급유(refueling) 중 HF 사용 금지",p:"4-3",m:1},
+{s:"GEN",q:"HF radio 사용 제한은?",a:"급유(refueling) 중 HF 사용 금지",p:"4-3",m:1,o:"Do not operate HF radios during refueling operations.",k:"급유 중 HF radio 사용 금지"},
 {s:"GEN",q:"RVSM에서 Standby altimeter는?",a:"RVSM 고도계 정확도 요건을 만족하지 못함",p:"4-3"},
 {s:"GEN",q:"RVSM 비행 중 기장–부기장 고도 표시 최대 차이는?",a:"200 ft",p:"4-3"},
 {s:"GEN",q:"RVSM 지상 고도계 차이 (Field elevation SL ~ 5,000 ft)는?",a:"기장–F/O 50 ft\n각 고도계–Field elevation 75 ft",p:"4-4",t:"5,000 넘으면 50 → 60, 75는 그대로"},
@@ -1643,12 +1643,13 @@ const LIM=[
 {s:"WT",q:"Contaminated runway 이·착륙 비권장 기준은?",a:"Slush·Wet snow·Standing water 1/2 inch (13 mm) 초과\nDry snow 4 inch (102 mm) 초과",p:"4-7"},
 {s:"AIR",q:"Maximum cabin differential pressure (relief valve)는?",a:"9.1 psi",p:"4-7"},
 {s:"AIR",q:"Pack HIGH 제한은?",a:"Engine bleed ON 상태에서 Takeoff · Approach · Landing 때 Pack HIGH 금지\n(Cargo fire, Smoke/Fumes removal NNC는 예외로 HIGH 사용)",p:"4-7"},
-{s:"AFDS",q:"Autopilot engaged 상태에서 Aileron trim은?",a:"사용 금지",p:"4-8",m:1},
-{s:"AFDS",q:"이륙 후 Autopilot engage 최저 고도는?",a:"400 ft AGL 아래에서는 engage 금지",p:"4-8",m:1},
-{s:"AFDS",q:"Single channel 접근 시 Autopilot 해제 고도 (FAA)는?",a:"50 ft AGL 아래로 engaged 상태 유지 금지",p:"4-8",m:1},
-{s:"AFDS",q:"Autoland glide slope 각도 한계는?",a:"최대 3.25° / 최소 2.5°",p:"4-8",m:1},
-{s:"AFDS",q:"Autoland 가능한 Flap과 엔진 조건은?",a:"Flaps 30 또는 40, 양쪽 엔진 작동\n(HL8379·8547·8565·-8, FAA: 엔진 하나면 Flaps 30만)",p:"4-8",m:1},
-{s:"AFDS",q:"LVL CHG 사용 금지 구간은?",a:"계기접근: FAF 이후 (FAF 없으면 Final approach segment 시작점 이후)\n시계접근: 1,500 ft HAT/HAA 아래",p:"4-8",m:1},
+{s:"AFDS",q:"Autopilot engaged 상태에서 Aileron trim은?",a:"사용 금지",p:"4-8",m:1,o:"Use of aileron trim with the autopilot engaged is prohibited.",k:"A/P engaged 상태에서 Aileron trim 금지"},
+{s:"AFDS",q:"이륙 후 Autopilot engage 최저 고도는?",a:"400 ft AGL 아래에서는 engage 금지",p:"4-8",m:1,o:"Do not engage the autopilot for takeoff below 400 feet AGL.",k:"이륙 후 400 ft AGL 아래 A/P engage 금지"},
+{s:"AFDS",q:"Single channel 접근 시 Autopilot 해제 고도 (FAA)는?",a:"50 ft AGL 아래로 engaged 상태 유지 금지",p:"4-8",m:1,o:"(FAA) For single channel operation during approach, the autopilot shall not remain engaged below 50 feet AGL.",k:"(FAA) Single channel 접근 시 50 ft AGL 아래 A/P 금지"},
+{s:"AFDS",q:"Autoland glide slope 각도 한계는?",a:"최대 3.25° / 최소 2.5°",p:"4-8",m:1,o:"Maximum and minimum glide slope angles for autoland are 3.25 degrees and 2.5 degrees respectively.",k:"Autoland G/S 최대 3.25° / 최소 2.5°"},
+{s:"AFDS",q:"Autoland 가능한 Flap과 엔진 조건은?",a:"Flaps 30 또는 40, 양쪽 엔진 작동",p:"4-8",m:1,o:"Autoland capability may only be used with flaps 30 or 40 and both engines operative.",k:"Autoland는 Flaps 30·40 + 양쪽 엔진 작동"},
+{s:"AFDS",q:"[FAA · HL8379·8547·8565·B737-8] 한 엔진으로 Autoland 할 때 Flap은?",a:"Flaps 30만 가능",p:"4-8",m:1,o:"HL8379, HL8547, HL8565, [B737-8] HL8513, HL8514, HL8579 – HL8581, HL8751 – HL8753 — Airplanes operating under FAA rules: Autoland capability may only be used with Flaps 30 with one engine operative.",k:"(FAA · 해당 기번) 한 엔진 Autoland는 Flaps 30만"},
+{s:"AFDS",q:"LVL CHG 사용 금지 구간은?",a:"계기접근: FAF 이후 (FAF 없으면 Final approach segment 시작점 이후)\n시계접근: 1,500 ft HAT/HAA 아래",p:"4-8",m:1,o:"Use of LVL CHG mode is prohibited in approach after FAF (in case of no FAF, starting point of Final Approach Segment) for instrument approach or below 1500 ft HAT/HAA for visual approach.",k:"LVL CHG 금지: 계기접근 FAF 이후 / 시계접근 1,500 ft 아래"},
 {s:"COM",q:"사용 금지 HF 주파수는? (해당 기번)",a:"29.490 / 29.489 MHz에 의존하는 비행 금지",p:"4-8"},
 {s:"COM",q:"ACARS 운용 중 VHF-3는? (해당 기번)",a:"VHF-3(음성 설치 시)로 ATC 교신 금지",p:"4-9"},
 {s:"COM",q:"ACARS로 주고받아도 되는 메시지는?",a:"승인 절차로 확인하는 조건에서 PDC, D-ATIS, Oceanic clearance, Weight & Balance, Takeoff data\n(그 외엔 지연·오배달·손상돼도 안전에 문제없는 메시지만)",p:"4-9"},
@@ -1657,21 +1658,21 @@ const LIM=[
 {s:"ENG",q:"[B737-800] EGT 한계 3가지는?",a:"Takeoff 950℃ (5분)\nMaximum continuous 925℃ (무제한)\nStarting 725℃",p:"4-9",t:"950 → 925 (−25) → 725 (−200). 끝자리 50·25·25"},
 {s:"ENG",q:"[B737-8] EGT 한계는?",a:"Takeoff transient 1048℃ (30초) / Takeoff 1038℃ (5분)\nMCT 1013℃ / Ground start 753℃ / Air start 883℃\nHigh power fuel cut 981℃ / Quick windmill relight 920℃",p:"4-9 ~ 4-10"},
 {s:"ENG",q:"Engine start 중단(Abort) 기준 4가지는?",a:"① EGT 상승 후 N1·N2가 안 오르거나 아주 느림\n② Idle 안정까지 Oil pressure 표시 없음\n③ Start lever IDLE 후 15초 안에 EGT 상승 없음\n④ EGT가 start limit에 빠르게 접근·초과",p:"4-10",t:"N–오일–15초–EGT"},
-{s:"ENG",q:"Engine ignition을 반드시 ON 하는 경우 4가지는?",a:"Takeoff · Landing · Heavy rain · Anti-ice 사용",p:"4-10",m:1,t:"이·착·비·얼(얼음)"},
-{s:"ENG",q:"비행 중 Reverse thrust는?",a:"의도적 선택 금지",p:"4-10",m:1},
-{s:"APU",q:"비행 중 APU bleed + electrical load 최대 고도는?",a:"10,000 ft",p:"4-10",m:1,t:"둘 다 10 / bleed만 17 / 전기만 41 (= Max operating altitude)"},
-{s:"APU",q:"비행 중 APU bleed만 쓸 때 최대 고도는?",a:"17,000 ft",p:"4-10",m:1},
-{s:"APU",q:"비행 중 APU electrical load만 쓸 때 최대 고도는?",a:"41,000 ft",p:"4-10",m:1},
-{s:"APU",q:"지상에서 APU bleed + electrical load 최대 고도 (FAA)는?",a:"15,000 ft",p:"4-10",m:1},
+{s:"ENG",q:"Engine ignition을 반드시 ON 하는 경우 4가지는?",a:"Takeoff · Landing · Heavy rain · Anti-ice 사용",p:"4-10",m:1,o:"Engine ignition must be ON for: takeoff, landing, operation in heavy rain, anti-ice operation.",k:"Ignition ON: 이륙 · 착륙 · Heavy rain · Anti-ice",t:"이·착·비·얼(얼음)"},
+{s:"ENG",q:"비행 중 Reverse thrust는?",a:"의도적 선택 금지",p:"4-10",m:1,o:"Intentional selection of reverse thrust in flight is prohibited.",k:"비행 중 Reverse thrust 선택 금지"},
+{s:"APU",q:"비행 중 APU bleed + electrical load 최대 고도는?",a:"10,000 ft",p:"4-10",m:1,o:"Inflight — APU bleed + electrical load: MAX ALT 10,000 ft",k:"APU 비행 중 Bleed + Elec: 10,000 ft",t:"둘 다 10 / bleed만 17 / 전기만 41 (= Max operating altitude)"},
+{s:"APU",q:"비행 중 APU bleed만 쓸 때 최대 고도는?",a:"17,000 ft",p:"4-10",m:1,o:"Inflight — APU bleed: MAX ALT 17,000 ft",k:"APU 비행 중 Bleed만: 17,000 ft"},
+{s:"APU",q:"비행 중 APU electrical load만 쓸 때 최대 고도는?",a:"41,000 ft",p:"4-10",m:1,o:"Inflight — APU electrical load: MAX ALT 41,000 ft",k:"APU 비행 중 Elec만: 41,000 ft"},
+{s:"APU",q:"지상에서 APU bleed + electrical load 최대 고도 (FAA)는?",a:"15,000 ft",p:"4-10",m:1,o:"Ground only (FAA) — APU bleed + electrical load: MAX ALT 15,000 ft",k:"APU 지상 (FAA) Bleed + Elec: 15,000 ft"},
 {s:"APU",q:"Battery만으로 APU start는?",a:"25,000 ft 위에서는 권장하지 않음",p:"4-10"},
 {s:"APU",q:"APU bleed valve를 반드시 닫아야 할 때 3가지는?",a:"① Ground air 연결 + Isolation valve open\n② No.1 engine bleed valve open\n③ Isolation valve + No.2 engine bleed valve open",p:"4-11",t:"APU 공기가 엔진·지상 공기와 섞이는 길이 열리면 닫는다"},
 {s:"APU",q:"Engine start 중 APU bleed valve는?",a:"열어 둬도 되지만 엔진 출력을 Idle 위로 올리지 말 것",p:"4-11"},
 {s:"APU",q:"APU start를 연속 3번 실패하면?",a:"15분 냉각",p:"4-11",t:"3번 → 15분"},
 {s:"APU",q:"APU를 bleed air 공급원으로 쓰기 전에는?",a:"2분 이상 운전",p:"4-11"},
-{s:"FLT",q:"Flap을 내린 상태의 최대 고도는?",a:"20,000 ft",p:"4-11",m:1},
-{s:"FLT",q:"Icing condition에서 Flap 내리고 Holding은?",a:"금지",p:"4-11",m:1},
-{s:"FLT",q:"비행 중 Speed brake lever 한계는?",a:"FLIGHT DETENT 너머로 올리지 말 것\n([B737-8] Flaps 40에서는 ARMED detent 너머 금지)",p:"4-11",m:1},
-{s:"FLT",q:"비행 중 Speed brake 사용 최저 고도는?",a:"Radio altitude 1,000 ft 아래에서는 deploy 금지",p:"4-11",m:1},
+{s:"FLT",q:"Flap을 내린 상태의 최대 고도는?",a:"20,000 ft",p:"4-11",m:1,o:"The maximum altitude with flaps extended is 20,000 ft.",k:"Flap 내린 상태 최대 20,000 ft"},
+{s:"FLT",q:"Icing condition에서 Flap 내리고 Holding은?",a:"금지",p:"4-11",m:1,o:"Holding in icing conditions with flaps extended is prohibited.",k:"Icing condition에서 Flap 내리고 Holding 금지"},
+{s:"FLT",q:"비행 중 Speed brake lever 한계는?",a:"FLIGHT DETENT 너머로 올리지 말 것\n([B737-8] Flaps 40에서는 ARMED detent 너머 금지)",p:"4-11",m:1,o:"In flight, do not extend the SPEED BRAKE lever beyond the FLIGHT DETENT.",k:"비행 중 Speed brake lever는 FLIGHT DETENT까지만"},
+{s:"FLT",q:"비행 중 Speed brake 사용 최저 고도는?",a:"Radio altitude 1,000 ft 아래에서는 deploy 금지",p:"4-11",m:1,o:"Do not deploy the speed brakes in flight at radio altitudes less than 1,000 ft.",k:"RA 1,000 ft 아래 Speed brake 금지"},
 {s:"FLT",q:"급격한 교번 조종 입력(alternating control inputs) 제한은?",a:"Avoid rapid and large alternating control inputs, especially in combination with large changes in pitch, roll, or yaw (e.g. large sideslip angles) — they may result in structural failure at any speed, including below VA. (조종간·러더를 좌우·앞뒤로 크고 빠르게 번갈아 움직이지 말 것)",p:"4-11"},
 {s:"FLT",q:"Alternate flap duty cycle은?",a:"스위치를 놓은 뒤 15초 기다렸다 다시 조작\n0 → 15 → 0 한 사이클 후 5분 냉각",p:"4-11",t:"15초 / 5분"},
 {s:"FLT",q:"Flap placard speed 전체는?",a:"1 · 2 · 5 = 250\n10 = 210 / 15 = 200 / 25 = 190\n30 = 175 / 40 = 162 kt",p:"4-12",t:"250 세 개 → 210 → 200 → 190 (10씩) → 175 → 162"},
@@ -1681,14 +1682,14 @@ const LIM=[
 {s:"NAV",q:"QFE 사용 제한은?",a:"FMS에 QFE 선택 옵션이 없으면 QFE 운항 금지\nQFE 쓸 때는 FMS에서 QFE 기준 선택\n(해당 기번: QFE로 VNAV·LNAV 사용 금지)",p:"4-12 ~ 4-13"},
 {s:"NAV",q:"Terrain display·Look-ahead terrain alerting 제한은?",a:"Terrain display로 항법 금지\nGPWS terrain database에 없는 공항·활주로의 15 NM 이내에서 Look-ahead·Terrain display 사용 금지 (TERR INHIBIT)",p:"4-13"},
 {s:"NAV",q:"[B737-8] Overrun warning을 inhibit 해야 할 때는?",a:"착륙 OAT −40℃ 미만 또는 50℃ 초과\nGross weight > MLW\n(In-air \"OVERRUN, GO-AROUND\"면 즉시 Go-around)",p:"4-13"},
-{s:"NAV",q:"Weather radar 운용 제한은?",a:"격납고 안에서 운용 금지 (test mode는 예외)\nRadome 범위 안에 사람이 있으면 운용 피하기",p:"4-13",m:1},
+{s:"NAV",q:"Weather radar 운용 제한은?",a:"격납고(hangar) 안에서 운용 피하기 (test mode는 예외)\n※ # 아님: Radome 범위 안에 사람이 있을 때도 피하기",p:"4-13",m:1,o:"Avoid weather radar operation in a hanger.",k:"격납고 안에서 Weather radar 운용 금지"},
 {s:"FUEL",q:"Fuel tank 온도 한계는?",a:"최대 49℃\n최소: −43℃ 또는 빙점 +3℃ 중 높은 값 (이륙 전·비행 중)",p:"4-14",t:"FSII 첨가해도 최소 온도는 그대로"},
 {s:"FUEL",q:"Center tank fuel pump 제한은?",a:"LOW PRESSURE light 켜진 채로 의도적으로 돌리는 것 금지",p:"4-14"},
 {s:"FUEL",q:"Fuel imbalance 한계는?",a:"Main 1·2 간 계획 imbalance는 0\n우발적 imbalance 453 kg 이하 (taxi·takeoff·flight·landing)",p:"4-14",t:"453이 두 번 나온다 (imbalance, center tank)"},
 {s:"FUEL",q:"Center tank에 연료를 넣을 때 조건은?",a:"Center tank가 453 kg 넘으면 Main 1·2는 Full",p:"4-14"},
 {s:"FUEL",q:"지상에서 Electric hydraulic pump 운전 최소 연료는?",a:"해당 Main tank에 760 kg",p:"4-14"},
-{s:"LG",q:"Anti-skid inop일 때 Assumed temperature 감소 추력은?",a:"사용 금지",p:"4-14",m:1},
-{s:"LG",q:"BTMS dispatch 기준 (Carbon brake)은?",a:"3.0 미만 + BRAKE TEMP light 꺼짐",p:"4-14",m:1},
+{s:"LG",q:"Anti-skid inop일 때 Assumed temperature 감소 추력은?",a:"사용 금지",p:"4-14",m:1,o:"Operation with assumed temperature reduced takeoff thrust is not permitted with anti-skid inoperative.",k:"Anti-skid inop이면 Assumed temperature 감소 추력 금지"},
+{s:"LG",q:"BTMS dispatch 기준 (Carbon brake)은?",a:"3.0 미만 + BRAKE TEMP light 꺼짐",p:"4-14",m:1,o:"Brake Temperature Monitor System (BTMS) readings for dispatch — Carbon brake: below 3.0 and the BRAKE TEMP light is off.",k:"BTMS dispatch: 3.0 미만 + BRAKE TEMP light off"},
 {s:"LG",q:"Landing gear 속도 한계 3가지는?",a:"Extension 270 kt / M.82\nRetraction 235 kt\nExtended 320 kt / M.82",p:"4-14",t:"올릴 때가 제일 느림(235) < 내릴 때 270 < 내려간 채 320"},
 {s:"LG",q:"Maximum tire speed는?",a:"225 MPH (195 kt)",p:"4-14"},
 {s:"LG",q:"Brake는 언제부터?",a:"접지 후에 사용 (접지 전 brake 금지)",p:"4-15"},
@@ -1723,12 +1724,23 @@ function limGrade(c,g){ // g: 0 몰랐음, 1 애매, 2 알았음
   const due=g===0?now:now+LIM_GAP[box]*864e5-36e5; // 하루 단위, 1시간 여유
   st[c._k]=[box,due,v[2]+1,v[3]+(g===0?1:0)];limSave(st);
 }
+// POM 4장 # 항목을 POM 단원별로 묶음 (단원 통째로 말하기 연습용)
+const LIM_MEMG=[['4.1.2 Airplane General',['GEN']],['4.1.4 Autopilot / Flight Director System',['AFDS']],['4.1.6 Engines and APU',['ENG','APU']],['4.1.7 Flight Controls',['FLT']],['4.1.8 Flight Management, Navigation',['NAV']],['4.1.10 Landing Gear',['LG']]];
+function limMemCards(){return LIM.map((c,i)=>({...c,_i:i,_k:limKey(c)})).filter(c=>c.m)}
+function limMemGroups(){const all=limMemCards();return LIM_MEMG.map(([t,ks])=>{const cs=all.filter(c=>ks.includes(c.s));const ps=[...new Set(cs.map(c=>c.p))];
+  const g={s:'MEMG',g:1,m:1,n:cs.length,q:t+'\n이 단원의 # 항목을 모두 말해 보세요 ('+cs.length+'개)',a:cs.map((c,i)=>(i+1)+'. '+c.k).join('\n'),p:ps.join(' · '),items:cs};g._k=limKey(g);return g})}
+function startLimMem(kind){
+  const st=limSRS();let deck;
+  if(kind==='g')deck=limMemGroups();
+  else{const box=c=>st[c._k]?st[c._k][0]:0;deck=shuffle(limMemCards()).sort((a,b)=>box(a)-box(b))} // 약한 카드부터
+  S.lim={deck,cur:0,shown:false,res:[0,0,0],again:[]};S.limMode='card';S.screen='lim';R();
+}
 function startLim(kind){
   const list=limScope();if(!list.length){alert('카드가 없습니다');return}
   const st=limSRS(),now=Date.now();let deck;
   if(kind==='due'){
     const due=list.filter(c=>st[c._k]&&st[c._k][1]<=now).sort((a,b)=>st[a._k][0]-st[b._k][0]);
-    const nw=list.filter(c=>!st[c._k]).slice(0,20);
+    const nw=list.filter(c=>!st[c._k]).sort((a,b)=>(b.m?1:0)-(a.m?1:0)).slice(0,20);
     deck=[...due,...nw];
     if(!deck.length){alert('오늘 복습할 카드가 없어요 👍\n"순서대로"나 "무작위"로 더 연습할 수 있어요.');return}
   }else if(kind==='weak')deck=shuffle(list.filter(c=>st[c._k]&&st[c._k][0]<=1));
@@ -1750,14 +1762,26 @@ function limHTML(){
   if(m==='listen')return wrap(limListenHTML());
   if(m==='table')return wrap(limTableHTML());
   if(m==='list')return wrap(limListHTML());
+  if(m==='memlist')return wrap(limListHTML(1));
   const list=limScope(),s=limStats(list),f=S.limScope||'all';
   const opt=[['all','전체 ('+LIM.length+')'],['mem','# 암기 필수만 ('+LIM.filter(c=>c.m).length+')'],...LIM_SEC.map(([k,n])=>[k,n+' ('+LIM.filter(c=>c.s===k).length+')'])];
   const weakN=list.filter(c=>{const v=limSRS()[c._k];return v&&v[0]<=1}).length;
   const box=(n,l,c)=>`<div style="flex:1;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 8px;text-align:center"><div style="font-size:22px;font-weight:700;color:${c}">${n}</div><div style="font-size:11px;color:var(--t2);margin-top:2px">${l}</div></div>`;
   const b=(id,icon,t,sub,st)=>`<button id="${id}" class="btn bgh" style="width:100%;justify-content:flex-start;padding:13px 16px;font-size:14px;${st||''}"><span style="font-size:18px">${icon}</span><span style="flex:1;text-align:left">${t}${sub?`<span style="display:block;font-size:11px;font-weight:500;color:var(--t2);margin-top:2px">${sub}</span>`:''}</span></button>`;
+  const mc=limMemCards(),ms=limStats(mc),mpct=Math.round(ms.known/mc.length*100);
   return wrap(`${limTopHTML('📕 POM 4장 Limitations 구술')}
+    <div style="background:var(--card);border:1.5px solid var(--warn);border-radius:16px;padding:16px;margin-bottom:22px">
+      <div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:17px;font-weight:800;color:var(--warn)">#</span><span style="font-size:16px;font-weight:800;flex:1">암기 필수</span><span style="font-size:12px;color:var(--t2)">POM 19항목 · 카드 ${mc.length}장</span></div>
+      <div style="display:flex;align-items:center;gap:10px;margin:12px 0 4px"><div style="flex:1;height:6px;background:var(--raised);border-radius:999px;overflow:hidden"><div style="height:100%;width:${mpct}%;background:var(--ok);border-radius:999px"></div></div><span style="font-size:12px;font-weight:700;color:var(--ok)">외움 ${ms.known}/${mc.length}</span></div>
+      <div style="font-size:11.5px;color:var(--t3);line-height:1.6;margin-bottom:12px">"알았음"을 두 번 받으면 외운 카드로 쳐요. POM 4.1.1 NOTE: # 항목은 지킬 수 있을 만큼 알면 되고, 문구까지 똑같이 외울 필요는 없어요.</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        ${b('lim-mem','🗣','# 카드 연습',`${mc.length}장 · 아직 못 외운 카드부터`,'border:1.5px solid var(--warn);color:var(--t)')}
+        ${b('lim-memg','🧩','# 단원별로 전부 말하기','예: "4.1.4 Autopilot의 # 항목 7개" 한 번에 말하기')}
+        ${b('lim-memlist','📄','# 한 장 정리','# 항목만 POM 순서대로, POM 원문과 함께')}
+      </div></div>
+    <div style="font-size:13px;font-weight:800;color:var(--t2);margin:0 2px 10px">전체 Limitations · ${LIM.length}장</div>
     <div style="font-size:12px;color:var(--t2);line-height:1.6;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:14px">
-      <b style="color:var(--t)">이렇게 외우세요</b> — 질문을 보고 <b style="color:var(--warn)">소리 내어 답한 다음</b> 정답을 확인하고 스스로 채점해요. 몰랐던 카드는 이번 연습 끝에 한 번 더 나오고, 아는 카드는 1·3·7·14·30일 간격으로 다시 나와요. 매일 "오늘 복습"만 하면 돼요.<br><span style="color:var(--t3)">출처: B-737 POM Rev.30 4장. <b>#</b> = POM이 암기 필수로 표시한 항목. 정확한 문구가 아니라 내용을 말할 수 있으면 됩니다.</span></div>
+      <b style="color:var(--t)">이렇게 외우세요</b> — 질문을 보고 <b style="color:var(--warn)">소리 내어 답한 다음</b> 정답을 확인하고 스스로 채점해요. 몰랐던 카드는 이번 연습 끝에 한 번 더 나오고, 아는 카드는 1·3·7·14·30일 간격으로 다시 나와요. 매일 "오늘 복습"만 하면 돼요.<br><span style="color:var(--t3)">출처: B-737 POM Rev.30-1 4장. <b>#</b> = POM이 암기 필수로 표시한 항목.</span></div>
     <select id="lim-scope" class="inp" style="margin-bottom:12px;padding:11px 14px;font-size:14px">${opt.map(([k,n])=>`<option value="${k}" ${k===f?'selected':''}>${n}</option>`).join('')}</select>
     <div style="display:flex;gap:8px;margin-bottom:14px">${box(s.due+Math.min(s.nw,20),'오늘 복습','var(--pri)')}${box(s.nw,'새 카드','var(--t2)')}${box(s.known,'외운 카드','var(--ok)')}${box(s.total,'전체','var(--t)')}</div>
     <div style="display:flex;flex-direction:column;gap:8px">
@@ -1782,7 +1806,7 @@ function limCardHTML(){
         <div style="flex:1;max-width:110px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px"><div style="font-size:22px;font-weight:700;color:var(--bad)">${w}</div><div style="font-size:11px;color:var(--t2)">몰랐음</div></div></div>
       <button id="lim-menu" class="btn bp" style="width:100%;padding:14px">목록으로</button></div>`;
   }
-  const sec=(LIM_SEC.find(x=>x[0]===c.s)||['',''])[1];
+  const sec=c.g?'단원 전체':(LIM_SEC.find(x=>x[0]===c.s)||['',''])[1];
   const prog=Math.round(L.cur/L.deck.length*100);
   return`${limTopHTML(`${L.cur+1} / ${L.deck.length}`)}
     <div style="height:4px;background:var(--raised);border-radius:2px;overflow:hidden;margin:-6px 0 16px"><div style="height:100%;width:${prog}%;background:var(--pri)"></div></div>
@@ -1792,9 +1816,10 @@ function limCardHTML(){
         ${c.m?'<span style="background:var(--warnm);color:var(--warn);padding:2px 8px;border-radius:6px"># 암기 필수</span>':''}
         <span style="color:var(--t3);margin-left:auto">POM ${c.p}</span>
         <button id="lim-say" style="font-size:16px;padding:0 4px" aria-label="질문 읽어주기">🔊</button></div>
-      <div style="font-size:19px;font-weight:700;line-height:1.5">${limEsc(c.q)}</div>
+      <div style="font-size:19px;font-weight:700;line-height:1.5;white-space:pre-line">${limEsc(c.q)}</div>
       ${L.shown?`<div style="border-top:1px dashed var(--bd);padding-top:14px">
         <div style="font-size:17px;font-weight:600;color:var(--ok);white-space:pre-line;line-height:1.6">${limEsc(c.a)}</div>
+        ${c.o?`<div style="margin-top:12px;font-size:12.5px;color:var(--t2);line-height:1.55"><span style="font-weight:700;color:var(--t3)">POM 원문</span> · ${limEsc(c.o)}</div>`:''}
         ${c.t?`<div style="margin-top:12px;font-size:13px;color:var(--warn);background:var(--warnm);border-radius:10px;padding:8px 12px">💡 ${limEsc(c.t)}</div>`:''}</div>`
       :`<div style="flex:1;display:flex;align-items:flex-end;justify-content:center;color:var(--t3);font-size:13px">소리 내어 답해 보고 ↓</div>`}
     </div>
@@ -1856,7 +1881,8 @@ function limTableHTML(){
       ${T.r.map(r=>`<tr>${r.map((v,j)=>j===0?`<td style="padding:7px 6px;border-bottom:1px solid var(--bd);font-weight:600">${limEsc(v)}</td>`:`<td style="padding:5px 4px;border-bottom:1px solid var(--bd)"><span class="lim-cell" style="display:inline-block;min-width:54px;padding:3px 8px;border-radius:6px;cursor:pointer;font-weight:600;${all?'color:var(--ok);background:var(--okm)':'color:transparent;background:var(--raised)'}">${limEsc(v)}</span></td>`).join('')}</tr>`).join('')}
       </table></div></div>`).join('')}`;
 }
-function limListHTML(){
+function limListHTML(mem){
+  if(mem)return limMemListHTML();
   const hide=!!S.limListHide,list=limScope();
   let h=`${limTopHTML('📄 전체 보기')}<div style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><div style="flex:1;font-size:12px;color:var(--t2)">${list.length}장${S.limScope&&S.limScope!=='all'?' (선택한 범위)':''}</div><button id="lim-li-hide" class="btn bgh" style="padding:8px 12px;font-size:12px">${hide?'답 보이기':'답 가리기'}</button></div>`;
   LIM_SEC.forEach(([k,n])=>{const cs=list.filter(c=>c.s===k);if(!cs.length)return;
@@ -1865,12 +1891,23 @@ function limListHTML(){
       <div class="lim-li-a" style="margin-top:6px;font-size:13px;white-space:pre-line;font-weight:600;${hide?'color:transparent;background:var(--raised);border-radius:6px;cursor:pointer':'color:var(--ok)'}">${limEsc(c.a)}</div></div>`).join('')});
   return h;
 }
+function limMemListHTML(){
+  const hide=!!S.limListHide,gs=limMemGroups();
+  let h=`${limTopHTML('# 한 장 정리')}<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><div style="flex:1;font-size:12px;color:var(--t2)">POM 4장 # 19항목 · 카드 ${limMemCards().length}장</div><button id="lim-li-hide" class="btn bgh" style="padding:8px 12px;font-size:12px">${hide?'답 보이기':'답 가리기'}</button></div>
+    <div style="font-size:11.5px;color:var(--t3);margin-bottom:4px">답을 가리면 칸을 눌러 하나씩 확인할 수 있어요.</div>`;
+  gs.forEach(g=>{
+    h+=`<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--pri);margin:18px 2px 6px"><span>${limEsc(g.q.split('\n')[0])}</span><span style="color:var(--t3);font-weight:500">${g.n}개 · POM ${g.p}</span></div>`+g.items.map(c=>`<div style="background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:11px 14px;margin-bottom:6px">
+      <div style="font-weight:600;font-size:14px"><span style="color:var(--warn)">#</span> ${limEsc(c.q)}</div>
+      <div class="lim-li-a" style="margin-top:6px;font-size:13.5px;font-weight:700;${hide?'color:transparent;background:var(--raised);border-radius:6px;cursor:pointer':'color:var(--ok)'}">${limEsc(c.k)}<div style="font-size:12px;font-weight:500;opacity:.8;margin-top:4px;line-height:1.5">POM · ${limEsc(c.o)}</div></div></div>`).join('')});
+  return h;
+}
 function bindLim(){
   const m=S.limMode||'menu';
   const pk=m+(S.lim?S.lim.cur:'');if(S._limPos!==pk){S._limPos=pk;window.scrollTo(0,0)}
   const back=$('#lim-back');if(back)back.onclick=()=>{limListenStop();if(m==='menu'){S.screen='home';R()}else{S.limMode='menu';R()}};
   if(m==='menu'){
     $('#lim-scope').onchange=e=>{S.limScope=e.target.value;LC.set('limScope',S.limScope);R()};
+    $('#lim-mem').onclick=()=>startLimMem('c');$('#lim-memg').onclick=()=>startLimMem('g');$('#lim-memlist').onclick=()=>{S.limMode='memlist';R()};
     $('#lim-due').onclick=()=>startLim('due');$('#lim-seq').onclick=()=>startLim('seq');$('#lim-rnd').onclick=()=>startLim('rnd');
     const w=$('#lim-weak');if(w)w.onclick=()=>startLim('weak');
     $('#lim-listen').onclick=()=>{S.limL={deck:limScope(),cur:0,on:false,phase:0,shuf:false};S.limMode='listen';R()};
@@ -1898,7 +1935,7 @@ function bindLim(){
     $('#lim-t-all').onclick=()=>{S.limTblAll=!S.limTblAll;R()};
     $$('.lim-cell').forEach(el=>el.onclick=()=>{const on=el.style.color==='transparent';el.style.color=on?'var(--ok)':'transparent';el.style.background=on?'var(--okm)':'var(--raised)'});
   }
-  if(m==='list'){
+  if(m==='list'||m==='memlist'){
     $('#lim-li-hide').onclick=()=>{S.limListHide=!S.limListHide;R()};
     $$('.lim-li-a').forEach(el=>el.onclick=()=>{if(S.limListHide){el.style.color=el.style.color==='transparent'?'var(--ok)':'transparent'}});
   }
