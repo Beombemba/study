@@ -1078,6 +1078,7 @@ main.addEventListener('click',e=>{
 $('lb').onclick=()=>closeD($('lb'));
 addEventListener('resize',setBarH);
 show(TABNAME[location.hash.slice(1)] ? location.hash.slice(1) : S.tab);
+try{ history.replaceState(null,'','#'+S.tab); }catch(e){}
 </script>
 </body>
 </html>
