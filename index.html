@@ -6,7 +6,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#E8EBFA">
-<title>ATP CBT - Study Group</title>
+<title>BEOMBEMBA</title>
+<meta name="apple-mobile-web-app-title" content="BEOMBEMBA">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>(function(){var d=document.documentElement,t=null,s=null;try{t=JSON.parse(localStorage.getItem('v4_theme'));s=JSON.parse(localStorage.getItem('v4_space'))}catch(e){}if(t!=='day'&&t!=='night'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'night':'day'}d.setAttribute('data-theme',t);d.setAttribute('data-space',s||'737')})()</script>
@@ -205,7 +206,7 @@ input,textarea{caret-color:var(--sp)}
 .cover-tabs{display:none}
 .cover-in .run{padding:12px 0 0}
 .cover-t{padding:26px 0 26px}
-.cover-t h1{font-size:38px;font-weight:800;letter-spacing:-.04em;line-height:1.05;color:var(--sp)}
+.cover-t h1{font-size:clamp(30px,10vw,38px);white-space:nowrap;font-weight:800;letter-spacing:-.04em;line-height:1.05;color:var(--sp)}
 .cover-t p{margin-top:10px;font-size:15px;color:var(--t2);font-weight:500}
 @media (min-width:860px){.qtext{font-size:20px}.opt{font-size:17px}.qno{font-size:36px}}
 @media (min-width:1180px){.qwrap{grid-template-columns:minmax(0,760px) 250px}.qnav{display:block}.foot-in{max-width:1046px;padding-right:286px}}
@@ -591,7 +592,7 @@ function R(){
 // ═══ LOADING ═══
 function loadingHTML(){
   return`<div class="cover"><div style="text-align:center">
-    <div style="font-size:30px;font-weight:700;letter-spacing:-.02em">ATP CBT</div>
+    <div style="font-size:30px;font-weight:700;letter-spacing:-.02em">BEOMBEMBA</div>
     <div class="meta" style="margin-top:12px"><span class="loader"></span><span style="margin-left:8px">불러오는 중…</span></div></div></div>`;
 }
 
@@ -615,7 +616,7 @@ function authHTML(){
   const d=new Date();
   return`<div class="cover"><div class="cover-in si">
     <div class="cover-tabs" aria-hidden="true">${Array.from({length:16},(_,i)=>`<i>${i+1}</i>`).join('')}</div>
-    <div class="cover-t"><h1>ATP CBT</h1><p>B737NG 한정필기 · ATP 스터디 · 멤버 전용</p></div>
+    <div class="cover-t"><h1>BEOMBEMBA</h1><p>B737NG 한정필기 · ATP 스터디 · 멤버 전용</p></div>
     <div class="meta" style="font-weight:700;margin-bottom:4px">바로 들어가기</div>
     <div class="tools" style="margin:0 -8px 22px">${hubLinks()}</div>
     <div class="meta" style="font-weight:700;margin-bottom:2px">CBT 문제풀이 · Limitations 구술 암기</div>
@@ -1124,7 +1125,7 @@ function homeHTML(){
 
   return`<div class="manual solo"><div class="page fu">
     <header class="top">
-      <div class="brand">ATP CBT</div>
+      <div class="brand">BEOMBEMBA</div>
       <div style="display:flex;gap:6px;flex-shrink:0">${themeBtn()}
         <button id="btn-chpw" class="ib" title="비밀번호 변경" aria-label="비밀번호 변경">${I('lock')}</button>
         <button id="logout" class="ib" title="로그아웃" aria-label="로그아웃">${I('out')}</button></div></header>
