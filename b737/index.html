@@ -246,5 +246,6 @@ document.addEventListener('keydown',e=>{
 Promise.all([fetch('content.json',{cache:'no-cache'}).then(r=>r.json()),fetch('schedule.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>[])]).then(([j,sc])=>{D=j;S=sc;plan();$('#load').hidden=true;setDeckH();route()}).catch(()=>{$('#load').textContent='내용을 불러오지 못했어요. 새로고침해 보세요.'});
 }
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}))</script>
 </body>
 </html>

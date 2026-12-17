@@ -1282,5 +1282,6 @@ addEventListener('resize',setBarH);
 show(TABNAME[location.hash.slice(1)] ? location.hash.slice(1) : S.tab);
 try{ history.replaceState(null,'','#'+S.tab); }catch(e){}
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}))</script>
 </body>
 </html>
