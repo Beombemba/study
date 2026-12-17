@@ -298,7 +298,10 @@ firebase.initializeApp({
   projectId:"study-11efd",storageBucket:"study-11efd.firebasestorage.app",
   messagingSenderId:"967371236328",appId:"1:967371236328:web:d8ea1c12335b35928bfa5d"
 });
+if(!window.firebase){document.getElementById('app').innerHTML='<div style="min-height:100dvh;display:grid;place-items:center;padding:24px;text-align:center;font:15px/1.7 system-ui;color:#555">인터넷에 연결되어 있지 않아요.<br>인터넷이 될 때 한 번 열어 두면, 그다음부터는 인터넷 없이도 열려요.</div>';throw new Error('firebase not loaded')}
 const db=firebase.firestore(), ADMIN_KEY="rpj7646", CHUNK=200;
+// 인터넷이 없어도 한 번 받아 둔 문제 · 기록을 기기 저장본으로 읽고, 쓴 기록은 다시 연결되면 올림
+try{db.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
 
 // ═══ LOCAL CACHE ═══
 const LC={
@@ -2020,5 +2023,6 @@ async function init(){
 }
 init();
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>
