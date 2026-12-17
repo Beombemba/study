@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>B737 기종교육</title>
 <meta name="claude:search" content="보잉 737 신입 부기장 기종교육 정리 사이트. Automatic Flight, Flight Instruments, Flight Management, Engines·APU, Hydraulics, Electrical, Fire Protection, Airplane General, Air Systems, Anti-ice·Rain, Communications(①②), Flight Controls, Fuel, Landing Gear, NG·MAX 차이, CAT II·III, MEL·CDL, NNC ①②③(Non-normal 체크리스트), PAR·ASR, Tail Strike·UPRT, TCAS, Warning Systems, Performance ①②③, Weight & Balance, 특수항법(PBN·RNP AR·RVSM), EDTO, 기타(SIM 팁) 서른두 과목을 탭으로 나누고, 과목마다 장별 하위 탭으로 읽는다. 회사 교안을 FCOM 기준으로 고친 부분이 표시되어 있고, 전체 검색과 외울 것 체크리스트가 있다.">
@@ -26,7 +26,8 @@ button{font:inherit;color:inherit}
 <body>
 
 <style>
-.deck{position:sticky;top:0;z-index:5;background:var(--deck);color:#fff;box-shadow:0 1px 0 #000}
+.deck{position:sticky;top:0;z-index:5;background:var(--deck);color:#fff;box-shadow:0 1px 0 #000;padding-top:env(safe-area-inset-top)}
+.back{flex:none;display:grid;place-items:center;width:32px;height:36px;margin-left:-6px;color:#cfd3d8;text-decoration:none;font-size:26px;line-height:1}
 .deck-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px max(4vw,12px)}
 .brand{font-weight:700;font-size:15px;white-space:nowrap;color:#fff;text-decoration:none;cursor:pointer;background:none;border:0;padding:6px 0}
 .brand b{color:var(--green)}
@@ -39,7 +40,7 @@ button{font:inherit;color:inherit}
 </style>
 <header class="deck">
   <div class="deck-in">
-    <button class="brand" data-go="home">B737 <b>기종교육</b></button>
+    <a class="back" href="../" aria-label="CBT 사이트로">‹</a><button class="brand" data-go="home">B737 <b>기종교육</b></button>
     <nav class="tabs" id="tabs" role="tablist"></nav>
     <input class="srch" id="q" type="search" placeholder="검색 (예: ALT INTV)" aria-label="전체 검색">
   </div>
