@@ -328,7 +328,8 @@ $("share").onclick = async () => {
   if (!state.result) return;
   const f = state.result.pdf;
   if (navigator.canShare && navigator.canShare({ files: [f] })) {
-    try { await navigator.share({ files: [f], title: f.name }); } catch (e) { /* 취소 */ }
+    // 파일만 넘김: title · text · url을 같이 주면 iOS가 링크(텍스트)도 함께 저장함
+    try { await navigator.share({ files: [f] }); } catch (e) { /* 취소 */ }
   } else download(f);
 };
 </script>
