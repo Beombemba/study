@@ -1,6 +1,6 @@
 // 오프라인 캐시: 한 번 열면 이후 네트워크 없이 동작 (파일 처리는 원래부터 기기 안에서만)
 // 화면·엔진 파일은 인터넷이 되면 항상 최신을 받고(실패하거나 3초 넘게 걸리면 저장본), 큰 lib/는 저장본 우선.
-const CACHE = "carry-v1.4.2";
+const CACHE = "carry-v1.5.0";
 const ASSETS = ["./", "index.html", "README.md", "worker.js", "carry.js", "fuzz.js", "lib/mupdf.js", "lib/mupdf-wasm.js", "lib/mupdf-wasm.wasm", "manifest.webmanifest", "icon.png"];
 // cache:"reload" → 브라우저 HTTP 캐시에 남은 예전 파일을 저장하지 않도록
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())); });
