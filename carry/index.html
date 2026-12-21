@@ -105,6 +105,7 @@ iframe{display:block;width:100%;height:70vh;border:0;border-radius:var(--r);back
 @media (max-width:420px){.greet h1{font-size:28px}.sum div{padding:13px}.sum b{font-size:23px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+<script src="../report.js"></script>
 </head>
 <body>
 <div class="page">
@@ -310,9 +311,10 @@ $("go").onclick = async () => {
       try { lock?.release(); } catch (e) { /* */ }
       w.terminate(); running = false; $("go").disabled = false;
       showErr("처리 중 오류가 났어요: " + m.message + "\n" + (m.stack || "").split("\n").slice(0, 4).join("\n"));
+      try { window.BMBReport && BMBReport.error("필기 옮기기 실패: " + m.message, (m.stack || "").split("\n").slice(0, 6).join("\n") + "\n진행: " + $("status").textContent); } catch (e) { /* */ }
     }
   };
-  w.onerror = (ev) => { clearInterval(tick); showErr("작업을 시작하지 못했어요 (" + (ev.message || "worker error") + "). 사파리를 최신 버전으로 업데이트해 주세요."); $("go").disabled = false; running = false; };
+  w.onerror = (ev) => { clearInterval(tick); showErr("작업을 시작하지 못했어요 (" + (ev.message || "worker error") + "). 사파리를 최신 버전으로 업데이트해 주세요."); try { window.BMBReport && BMBReport.error("필기 이전 작업 시작 실패: " + (ev.message || "worker error")); } catch (e) { /* */ } $("go").disabled = false; running = false; };
   // 복사본을 "이전(transfer)"해서 메모리에 같은 PDF가 두 벌 생기지 않게
   const oc = state.old.buf.slice(0);
   w.postMessage({ cmd: "run", old: oc, opts: { skipAuthors: skip, keepCompany: true, oldName: state.old.name, newName: state.neu.name } }, [oc]);
