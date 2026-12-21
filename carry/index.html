@@ -279,13 +279,18 @@ $("go").onclick = async () => {
   running = true;
   if (!job || prepState === "error") startPrep();
   const w = job; job = null; prepState = "none";
+  // 경과 시간은 진행 메시지와 상관없이 1초마다 (오래 걸리는 단계에서도 멈춘 것처럼 안 보이게)
+  let last = { label: "여는 중", pct: 0, msg: null };
+  const showStatus = () => { $("status").textContent = `${last.label} · ${Math.round(last.pct)}% · ${Math.round((Date.now() - t0) / 1000)}초` + (last.msg ? ` — ${last.msg}` : ""); };
+  const tick = setInterval(() => { if (running) showStatus(); }, 1000);
   w.onmessage = (ev) => {
     const m = ev.data;
     if (m.type === "progress") {
       $("barI").style.width = m.pct.toFixed(1) + "%";
       const label = { open: "여는 중", scan: "필기 위치 확인", old: "구버전 읽는 중", extract: "필기 추출", new: "신버전 읽는 중", match: "같은 문장 찾는 중", write: "필기 쓰는 중", report: "리포트 만드는 중" }[m.phase] || m.phase;
-      $("status").textContent = `${label} · ${Math.round(m.pct)}% · ${Math.round((Date.now() - t0) / 1000)}초` + (m.msg ? ` — ${m.msg}` : "");
+      last = { label, pct: m.pct, msg: m.msg || (last.label === label ? last.msg : null) }; showStatus();
     } else if (m.type === "done") {
+      clearInterval(tick);
       sessionStorage.removeItem("carry.running"); document.removeEventListener("visibilitychange", onVis);
       try { lock?.release(); } catch (e) { /* */ }
       w.terminate(); running = false;
@@ -300,13 +305,14 @@ $("go").onclick = async () => {
       $("result").classList.remove("hidden"); $("go").disabled = false;
       $("result").scrollIntoView({ behavior: "smooth" });
     } else if (m.type === "error") {
+      clearInterval(tick);
       sessionStorage.removeItem("carry.running"); document.removeEventListener("visibilitychange", onVis);
       try { lock?.release(); } catch (e) { /* */ }
       w.terminate(); running = false; $("go").disabled = false;
       showErr("처리 중 오류가 났어요: " + m.message + "\n" + (m.stack || "").split("\n").slice(0, 4).join("\n"));
     }
   };
-  w.onerror = (ev) => { showErr("작업을 시작하지 못했어요 (" + (ev.message || "worker error") + "). 사파리를 최신 버전으로 업데이트해 주세요."); $("go").disabled = false; running = false; };
+  w.onerror = (ev) => { clearInterval(tick); showErr("작업을 시작하지 못했어요 (" + (ev.message || "worker error") + "). 사파리를 최신 버전으로 업데이트해 주세요."); $("go").disabled = false; running = false; };
   // 복사본을 "이전(transfer)"해서 메모리에 같은 PDF가 두 벌 생기지 않게
   const oc = state.old.buf.slice(0);
   w.postMessage({ cmd: "run", old: oc, opts: { skipAuthors: skip, keepCompany: true, oldName: state.old.name, newName: state.neu.name } }, [oc]);
