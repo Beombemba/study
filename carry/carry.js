@@ -3,7 +3,7 @@
 // 모든 처리는 이 기기 안에서만 이루어진다 (네트워크 사용 없음).
 import { ratio, partialRatioAlignment, opcodes } from "./fuzz.js";
 
-export const VERSION = "1.2.0";
+export const VERSION = "1.3.0";
 
 // ---------------------------------------------------------------- 정규화
 const MAP = new Map();
@@ -324,6 +324,23 @@ const CTX = 90;
 function tryGet(f, d = null) { try { return f(); } catch (e) { return d; } }
 
 function has(a, name) { try { return !!a[name](); } catch (e) { return false; } }
+// 표시 모양(AP)에만 들어 있는 투명도·혼합 모드 (GoodNotes 형광펜 등은 /CA 없이 AP 안에만 둠)
+function apBlend(a) {
+  const out = { alpha: 1, bm: null };
+  try {
+    const ap = a.getObject().get("AP"); if (!ap || ap.isNull()) return out;
+    const n = ap.get("N"); if (!n || n.isNull()) return out;
+    const res = n.get("Resources"); if (!res || res.isNull()) return out;
+    const gs = res.get("ExtGState"); if (!gs || gs.isNull()) return out;
+    gs.forEach((v) => {
+      if (!v || v.isNull()) return;
+      for (const k of ["CA", "ca"]) { const x = v.get(k); if (x && x.isNumber()) out.alpha = Math.min(out.alpha, x.asNumber()); }
+      const bm = v.get("BM"); if (bm && bm.isName()) { const nm = bm.asName(); if (nm !== "Normal" && nm !== "Compatible") out.bm = nm; }
+    });
+  } catch (e) { /* ignore */ }
+  return out;
+}
+
 function annotProps(doc, a) {
   // 주의: 해당 종류에 없는 속성을 읽으면 MuPDF.js 내부 오류가 쌓여 멈출 수 있어서 has*()로 먼저 확인
   const obj = a.getObject();
@@ -334,6 +351,7 @@ function annotProps(doc, a) {
     title: has(a, "hasAuthor") ? a.getAuthor() || "" : "", content: a.getContents() || "",
     subject: has(a, "hasSubject") ? a.getSubject() || "" : "", rect: R.of(a.getBounds()),
     da: str("DA"), ds: str("DS"), rc: str("RC"), icon: has(a, "hasIcon") ? a.getIcon() : "Note",
+    ...(() => { const g = apBlend(a), op = a.getOpacity(); return { opacity: (op == null || op >= 0.99) && g.alpha < 0.99 ? g.alpha : op, bm: g.bm }; })(),
   };
 }
 
@@ -362,7 +380,13 @@ function makeAnchor(idx, s, e, extra = {}) {
   const pno = idx.pg[s];
   const a = { T, B, A, s, e, page: pno, label: idx.label(pno), relpos: idx.relpos(s),
     wb_start: s === 0 || idx.S[s - 1] === " ", wb_end: e >= idx.S.length || idx.S[e] === " ", ...extra };
-  if (extra.ref) { const b = idx.box(s); a.ref_h = b[3] - b[1]; }
+  if (extra.ref) {
+    // 크기 비교 기준: 첫 줄에서 같은 줄에 있는 글자 폭 (글꼴 높이 정보는 앱마다 달라 쓰지 않음)
+    const b = idx.box(s); a.ref_h = b[3] - b[1];
+    let k = s;
+    for (let i = s + 1; i < e; i++) { if (idx.pg[i] !== idx.pg[s] || idx.ln[i] !== idx.ln[s]) break; if (idx.S[i] !== " " && idx.ln[i] >= 0) k = i; }
+    a.ref_k = k - s; a.ref_w = idx.box(k)[2] - b[0];
+  }
   return a;
 }
 
@@ -705,6 +729,23 @@ function clampShift(r, pr) {
   return [dx, dy];
 }
 
+// 펜 · 형광펜은 곱하기(Multiply)로 그려서 아래 글자가 비치게 (흰 바탕에선 색이 그대로라 일반 펜도 똑같아 보임)
+function setBlend(doc, an, bm = "Multiply") {
+  try {
+    const ap = an.getObject().get("AP"); if (!ap || ap.isNull()) return;
+    const n = ap.get("N"); if (!n || n.isNull() || !n.isStream()) return;
+    let res = n.get("Resources"); if (!res || res.isNull()) { res = doc.newDictionary(); n.put("Resources", res); }
+    let gs = res.get("ExtGState"); if (!gs || gs.isNull()) { gs = doc.newDictionary(); res.put("ExtGState", gs); }
+    let found = false;
+    gs.forEach((v) => { if (v && v.isDictionary()) { v.put("BM", doc.newName(bm)); found = true; } });
+    if (!found) {
+      const g = doc.newDictionary(); g.put("Type", doc.newName("ExtGState")); g.put("BM", doc.newName(bm));
+      gs.put("CarryBM", g);
+      n.writeStream("/CarryBM gs\n" + n.readStream().asString());
+    }
+  } catch (e) { /* ignore */ }
+}
+
 class Writer {
   constructor(mupdf, doc) { this.mupdf = mupdf; this.doc = doc; this.pages = new Map(); this.noteSlots = new Map(); this.made = []; }
   create(p, type) { const an = this.page(p).createAnnotation(type); this.made.push(an); return an; }
@@ -778,9 +819,14 @@ function pageFallback(it, items, old, nw, nPages) {
 function shiftFor(anc, r, nw) {
   const [ox, oy] = anc.ref;
   const b = nw.box(r.s);
+  // 크기 변화는 같은 글자들의 실제 폭으로만 판단. GoodNotes 등에서 내보낸 PDF는 글꼴 높이(ascent) 값이
+  // 달라 높이로 비교하면 필기가 줄어들거나 커짐.
   let sc = 1;
-  const oh = anc.ref_h || 0, nh = b[3] - b[1];
-  if (oh > 0.5 && nh > 0.5 && Math.abs(nh / oh - 1) > 0.04) sc = nh / oh;
+  const j = r.s + (anc.ref_k || 0);
+  if (anc.ref_w > 15 && j < r.e && nw.pg[j] === nw.pg[r.s] && nw.ln[j] === nw.ln[r.s] && nw.S[j] === anc.T[anc.ref_k]) {
+    const nwid = nw.box(j)[2] - b[0];
+    if (nwid > 15 && Math.abs(nwid / anc.ref_w - 1) > 0.04) sc = nwid / anc.ref_w;
+  }
   return { dx: b[0] - ox, dy: b[1] - oy, page: nw.pg[r.s], sc, ox, oy };
 }
 const tf = (x, y, m) => [(x - m.ox) * m.sc + m.ox + m.dx, (y - m.oy) * m.sc + m.oy + m.dy];
@@ -823,7 +869,7 @@ function placeGeometric(it, nw, W, reviewNotes) {
       const an = W.create(pg, "Ink");
       an.setInkList(ss);
       applyCommon(an, p);
-      an.update(); placed++;
+      an.update(); setBlend(W.doc, an, p.bm || "Multiply"); placed++;
     }
   } else {
     const m0 = good[0];
