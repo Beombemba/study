@@ -3,7 +3,7 @@
 // 모든 처리는 이 기기 안에서만 이루어진다 (네트워크 사용 없음).
 import { ratio, partialRatioAlignment, opcodes } from "./fuzz.js";
 
-export const VERSION = "1.4.0";
+export const VERSION = "1.5.0";
 
 // ---------------------------------------------------------------- 정규화
 const MAP = new Map();
@@ -685,13 +685,21 @@ function spanLines(idx, s, e) {
 
 export async function resolve(items, nw, onProgress) {
   let k = 0;
+  // GoodNotes처럼 획마다 주석이 따로면 같은 기준 문장이 수천 번 나옴 → 한 번만 찾기
+  const cache = new Map();
+  const match = (a) => {
+    const key = [a.T, a.B, a.A, a.wb_start ? 1 : 0, a.wb_end ? 1 : 0, a.label, a.relpos].join("\u0001");
+    let r = cache.get(key);
+    if (!r) { r = matchAnchor(nw, a); cache.set(key, r); }
+    return { ...r };
+  };
   for (const it of items) {
     k++;
     if (k % 20 === 0) { await yieldNow(); if (onProgress) onProgress(k, items.length); }
     it.notes = it.notes || [];
     if (it.kind === "bookmark_group") { it.status = "same"; continue; }
     if (!it.anchors.length) { it.status = "notfound"; it.notes.push("기준이 될 글자를 찾지 못함"); continue; }
-    it.results = it.anchors.map((a) => matchAnchor(nw, a));
+    it.results = it.anchors.map(match);
     const sts = it.results.map((r) => r.status);
     it.status = sts.reduce((a, b) => (ORDER[b] > ORDER[a] ? b : a));
     if (it.kind === "markup" && it.anchors.length > 1 && it.status === "notfound" && sts.some((s) => s !== "notfound")) { it.status = "changed"; it.notes.push("일부 구간만 남음"); }
@@ -750,7 +758,18 @@ function setBlend(doc, an, bm = "Multiply") {
 }
 
 class Writer {
-  constructor(mupdf, doc) { this.mupdf = mupdf; this.doc = doc; this.pages = new Map(); this.noteSlots = new Map(); this.made = []; }
+  constructor(mupdf, doc) { this.mupdf = mupdf; this.doc = doc; this.pages = new Map(); this.noteSlots = new Map(); this.made = []; this.pend = new Map(); }
+  // 표시 모양은 쪽마다 한 번에 만들기 (주석마다 update()하면 쪽에 주석이 많을수록 느려짐)
+  later(p, an, bm) { if (!this.pend.has(p)) this.pend.set(p, []); this.pend.get(p).push([an, bm]); }
+  async flush(onProgress) {
+    let k = 0; const n = this.pend.size;
+    for (const [p, list] of this.pend) {
+      try { this.page(p).update(); } catch (e) { for (const [an] of list) { try { an.update(); } catch (e2) { /* ignore */ } } }
+      for (const [an, bm] of list) if (bm) setBlend(this.doc, an, bm);
+      if (++k % 10 === 0) { await yieldNow(); if (onProgress) onProgress(k, n); }
+    }
+    this.pend.clear();
+  }
   create(p, type) { const an = this.page(p).createAnnotation(type); this.made.push(an); return an; }
   page(p) { if (!this.pages.has(p)) this.pages.set(p, this.doc.loadPage(p)); return this.pages.get(p); }
   rect(p) { return R.of(this.page(p).getBounds()); }
@@ -895,7 +914,7 @@ function placeGeometric(it, nw, W, reviewNotes) {
       const an = W.create(pg, "Ink");
       an.setInkList(ss);
       applyCommon(an, p);
-      an.update(); setBlend(W.doc, an, p.bm || "Multiply"); placed++;
+      W.later(pg, an, p.bm || "Multiply"); placed++;
     }
   } else {
     const m0 = good[0];
@@ -951,11 +970,12 @@ function placeGeometric(it, nw, W, reviewNotes) {
   return placed;
 }
 
-function writeOutput(mupdf, items, old, nw, doc, reviewNotes, oldDoc) {
+async function writeOutput(mupdf, items, old, nw, doc, reviewNotes, oldDoc, onProgress) {
   const W = new Writer(mupdf, doc);
   W.oldDoc = oldDoc || null;
-  let placed = 0;
+  let placed = 0, k = 0;
   for (const it of items) {
+    if (++k % 100 === 0) { await yieldNow(); if (onProgress) onProgress(k, items.length * 1.25, `필기 쓰는 중 ${k}/${items.length}`); }
     if (it.kind === "bookmark_group" || it.kind === "bookmark") continue;
     let rs = it.results;
     if ((it.kind === "ink" || it.kind === "positional") && rs && rs.length && rs.every((r) => r.status === "notfound")) {
@@ -987,7 +1007,7 @@ function writeOutput(mupdf, items, old, nw, doc, reviewNotes, oldDoc) {
           const an = W.create(pno, it.atype);
           an.setQuadPoints(quads);
           applyCommon(an, it.props);
-          an.update(); placed++;
+          W.later(pno, an, null); placed++;
         }
       });
       if (reviewNotes && it.status === "changed") {
@@ -997,6 +1017,7 @@ function writeOutput(mupdf, items, old, nw, doc, reviewNotes, oldDoc) {
       }
     } else placed += placeGeometric(it, nw, W, reviewNotes);
   }
+  await W.flush((d, t) => onProgress && onProgress(items.length + (items.length * 0.25 * d) / t, items.length * 1.25, "표시 모양 만드는 중"));
   writeBookmarks(items, nw, doc);
   W.close();
   return placed;
@@ -1083,12 +1104,16 @@ function newRect(it, nw) {
 }
 
 const SG = { "✅": "ok", "⚠️": "warn", "❌": "bad" };
-export function buildReport(mupdf, items, old, nw, oldDoc, outDoc, meta) {
+export async function buildReport(mupdf, items, old, nw, oldDoc, outDoc, meta) {
   const op = meta.outPage || ((p) => p);
+  // 그림은 확인이 필요한 항목은 모두, 그대로 옮긴 항목은 앞쪽 일부만 (필기가 수천 개면 메모리가 모자람)
+  const OK_IMG = 150; let okImg = 0, k = 0;
   const cnt = { "✅": 0, "⚠️": 0, "❌": 0 };
   for (const it of items) if (it.kind !== "bookmark_group") cnt[STATUS_KO[it.status][0]]++;
   const order = items.filter((i) => i.kind !== "bookmark_group").sort((a, b) => ORDER[b.status] - ORDER[a.status] || a.page - b.page || a.uid - b.uid);
-  const rows = order.map((it) => {
+  const rows = [];
+  for (const it of order) {
+    if (++k % 200 === 0) { await yieldNow(); if (meta.onProgress) meta.onProgress(k, order.length); }
     const [icon, label] = STATUS_KO[it.status];
     const oldLab = it.anchors[0] ? it.anchors[0].label : "";
     const newLab = it.new_page != null ? nw.label(it.new_page) : "—";
@@ -1108,7 +1133,8 @@ export function buildReport(mupdf, items, old, nw, oldDoc, outDoc, meta) {
     }
     if (it.props.content && it.kind !== "bookmark") body += `<div class="memo">메모: ${esc(it.props.content)}</div>`;
     let imgs = "";
-    if (it.kind === "ink" || it.kind === "positional" || ["changed", "notfound", "split"].includes(it.status)) {
+    const review = ["changed", "notfound", "split"].includes(it.status);
+    if (review || ((it.kind === "ink" || it.kind === "positional") && okImg++ < OK_IMG)) {
       const a = crop(mupdf, oldDoc, it.page, it.kind === "bookmark" ? firstRect(old, it.anchors[0]) : (it.props.rect || firstRect(old, it.anchors[0])));
       const nr = it.new_page != null ? newRect(it, nw) : null;
       const b = nr ? crop(mupdf, outDoc, op(it.new_page), nr) : null;
@@ -1116,11 +1142,11 @@ export function buildReport(mupdf, items, old, nw, oldDoc, outDoc, meta) {
       if (b) imgs += `<figure><img src="data:image/png;base64,${b}"><figcaption>신버전</figcaption></figure>`;
     }
     const notes = it.notes.map((n) => `<li>${esc(n)}</li>`).join("");
-    return `<tr class="st-${it.status}"><td class="ic"><i class="sg ${SG[icon] || ""}" title="${label}"></i></td><td class="ty">${TYPE_KO[it.atype] || it.atype}</td>
+    rows.push(`<tr class="st-${it.status}"><td class="ic"><i class="sg ${SG[icon] || ""}" title="${label}"></i></td><td class="ty">${TYPE_KO[it.atype] || it.atype}</td>
 <td class="pg">${esc(oldLab)}<br><small>p.${it.page >= 0 ? it.page + 1 : "-"}</small></td>
 <td class="pg">${esc(newLab)}<br><small>p.${it.new_page != null ? op(it.new_page) + 1 : "-"}</small></td>
-<td><div class="lbl">${label}</div><div class="txt">${body}</div>${notes ? "<ul>" + notes + "</ul>" : ""}<div class="imgs">${imgs}</div></td></tr>`;
-  });
+<td><div class="lbl">${label}</div><div class="txt">${body}</div>${notes ? "<ul>" + notes + "</ul>" : ""}<div class="imgs">${imgs}</div></td></tr>`);
+  }
   const css = `:root{--fn:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;color-scheme:light;--bg:#E7EBF1;--card:#FFFFFF;--raised:rgba(17,19,34,.045);--sp:#33415E;--spf:#36486B;--t:#11131F;--t2:#5A5E76;--t3:#646880;--bd:rgba(17,19,34,.07);--ok:#13804F;--okm:rgba(19,128,79,.10);--bad:#D2372C;--badm:rgba(210,55,44,.09);--warn:#A86400;--warnm:rgba(214,138,0,.13)}
 [data-theme=night]{color-scheme:dark;--bg:#0D1016;--card:#181C26;--raised:rgba(255,255,255,.06);--sp:#9DB2D8;--spf:#4A64A0;--t:#ECEDF4;--t2:#A7AAC0;--t3:#8084A0;--bd:rgba(255,255,255,.07);--ok:#3FCB8A;--okm:rgba(63,203,138,.13);--bad:#FF6B5E;--badm:rgba(255,107,94,.13);--warn:#F2B53C;--warnm:rgba(242,181,60,.14)}
 *{box-sizing:border-box}body{font-family:var(--fn);margin:0;background:var(--bg);color:var(--t);font-variant-numeric:tabular-nums;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;padding:0 0 32px}
@@ -1328,7 +1354,7 @@ export async function carry(mupdf, oldBytes, newBytes, opts = {}, progress = () 
   await yieldNow();
   progress("write", 0, 1, "신버전에 필기 쓰는 중");
   const pdfDoc = newDoc.asPDF();
-  const placed = writeOutput(mupdf, items, oldIdx, newIdx, pdfDoc, opts.reviewNotes !== false, oldDoc);
+  const placed = await writeOutput(mupdf, items, oldIdx, newIdx, pdfDoc, opts.reviewNotes !== false, oldDoc, (d, t, msg) => progress("write", d, t, msg));
   const ins = insertUserPages(pdfDoc, oldDoc, ups, items, newDoc.countPages());
   const buf = pdfDoc.saveToBuffer("garbage=compact,compress=yes");
   const pdf = buf.asUint8Array().slice();
@@ -1337,7 +1363,8 @@ export async function carry(mupdf, oldBytes, newBytes, opts = {}, progress = () 
   if (opts.report !== false) {
     progress("report", 0, 1, "리포트 만드는 중");
     const outDoc = mupdf.Document.openDocument(pdf, "application/pdf");
-    report = buildReport(mupdf, items, oldIdx, newIdx, oldDoc, outDoc, {
+    report = await buildReport(mupdf, items, oldIdx, newIdx, oldDoc, outDoc, {
+      onProgress: (d, t) => progress("report", d, t, `리포트 ${d}/${t}`),
       old: opts.oldName || "구버전", new: opts.newName || "신버전", when: new Date().toLocaleString("ko-KR"),
       skipped: skipped.length, skippedAuthors: [...new Set(skipped.map((i) => i.props.title))],
       outPage: ins.map, added: ins.list.length, addedNotes: onUser.length,
