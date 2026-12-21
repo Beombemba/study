@@ -296,7 +296,7 @@ $("go").onclick = async () => {
       $("cOk").textContent = c["✅"] || 0; $("cWarn").textContent = c["⚠️"] || 0; $("cBad").textContent = c["❌"] || 0;
       $("rep").srcdoc = m.report.replace("<html lang=\"ko\">", `<html lang="ko" data-theme="${document.documentElement.getAttribute("data-theme")}">`);
       $("barI").style.width = "100%";
-      $("status").textContent = `완료 · ${Math.round((Date.now() - t0) / 1000)}초` + (m.summary.skipped ? ` · 회사 표시 ${m.summary.skipped}개 제외` : "");
+      $("status").textContent = `완료 · ${Math.round((Date.now() - t0) / 1000)}초` + (m.summary.skipped ? ` · 회사 표시 ${m.summary.skipped}개 제외` : "") + (m.summary.addedPages ? ` · 끼워 넣은 쪽 ${m.summary.addedPages}쪽 옮김` : "");
       $("result").classList.remove("hidden"); $("go").disabled = false;
       $("result").scrollIntoView({ behavior: "smooth" });
     } else if (m.type === "error") {

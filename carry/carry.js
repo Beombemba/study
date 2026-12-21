@@ -3,7 +3,7 @@
 // 모든 처리는 이 기기 안에서만 이루어진다 (네트워크 사용 없음).
 import { ratio, partialRatioAlignment, opcodes } from "./fuzz.js";
 
-export const VERSION = "1.3.0";
+export const VERSION = "1.4.0";
 
 // ---------------------------------------------------------------- 정규화
 const MAP = new Map();
@@ -444,10 +444,13 @@ export async function extractItems(doc, idx, onProgress) {
   for (let pno = 0; pno < n; pno++) {
     const page = doc.loadPage(pno);
     const annots = tryGet(() => page.getAnnotations(), []);
+    let aidx = -1;
     for (const a of annots) {
       const t = a.getType();
       if (t === "Popup" || t === "Link" || t === "Widget") continue;
+      aidx++;
       const props = annotProps(doc, a);
+      props.aidx = aidx;
       uid++;
       if (TEXT_MARKUP.includes(t)) {
         const quads = has(a, "hasQuadPoints") ? a.getQuadPoints() || [] : [];
@@ -789,6 +792,29 @@ class Writer {
     }
     return r;
   }
+  // 사진 · 스탬프 등: 구버전 주석의 표시 모양(AP)을 그대로 복사하고 위치만 옮김
+  copyAppearance(p, it, nr) {
+    if (!this.oldDoc || it.props.aidx == null) return false;
+    let pg = null, ans = [];
+    try {
+      pg = this.oldDoc.loadPage(it.page); ans = pg.getAnnotations();
+      const src = ans.filter((a) => { const t = a.getType(); return t !== "Popup" && t !== "Link" && t !== "Widget"; })[it.props.aidx];
+      if (!src) return false;
+      const so = src.getObject(), ap = so.get("AP");
+      if (!ap || ap.isNull()) return false;
+      const t = src.getType();
+      const an = this.create(p, t === "Stamp" ? "Stamp" : "Square");
+      an.setRect(nr);
+      if (it.props.title && has(an, "hasAuthor")) an.setAuthor(it.props.title);
+      if (it.props.content) an.setContents(it.props.content);
+      an.update();
+      const o = an.getObject();
+      o.put("AP", this.doc.graftObject(ap));
+      for (const k of ["CA", "ca", "BM", "Name"]) { const v = so.get(k); if (v && !v.isNull()) o.put(k, this.doc.graftObject(v)); }
+      return true;
+    } catch (e) { it.notes.push("사진 · 스탬프 복사 실패: " + e.message); return false; }
+    finally { freeAll(ans); freeObj(pg); }
+  }
   close() { freeAll(this.made); this.made = []; for (const p of this.pages.values()) freeObj(p); this.pages.clear(); }
 }
 
@@ -908,6 +934,8 @@ function placeGeometric(it, nw, W, reviewNotes) {
         an.setLine(tf(...p.vertices[0], m0), tf(...p.vertices[1], m0)); applyCommon(an, p);
       } else if (TEXT_MARKUP.includes(t)) {
         an = W.create(m0.page, t); an.setQuadPoints([R.toQuad(nr)]); applyCommon(an, p);
+      } else if (W.copyAppearance(m0.page, it, nr)) {
+        an = null; placed++; it.placedRect = nr;
       } else {
         an = W.create(m0.page, "Square"); an.setRect(nr); applyCommon(an, p);
         an.setContents(`[${t}] ` + (p.content || "")); it.notes.push(`${t} 주석은 사각형으로 대체`);
@@ -923,8 +951,9 @@ function placeGeometric(it, nw, W, reviewNotes) {
   return placed;
 }
 
-function writeOutput(mupdf, items, old, nw, doc, reviewNotes) {
+function writeOutput(mupdf, items, old, nw, doc, reviewNotes, oldDoc) {
   const W = new Writer(mupdf, doc);
+  W.oldDoc = oldDoc || null;
   let placed = 0;
   for (const it of items) {
     if (it.kind === "bookmark_group" || it.kind === "bookmark") continue;
@@ -1055,6 +1084,7 @@ function newRect(it, nw) {
 
 const SG = { "✅": "ok", "⚠️": "warn", "❌": "bad" };
 export function buildReport(mupdf, items, old, nw, oldDoc, outDoc, meta) {
+  const op = meta.outPage || ((p) => p);
   const cnt = { "✅": 0, "⚠️": 0, "❌": 0 };
   for (const it of items) if (it.kind !== "bookmark_group") cnt[STATUS_KO[it.status][0]]++;
   const order = items.filter((i) => i.kind !== "bookmark_group").sort((a, b) => ORDER[b.status] - ORDER[a.status] || a.page - b.page || a.uid - b.uid);
@@ -1081,14 +1111,14 @@ export function buildReport(mupdf, items, old, nw, oldDoc, outDoc, meta) {
     if (it.kind === "ink" || it.kind === "positional" || ["changed", "notfound", "split"].includes(it.status)) {
       const a = crop(mupdf, oldDoc, it.page, it.kind === "bookmark" ? firstRect(old, it.anchors[0]) : (it.props.rect || firstRect(old, it.anchors[0])));
       const nr = it.new_page != null ? newRect(it, nw) : null;
-      const b = nr ? crop(mupdf, outDoc, it.new_page, nr) : null;
+      const b = nr ? crop(mupdf, outDoc, op(it.new_page), nr) : null;
       if (a) imgs += `<figure><img src="data:image/png;base64,${a}"><figcaption>구버전</figcaption></figure>`;
       if (b) imgs += `<figure><img src="data:image/png;base64,${b}"><figcaption>신버전</figcaption></figure>`;
     }
     const notes = it.notes.map((n) => `<li>${esc(n)}</li>`).join("");
     return `<tr class="st-${it.status}"><td class="ic"><i class="sg ${SG[icon] || ""}" title="${label}"></i></td><td class="ty">${TYPE_KO[it.atype] || it.atype}</td>
 <td class="pg">${esc(oldLab)}<br><small>p.${it.page >= 0 ? it.page + 1 : "-"}</small></td>
-<td class="pg">${esc(newLab)}<br><small>p.${it.new_page != null ? it.new_page + 1 : "-"}</small></td>
+<td class="pg">${esc(newLab)}<br><small>p.${it.new_page != null ? op(it.new_page) + 1 : "-"}</small></td>
 <td><div class="lbl">${label}</div><div class="txt">${body}</div>${notes ? "<ul>" + notes + "</ul>" : ""}<div class="imgs">${imgs}</div></td></tr>`;
   });
   const css = `:root{--fn:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;color-scheme:light;--bg:#E7EBF1;--card:#FFFFFF;--raised:rgba(17,19,34,.045);--sp:#33415E;--spf:#36486B;--t:#11131F;--t2:#5A5E76;--t3:#646880;--bd:rgba(17,19,34,.07);--ok:#13804F;--okm:rgba(19,128,79,.10);--bad:#D2372C;--badm:rgba(210,55,44,.09);--warn:#A86400;--warnm:rgba(214,138,0,.13)}
@@ -1110,12 +1140,109 @@ td.ty{white-space:nowrap;font-size:13.5px;font-weight:700}@media (max-width:700p
   const skipped = meta.skipped ? `<div class="card"><b>${meta.skipped}</b>회사 배포 표시 (건너뜀)<br><small>${esc((meta.skippedAuthors || []).join(", "))}</small></div>` : "";
   return { counts: cnt, html: `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>필기 이전 리포트</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style>${css}</style></head><body>
 <header><h1>필기 이전 리포트</h1><p>${esc(meta.old || "")} → ${esc(meta.new || "")} · <span>${esc(meta.when || "")}</span></p></header>
-<div class="sum"><div class="card"><b>${total}</b>전체</div><div class="card ok"><b>${cnt["✅"]}</b>그대로 옮김</div><div class="card warn"><b>${cnt["⚠️"]}</b>옮김·확인 필요</div><div class="card bad"><b>${cnt["❌"]}</b>원문 없음</div>${skipped}</div>
+<div class="sum"><div class="card"><b>${total}</b>전체</div><div class="card ok"><b>${cnt["✅"]}</b>그대로 옮김</div><div class="card warn"><b>${cnt["⚠️"]}</b>옮김·확인 필요</div><div class="card bad"><b>${cnt["❌"]}</b>원문 없음</div>${skipped}${meta.added ? `<div class="card"><b>${meta.added}</b>끼워 넣은 쪽 (노트 · 사진)<br><small>앞 쪽 다음에 통째로 옮김</small></div>` : ""}</div>
 <div class="filters"><button data-f="changed,split,notfound" class="on">확인할 것만</button><button data-f="all">전체</button></div>
 <div class="wrap"><table><thead><tr><th></th><th>종류</th><th>구버전</th><th>신버전</th><th>내용</th></tr></thead><tbody>${rows.join("")}</tbody></table></div><script>${js}</script></body></html>` };
 }
 
 // ---------------------------------------------------------------- 실행
+// 사용자가 끼워 넣은 쪽 (GoodNotes 등의 노트 · 사진 쪽): 글꼴이 하나도 없고 글자도 거의 없는 쪽
+function hasFonts(obj, depth = 0) {
+  if (!obj || obj.isNull() || depth > 3) return false;
+  const f = obj.get("Font");
+  let n = 0;
+  if (f && !f.isNull() && f.isDictionary()) f.forEach(() => { n++; });
+  if (n) return true;
+  const xo = obj.get("XObject");
+  let found = false;
+  if (xo && !xo.isNull() && xo.isDictionary()) xo.forEach((x) => {
+    if (found || !x || x.isNull()) return;
+    const st = x.get("Subtype");
+    if (st && st.isName() && st.asName() === "Form" && hasFonts(x.get("Resources"), depth + 1)) found = true;
+  });
+  return found;
+}
+export async function userPages(doc) {
+  const pdf = doc.asPDF ? doc.asPDF() : doc;
+  if (!pdf) return new Set();
+  const out = new Set();
+  const n = doc.countPages();
+  for (let p = 0; p < n; p++) {
+    let res = null;
+    try {
+      let o = pdf.findPage(p), g = 0;
+      while (o && !o.isNull() && g++ < 30) { const r = o.get("Resources"); if (r && !r.isNull()) { res = r; break; } o = o.get("Parent"); }
+    } catch (e) { continue; }
+    if (hasFonts(res)) continue;
+    const page = doc.loadPage(p);
+    const t = tryGet(() => page.toStructuredText().asText(), "") || "";
+    freeObj(page);
+    if (t.replace(/\s/g, "").length < 10) out.add(p);
+    if (p % 200 === 0) await yieldNow();
+  }
+  // 거의 모든 쪽이 그렇다면 매뉴얼이 아님(스캔본 등) — 끼워 넣은 쪽으로 보지 않음
+  return out.size > n * 0.5 ? new Set() : out;
+}
+
+// 쪽을 복사할 때 주석(펜 · 사진 등)도 함께. /P는 새 쪽으로, 팝업 · 부모 연결은 끊음
+function copyAnnots(pdfDoc, gm, to, oldPdf, from) {
+  try {
+    const src = oldPdf.findPage(from), dst = pdfDoc.findPage(to);
+    const arr = src.get("Annots");
+    if (!arr || arr.isNull() || !arr.isArray()) return;
+    const out = pdfDoc.newArray();
+    for (let i = 0; i < arr.length; i++) {
+      const a = arr.get(i);
+      if (!a || a.isNull() || !a.isDictionary()) continue;
+      const st = a.get("Subtype");
+      if (st && st.isName() && st.asName() === "Popup") continue;
+      const d = pdfDoc.newDictionary();
+      a.forEach((v, k) => { if (k !== "P" && k !== "Popup" && k !== "Parent" && k !== "IRT") d.put(k, gm.graftObject(v)); });
+      d.put("P", dst);
+      out.push(pdfDoc.addObject(d));
+    }
+    if (out.length) dst.put("Annots", out);
+  } catch (e) { /* ignore */ }
+}
+
+// 끼워 넣은 쪽을 신버전의 같은 자리(바로 앞 매뉴얼 쪽 다음)에 통째로 복사. 반환: 신버전 쪽 번호 → 결과 쪽 번호
+function insertUserPages(pdfDoc, oldDoc, ups, items, nPagesNew) {
+  if (!ups.size) return { map: (p) => p, list: [] };
+  const oldPdf = oldDoc.asPDF();
+  const sorted = [...ups].sort((a, b) => a - b);
+  const before = (p) => sorted.filter((q) => q < p).length;        // p 앞에 끼워 넣은 쪽 수
+  const ord = (p) => p - before(p);                                  // 매뉴얼 쪽 순번
+  const pairs = items.filter((it) => it.page >= 0 && !ups.has(it.page) && it.new_page != null && it.status !== "notfound")
+    .map((it) => [ord(it.page), it.new_page]);
+  const plan = [];
+  for (const q of sorted) {
+    let m = q - 1; while (m >= 0 && ups.has(m)) m--;                // 바로 앞 매뉴얼 쪽
+    let after;
+    if (m < 0) after = -1;
+    else {
+      const om = ord(m);
+      let best = null;
+      for (const pr of pairs) if (!best || Math.abs(pr[0] - om) < Math.abs(best[0] - om) || (Math.abs(pr[0] - om) === Math.abs(best[0] - om) && pr[0] <= om)) best = pr;
+      after = best ? best[1] + (om - best[0]) : om;
+      after = Math.max(-1, Math.min(nPagesNew - 1, after));
+    }
+    plan.push([after, q]);
+  }
+  // 같은 자리 여러 쪽은 원래 순서대로, 뒤쪽부터 넣어야 번호가 안 밀림
+  const byPos = new Map();
+  for (const [a, q] of plan) { if (!byPos.has(a)) byPos.set(a, []); byPos.get(a).push(q); }
+  const positions = [...byPos.keys()].sort((a, b) => b - a);
+  const gm = pdfDoc.newGraftMap();
+  for (const a of positions) {
+    const qs = byPos.get(a);
+    for (let k = qs.length - 1; k >= 0; k--) { gm.graftPage(a + 1, oldPdf, qs[k]); copyAnnots(pdfDoc, gm, a + 1, oldPdf, qs[k]); }
+  }
+  freeObj(gm);
+  const asc = [...byPos.entries()].sort((x, y) => x[0] - y[0]);
+  const map = (p) => { let add = 0; for (const [a, qs] of asc) if (a < p) add += qs.length; return p + add; };
+  return { map, list: plan.map(([a, q]) => ({ oldPage: q, after: a })) };
+}
+
 async function annotatedPages(doc) {
   const ps = new Set();
   const n = doc.countPages();
@@ -1178,6 +1305,9 @@ export async function carry(mupdf, oldBytes, newBytes, opts = {}, progress = () 
   prep.onPage = (d, t) => progress("new", d, t);
   progress("open", 1, 1, `구버전 ${oldDoc.countPages()}쪽 / 신버전 ${newDoc.countPages()}쪽`);
   const pages = await annotatedPages(oldDoc);
+  progress("open", 1, 1, "끼워 넣은 노트 · 사진 쪽 찾는 중");
+  const ups = opts.userPages === false ? new Set() : await userPages(oldDoc);
+  for (const p of ups) pages.delete(p);
   progress("old", 0, 1, "구버전 필기 주변 글자 읽는 중");
   const oldIdx = await TextIndex.fromPdf(mupdf, oldDoc, { pages, onPage: (d, t) => progress("old", d, t) });
   let items = await extractItems(oldDoc, oldIdx, (d, t) => progress("scan", d, t));
@@ -1185,6 +1315,9 @@ export async function carry(mupdf, oldBytes, newBytes, opts = {}, progress = () 
   if (!opts.keepCompany) for (const a of await authorsIn(newDoc)) skip.add(a);
   const skipped = items.filter((it) => skip.has(it.props.title) && it.kind !== "bookmark" && it.kind !== "bookmark_group");
   items = items.filter((it) => !skipped.includes(it));
+  // 끼워 넣은 쪽의 필기는 쪽째로 옮기니 문장 찾기에서 뺌
+  const onUser = items.filter((it) => ups.has(it.page));
+  items = items.filter((it) => !ups.has(it.page));
   const nAnn = items.filter((i) => i.kind !== "bookmark" && i.kind !== "bookmark_group").length;
   const nBm = items.filter((i) => i.kind === "bookmark").length;
   progress("extract", 1, 1, `필기 ${nAnn}개, 북마크 ${nBm}개` + (skipped.length ? ` (회사 표시 ${skipped.length}개 제외)` : ""));
@@ -1195,7 +1328,8 @@ export async function carry(mupdf, oldBytes, newBytes, opts = {}, progress = () 
   await yieldNow();
   progress("write", 0, 1, "신버전에 필기 쓰는 중");
   const pdfDoc = newDoc.asPDF();
-  const placed = writeOutput(mupdf, items, oldIdx, newIdx, pdfDoc, opts.reviewNotes !== false);
+  const placed = writeOutput(mupdf, items, oldIdx, newIdx, pdfDoc, opts.reviewNotes !== false, oldDoc);
+  const ins = insertUserPages(pdfDoc, oldDoc, ups, items, newDoc.countPages());
   const buf = pdfDoc.saveToBuffer("garbage=compact,compress=yes");
   const pdf = buf.asUint8Array().slice();
   freeObj(buf);
@@ -1206,10 +1340,11 @@ export async function carry(mupdf, oldBytes, newBytes, opts = {}, progress = () 
     report = buildReport(mupdf, items, oldIdx, newIdx, oldDoc, outDoc, {
       old: opts.oldName || "구버전", new: opts.newName || "신버전", when: new Date().toLocaleString("ko-KR"),
       skipped: skipped.length, skippedAuthors: [...new Set(skipped.map((i) => i.props.title))],
+      outPage: ins.map, added: ins.list.length, addedNotes: onUser.length,
     });
     freeObj(outDoc);
   }
-  const summary = { placed, items: items.length, skipped: skipped.length, seconds: (Date.now() - t0) / 1000, counts: report ? report.counts : null };
+  const summary = { placed, addedPages: ins.list.length, items: items.length, skipped: skipped.length, seconds: (Date.now() - t0) / 1000, counts: report ? report.counts : null };
   const json = items.map((it) => ({ uid: it.uid, kind: it.kind, type: it.atype, page: it.page, status: it.status, new_page: it.new_page,
     notes: it.notes, old: it.anchors.map((a) => a.T || ""), new: (it.results || []).map((r) => (r.s != null && r.status !== "notfound" ? newIdx.S.slice(r.s, r.e) : null)) }));
   freeObj(oldDoc); freeObj(newDoc);
