@@ -404,6 +404,31 @@ main:has(.step){padding-bottom:50vh}
 .ln.flw .sp{font-weight:750}
 .top .ib.rpt{color:var(--t3)}
 @media (max-width:400px){.top .ib.rpt{display:none}}
+
+/* 레슨 연습 화면 */
+.lsw{margin:0 0 14px}
+.lbx summary .rf,.lov summary .rf{flex:1;text-align:right;margin:0 10px 0 12px;max-width:none}
+.lbx .facts{margin-bottom:6px}
+.lbh{font-size:14px;font-weight:800;color:var(--t2);margin:10px 0 4px}
+.lbx ol.fl{margin:0 0 10px}
+.lov ul{list-style:none;margin:0 0 8px;padding:0}
+.lov li{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid var(--bd);font-weight:600;line-height:1.45}
+.lov li.pv{display:block}
+.phc{flex:none;font:inherit;font-size:12px;font-weight:800;color:var(--sp);background:var(--raised);border:0;border-radius:8px;padding:3px 8px;cursor:pointer;max-width:42%;text-align:left}
+.phc.x{color:var(--t3);cursor:default}
+.lprep{margin:14px 0 4px;align-items:center}
+.lprep .lb{font-size:13px;font-weight:800;color:var(--t2);margin-right:2px}
+.ltr{background:var(--card);border-radius:var(--r);padding:10px 16px 6px;margin:0 0 12px;box-shadow:inset 4px 0 0 var(--sp)}
+.ltt{display:block;font-size:13px;font-weight:800;color:var(--sp);margin:2px 0 2px}
+.ltr ul{list-style:none;margin:0;padding:0}
+.ltr li{padding:8px 0;border-top:1px solid var(--bd)}
+.ltr li:first-child{border-top:0}
+.ltr .lti{display:block;font-weight:700;font-size:15px;line-height:1.5}
+.ltr .lti .rf{display:inline;margin-left:8px;max-width:none;text-align:left}
+.ltr .go{margin-top:4px}
+.ltr details.more2{background:none;padding:0;margin:2px 0 4px}
+.ltr ul+details.lfg{border-top:1px solid var(--bd)}
+.lx{margin-top:26px}
 </style>
 <script src="../report.js"></script>
 </head>
@@ -651,7 +676,7 @@ const ICO = {left:'M15 18l-6-6 6-6',play:'M7 5l12 7-12 7z',right:'M9 6l6 6-6 6',
   sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',moon:'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z'};
 const I = (n,c='') => `<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[n]}"/></svg>`;
 const EXTNAME = {DLV:'Delivery',APR:'Apron',GND:'지상',TWR:'Tower',APP:'Approach',ARR:'Arrival',DEP:'Departure',ATC:'관제',PUR:'사무장',GPWS:'GPWS',MX:'정비사',CO:'Company'};
-const TABS = [['map','한눈에','공부'],['flow','CPT · FFS 레슨','공부'],['call','Standard Callout','공부'],
+const TABS = [['map','한눈에','공부'],['les','CPT 레슨 연습','공부'],['flow','CPT · FFS 레슨 개요','공부'],['call','Standard Callout','공부'],
  ['normal','Normal','대본'],['prep','Preflight Flow','대본'],['ga','Go-Around','대본'],['npa','NPA','대본'],['auto','Autoland','대본'],['abn','RTO · Fire · Emergency Descent','대본'],['inf','Engine Failure · Incapacitation','대본'],['esc','Windshear · TCAS · Stall','대본'],['gnd','Aborted Start · X-bleed','대본'],['cpt','CPT 추가 절차','대본'],['ffs','FFS 추가 절차','대본'],
  ['rule','판단 기준','기준'],['lim','Limitations','기준'],['mem','Memory Items','기준'],['ck','Checklist','기준'],
  ['freq','주파수 · 브리핑','참고'],['idx','POM 콜 색인','참고'],['ref','원칙 · 그림','참고']];
@@ -736,13 +761,13 @@ function pomChips(key){
 }
 const LANE = {CAPT:['capt','CAPT'],FO:['fo','F/O'],BOTH:['both','CAPT · F/O'],EXT:['ext','']};
 function renderSheet(id){
-  const sh = SHEETS[id]; let n=0, ph=0, open=false;
-  let h = `${sh.les?`<button class="btn bk" data-back>${I('left','s')}레슨 정보</button>`:''}<h1 class="hd1">${esc(sh.title)}</h1>${sh.les?`<p class="lead">${lesLine(sh)}</p>`:''}<div class="roles"><div class="pills" role="group" aria-label="내 역할"><span class="lb">내 역할</span>${[['FO','F/O'],['CAPT','CAPT']].map(([v,t])=>`<button data-me="${v}" aria-pressed="${S.me===v}">${t}</button>`).join('')}</div>${sh.flow?'':`<div class="pills" role="group" aria-label="PF"><span class="lb">PF</span>${[['FO','F/O'],['CAPT','CAPT']].map(([v,t])=>`<button data-pf="${v}" aria-pressed="${S.pf===v}">${t}</button>`).join('')}</div>`}</div><div class="gsum" id="gsum" hidden></div><div class="scr" id="scr"><div class="lane" aria-hidden="true"><span></span><span>CAPT</span><span>F/O</span></div>`;
+  const sh = SHEETS[id]; let n=0, ph=0, open=false; const L = sh.les ? lesPlan(id) : null;
+  let h = `${sh.les?lesHead(id,L):`<h1 class="hd1">${esc(sh.title)}</h1>`}<div class="roles"><div class="pills" role="group" aria-label="내 역할"><span class="lb">내 역할</span>${[['FO','F/O'],['CAPT','CAPT']].map(([v,t])=>`<button data-me="${v}" aria-pressed="${S.me===v}">${t}</button>`).join('')}</div>${sh.flow?'':`<div class="pills" role="group" aria-label="PF"><span class="lb">PF</span>${[['FO','F/O'],['CAPT','CAPT']].map(([v,t])=>`<button data-pf="${v}" aria-pressed="${S.pf===v}">${t}</button>`).join('')}</div>`}</div><div class="gsum" id="gsum" hidden></div><div class="scr" id="scr"><div class="lane" aria-hidden="true"><span></span><span>CAPT</span><span>F/O</span></div>`;
   sh.lines.forEach((l,li)=>{
     if(l[0]==='_') return;
     if(l[0]==='#'){
       if(open) h+='</div></section>'; open=true;
-      h += `<section class="ph" id="ph-${id}-${ph++}"><header><h2>${esc(l[1])}</h2><span class="rf">${esc(l[2]||'')}</span></header><div class="lines">`; return;
+      h += `<section class="ph" id="ph-${id}-${ph}"><header><h2>${esc(l[1])}</h2><span class="rf">${esc(l[2]||'')}</span></header>${L?ltrBox(L,ph):''}<div class="lines">`; ph++; return;
     }
     if(l[0]==='##'){ h += `<h3 class="sub">${esc(l[1])}</h3>`; return; }
     const [w,text,note,flag=''] = l; if(flag.includes('fo') && S.pf!=='FO') return;
@@ -752,6 +777,7 @@ function renderSheet(id){
     h += `<div class="ln ${cls}${gWeak(l)?' wk':''}${sh.flow?' flw':''}" data-p="${p}" data-li="${li}"><span class="no">${n}</span><div class="bb">${tag}${speech(text,sh.flow)}${note?`<span class="nt">${esc(note).replace(/"([^"]+)"/g,'“$1”')}</span>`:''}</div><div class="pg">${pomChips(sh.les?l[4]:id+':'+li)}</div></div>`;
   });
   h += (open?'</div></section>':'') + '</div>';
+  if(L&&L.rest.length) h += `<section class="sec lx"><h2>시간 되면 (Extra training)</h2><div class="ltr"><ul>${L.rest.map(ltrItem).join('')}</ul></div></section>`;
   if(SHEETFIGS[id]) h += `<details class="more2"><summary>${sh.flow?'POM Scan flow 그림':'POM 프로파일 그림'}</summary>${figsHTML(SHEETFIGS[id])}</details>`;
   main.innerHTML = h;
   $('jump').innerHTML = phases(id).map((l,i)=>`<option value="ph-${id}-${i}">${esc(l[1])}</option>`).join('');
@@ -802,6 +828,69 @@ function paintPom(){
 }
 function pomMove(d){ const n=pdAt+d; if(n<0||n>=pdList.length) return; pdAt=n; paintPom(); }
 
+
+/* ---------- 레슨 연습 화면: 레슨 하나만 보고 처음부터 끝까지 ---------- */
+/* 훈련 항목을 레슨 대본의 어느 단계에 붙일지: 연결된 대본 단계 → 설명 열쇠 → 묶음 이름 순서로 찾는다 */
+const KPH = (()=>{ const m={}, put=(ks,rs)=>ks.split(' ').forEach(k=>m[k]=rs);
+  put('geofault seat checklist aor preflight wxrtest oxytest mel apuinop intlfms acdm clrcheck rwyreq lvto toconsid xpdrtest tobrief perf rqfuel gpsfail',[/^PREFLIGHT/]);
+  put('coldwx',[/ANTI-ICE/,/^PREFLIGHT/]); put('pushstart',[/PUSHBACK/]); put('engstart',[/^ENGINE START/]); put('abnstart',[/ABORTED/]); put('xbleed',[/CROSSBLEED/]);
+  put('taxi taxiclr lvptaxi',[/^TAXI/]); put('toconfig',[/BEFORE TAKEOFF/]); put('nobleed unpress',[/UNPRESSURIZED/,/BEFORE TAXI/]);
+  put('toroll flapret nadp1 toremind',[/^TAKEOFF$/,/^TAKEOFF/,/AFTER V1/]); put('nadp2',[/NADP 2/,/^TAKEOFF/]);
+  put('climbvia atcdirect altaware climbchk climbspd',[/^CLIMB/]); put('expedite',[/EXPEDITE/,/^CLIMB/]); put('wxdev',[/WX DEV/,/^CLIMB/]); put('turb',[/TURB/,/^CLIMB/]); put('tcas',[/TCAS/,/^CLIMB/]);
+  put('fmsdir optmax wkld crzchk appprep ldgbrief npaprep visual rnpapp windadd fuelplan',[/CRUISE/]); put('rwychange',[/RWY CHANGE/,/CRUISE/]);
+  put('highenergy vectors descmodes descvia',[/^DESCENT/]); put('speedbrake',[/SPEEDBRAKE/,/^DESCENT/]);
+  put('flapsched stab appcallouts appmode ilsdme autoland',[/^(ILS|RNP|VOR).*APPROACH/,/FAF → MDA/,/^APPROACH/]);
+  put('holding',[/HOLDING/]); put('ga',[/GO-AROUND/]); put('circling',[/CIRCLING/]); put('gearman partialgear',[/GEAR/]); put('flapdis teasym flapmal',[/FLAP DISAGREE/]);
+  put('nnc_air memory',[/NNC/]); put('nnc_elec',[/ELEC/,/NNC/]); put('lowfire',[/APU FIRE/]);
+  put('ldgroll reverse stoprwy',[/LANDING ROLL/]); put('apu afterldg coldafter hiro vdgs',[/AFTER LANDING/,/LANDING ROLL/]); put('shutdown',[/SHUTDOWN/]);
+  return m; })();
+const LPREF = {autofail:[/AUTO FAIL/]};   // 연결된 대본 단계보다 이 단계가 더 맞는 항목
+const GPH = [[/지상/,[/^PREFLIGHT/]],[/이륙/,[/^TAKEOFF/,/AFTER V1/]],[/순항/,[/CRUISE/]],[/강하/,[/CRUISE/,/^DESCENT/]],[/착륙|Circling/,[/LANDING ROLL/]]];
+const LFIG = [['prep',/^PREFLIGHT/],['to',/^TAKEOFF$/],['ils',/^ILS .*APPROACH/],['ga',/GO-AROUND/],['npa',/^IAF → FAF/],['emd',/EMERGENCY DESCENT/]];
+function lesPh(k, g){
+  if(!g||!SHEETS[g[0]]) return -1; if(g[0]===k) return phIdx(k,g[1]);
+  const i=phIdx(g[0],g[1]); if(i<0) return -1;
+  let n=-1, at=-1; SHEETS[g[0]].lines.some((l,j)=>{ if(l[0]==='#'&&++n===i){ at=j; return true; } });
+  const p=SHEETS[k].src?.[g[0]+':'+at]; return p==null?-1:p;
+}
+function lesPlan(id){
+  const sh=SHEETS[id], o=FLOW.find(x=>x.id===sh.les); if(!o||!o.ph) return null;
+  const P=phases(id).map(l=>l[1]), at=P.map(()=>[]), rest=[], all=[];
+  const find = rs => { for(const r of rs||[]){ const i=P.findIndex(x=>r.test(x)); if(i>=0) return i; } return -1; };
+  o.ph.forEach(([grp,items])=>items.forEach(([t,r,g,n])=>{
+    let i=lesPh(id,g); const ext = !!g && i<0;
+    const pf=(n||[]).map(k=>LPREF[k]).find(Boolean); if(pf){ const j=find(pf); if(j>=0) i=j; }
+    for(const key of n||[]){ if(i>=0) break; i=find(KPH[key]); }
+    if(i<0 && !/시간/.test(grp)) i=find((GPH.find(([re])=>re.test(grp))||[])[1]);
+    const it={t,r,g,n,ext,i,grp}; all.push(it); (i>=0?at[i]:rest).push(it);
+  }));
+  const fig=P.map(()=>[]); LFIG.forEach(([f,re])=>{ const i=P.findIndex(x=>re.test(x)); if(i>=0&&FIGS[f]) fig[i].push(f); });
+  return {o, P, at, rest, all, fig};
+}
+const ltrItem = it => `<li><span class="lti">${fmt(it.t)}${it.r?`<span class="rf">${esc(it.r)}</span>`:''}</span>${it.ext?goLink(it.g,'따로 연습'):''}${ntOf(it.n)}</li>`;
+function ltrBox(L, i){
+  const its=L.at[i], fg=L.fig[i]; if(!its.length&&!fg.length) return '';
+  return `<div class="ltr">${its.length?`<b class="ltt">이 단계 훈련 항목</b><ul>${its.map(ltrItem).join('')}</ul>`:''}${fg.length?`<details class="more2 lfg"><summary>POM 그림</summary>${figsHTML(fg)}</details>`:''}</div>`;
+}
+function lesHead(id, L){
+  const sh=SHEETS[id], o=FLOW.find(x=>x.id===sh.les); if(!o) return '';
+  const g=o.g, sib=FLOW.filter(x=>x.g===g);
+  let h = `<nav class="pills x lsw" aria-label="${g} 레슨 고르기"><span class="lb">${g}</span>${sib.flatMap(x=>x.scr.map((k,j)=>`<button data-lsw="${k}" aria-pressed="${k===id}">${esc((x.t.replace(g,'').trim()||x.t)+(x.scr.length>1?' '+'abcd'[j]:''))}</button>`)).join('')}</nav>`;
+  h += `<h1 class="hd1">${esc(sh.title)}</h1><p class="lead"><b>${esc(o.s)}</b><br>${lesLine(sh)}</p>`;
+  const cpt=g==='CPT';
+  const facts = cpt ? [['활주로',o.rwy],['접근',sh.apch],['Spot',o.spot],['MEL',o.mel],['Performance',o.perf],['Weather',(o.wx||[]).join('\n')],['Clearance',o.clr]] : [['MEL',o.mel&&o.mel.replace('MEL ','')]];
+  const fl = cpt ? (o.freq||[]).map(([a,n,f])=>[a==='En route'?n:a+' '+n,f.replace(' (아래 표)','')]) : (sh.fq||[]).map(e=>[e[0],e[1]]);
+  const fx = facts.filter(x=>x[1]);
+  if(fx.length||fl.length) h += `<details class="more2 lbx"><summary>브리핑 카드 <span class="rf">${esc([cpt&&o.rwy?'RWY '+o.rwy:'',cpt&&o.spot?'Spot '+o.spot:'',o.mel?o.mel.split(' ').slice(0,3).join(' '):''].filter(Boolean).join(' · '))}</span></summary>${fx.length?`<dl class="facts">${fx.map(([a,b])=>`<div><dt>${a}</dt><dd style="white-space:pre-line">${esc(b)}</dd></div>`).join('')}</dl>`:''}${fl.length?`<h3 class="lbh">주파수 순서</h3><ol class="fl">${fl.map(([n,f])=>`<li><span class="n">${esc(n)}</span><span class="v${/^\d/.test(f)?'':' t'}">${esc(f)}</span></li>`).join('')}</ol>`:''}</details>`;
+  if(L){
+    const ph = it => it.i>=0 ? `<button class="phc" data-jph="${it.i}">${esc(L.P[it.i].replace(/ —.*| \(.*/,''))}</button>` : `<span class="phc x">시간 되면</span>`;
+    h += `<details class="more2 lov"><summary>오늘 훈련 항목 ${L.all.length}개 <span class="rf">단계 이름을 누르면 그 대본으로</span></summary><ul>${L.all.map(it=>`<li>${ph(it)}<span>${fmt(it.t)}</span></li>`).join('')}</ul></details>`;
+  } else if(o.prof?.length){
+    h += `<details class="more2 lov"><summary>시나리오 항목 ${o.prof.length}개</summary><ul>${o.prof.map(p=>{ const [t,n]=ntItem(p); return `<li class="pv"><span>${esc(t)}</span>${ntOf(n)}</li>`; }).join('')}</ul></details>`;
+  }
+  h += `<div class="lks lprep"><span class="lb">구술 준비</span><button class="go" data-tab="lim" data-sub="">Limitations #${I('right','s')}</button><button class="go" data-tab="mem" data-sub="">Memory items${I('right','s')}</button><button class="go" data-tab="flow" data-sub="">레슨 개요${I('right','s')}</button></div>`;
+  return h;
+}
 /* ---------- 한 줄씩 연습 ---------- */
 let rows=[], pending=false, judged=null, vRes=null, atEnd=false;
 const CKEY = () => S.weak ? '~'+S.tab : S.tab;   // 헷갈린 줄 연습은 위치를 따로 기억
@@ -965,7 +1054,7 @@ function renderFlow(){
     h += sh.from===sh.to||/·/.test(sh.route) ? `<p class="lead">${o.apts.map(a=>a+' '+(APT[a]?.n||'')).join(', ')}</p>` : `<div class="route">${ap(sh.from)}${I('arrow')}${ap(sh.to)}${blank(sh.cs)?'':`<small>${esc(sh.cs)}${blank(sh.fl)?'':' · '+sh.fl}</small>`}</div>`;
     const N=sh.nodes, X=i=>N.length>1?i/(N.length-1)*100:50, Y=n=>n[1]*.94+3, low=[]; N.forEach((n,i)=>low[i]=i>0&&Math.abs(n[1]-N[i-1][1])<9&&!low[i-1]);
     const gs=sheetStats(k);
-    h += `<div class="tools"><button class="btn pri" data-go data-tab="${k}" data-sub="">${I('play','s')}처음부터 끝까지 대본</button>${gs.w?`<button class="btn" data-go data-weakgo data-tab="${k}" data-sub="">헷갈린 ${gs.w}줄만 연습</button>`:''}</div>${gs.d?`<p class="foot">내 콜 ${gs.n}개 중 ${gs.d}개 연습함${gs.w?` · 헷갈림 ${gs.w}개`:''} (${S.me==='FO'?'F/O':'CAPT'} 기준)</p>`:''}
+    h += `<div class="tools"><button class="btn pri" data-go data-tab="${k}" data-sub="">${I('play','s')}레슨 연습 화면 (처음부터 끝까지)</button>${gs.w?`<button class="btn" data-go data-weakgo data-tab="${k}" data-sub="">헷갈린 ${gs.w}줄만 연습</button>`:''}</div>${gs.d?`<p class="foot">내 콜 ${gs.n}개 중 ${gs.d}개 연습함${gs.w?` · 헷갈림 ${gs.w}개`:''} (${S.me==='FO'?'F/O':'CAPT'} 기준)</p>`:''}
     <div class="plot les"><div class="in"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="gd" d="M0 100H100"/><path d="M${N.map((n,i)=>X(i)+' '+(100-Y(n))).join('L')}"/></svg>
     ${N.map((n,i)=>`<button class="nd${low[i]?' lo':''}" data-go data-tab="${k}" data-sub="#${n[2]}" style="left:${X(i)}%;top:${100-Y(n)}%" aria-label="${i+1}. ${esc(n[0])} 대본">${i+1}<span>${esc(n[0])}</span></button>`).join('')}</div></div>
     <section class="sec"><h2>진행 순서</h2><ol class="card st">${N.map(n=>`<li><span><b>${esc(n[0])}</b><span class="rf">${esc(n[3])}</span></span>${goLink([k,'#'+n[2]],'대본')}</li>`).join('')}</ol>
@@ -1350,10 +1439,11 @@ function setBarH(){ document.documentElement.style.setProperty('--barH',(documen
 function barH(){ return parseFloat(document.documentElement.style.getPropertyValue('--barH'))||0; }
 const R = {map:renderMap,flow:renderFlow,call:renderCall,rule:renderRule,lim:renderLim,mem:renderMem,ck:renderCK,freq:renderFreq,idx:renderIdx,ref:renderRef};
 function show(tab, push){
-  if(!TABNAME[tab]) tab='map'; const les=SHEETS[tab]?.les; if(les) S.flow=les;
+  if(tab==='les') tab = SHEETS[S.lastLes]?.les ? S.lastLes : 'c11';
+  if(!TABNAME[tab]) tab='map'; const les=SHEETS[tab]?.les; if(les){ S.flow=les; S.lastLes=tab; }
   if(S.step) stepExit();
   S.tab=tab; save(); main.classList.remove('hidv');
-  document.querySelectorAll('.nav button').forEach(b=>b.dataset.t===(les?'flow':tab)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  document.querySelectorAll('.nav button').forEach(b=>b.dataset.t===(les?(FLOW.find(x=>x.id===les)?.g==='CPT'?'les':'flow'):tab)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   $('tabNow').textContent=TABNAME[tab]; document.title=TABNAME[tab]+' · B737 노말 연습';
   const sc=!!SHEETS[tab]; $('bar').hidden=!sc;
   if(sc) renderSheet(tab); else { fqStrip(); R[tab](); }
@@ -1362,7 +1452,7 @@ function show(tab, push){
 }
 document.querySelectorAll('.nav').forEach(n=>{
   n.innerHTML=TABS.map(([t,l,g],i)=>(i===0||TABS[i-1][2]!==g?`<h3>${g}</h3>`:'')+`<button data-t="${t}">${l}</button>`).join('')+'<h3>기타</h3><button data-rep>문제 신고</button>';
-  n.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; if($('navDlg').open) closeD($('navDlg')); if('rep' in b.dataset){ if(window.BMBReport) BMBReport.open(); return; } if(b.dataset.t!==S.tab) show(b.dataset.t,true); else scrollTo(0,0); };
+  n.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; if($('navDlg').open) closeD($('navDlg')); if('rep' in b.dataset){ if(window.BMBReport) BMBReport.open(); return; } if(b.dataset.t!==S.tab&&!(b.dataset.t==='les'&&SHEETS[S.tab]?.les)) show(b.dataset.t,true); else scrollTo(0,0); };
 });
 $('tabBtn').onclick=()=>openD($('navDlg')); $('navX').onclick=()=>closeD($('navDlg'));
 addEventListener('popstate',()=>{ const t=location.hash.slice(1)||'map'; if(TABNAME[t]&&t!==S.tab) show(t); });
@@ -1420,6 +1510,8 @@ main.addEventListener('click',e=>{
   else if((b=q('button[data-me]'))) setMe(b.dataset.me);
   else if((b=q('button[data-pf]'))){ setPf(b.dataset.pf); main.querySelector(`[data-pf=${S.pf}]`).focus({preventScroll:true}); }
   else if((b=q('[data-back]'))) show('flow',true);
+  else if((b=q('[data-lsw]'))){ if(b.dataset.lsw!==S.tab){ show(b.dataset.lsw,true); const a=main.querySelector('.lsw [aria-pressed=true]'); if(a) a.focus({preventScroll:true}); } }
+  else if((b=q('[data-jph]'))){ const el=$(`ph-${S.tab}-${b.dataset.jph}`); if(el){ if(S.step) stepExit(); scrollTo(0, el.getBoundingClientRect().top+scrollY-barH()-14); } }
   else if((b=q('[data-to]'))){ e.preventDefault(); $(b.dataset.to).scrollIntoView(); }
   else if((b=q('.hid .sp')||q('.hidv .hv'))) b.classList.toggle('rev');
   else if((b=q('.fg img'))){ const i=$('lb').querySelector('img'); i.src=b.src; i.alt=b.alt; openD($('lb')); }
