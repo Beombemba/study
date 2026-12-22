@@ -659,8 +659,60 @@ a.pdf small{font-size:12px;font-weight:600;color:var(--t3)}
   .scr.sheet .ln .mm:empty{display:none}
   .scr.sheet .pg{display:none}
   .scr.sheet .ph>header,.scr.sheet .sub{padding-left:12px}
-  .ln .mm{grid-column:1!important}
+  .scr:not(.sheet) .ln .mm{grid-column:1!important}
 }
+
+/* ===== 역할 색 (통합 엑셀 머리줄처럼: CAPT 빨강 · F/O 노랑 · ATC 회색 · 단계 청록) ===== */
+:root,[data-theme=day]{--ca:#B42530;--caT:rgba(214,48,56,.075);--caH:rgba(214,48,56,.15);--fo:#875200;--foT:rgba(245,166,35,.13);--foH:rgba(245,166,35,.30);--sec:#0B6670;--secT:rgba(0,166,182,.13);--okT:rgba(19,128,79,.11);--dif:#6E45B8;--difT:rgba(122,79,192,.10);--exT:rgba(17,19,34,.045)}
+[data-theme=night]{--ca:#FF9C9C;--caT:rgba(255,110,110,.09);--caH:rgba(255,110,110,.19);--fo:#F4C25A;--foT:rgba(244,194,90,.09);--foH:rgba(244,194,90,.19);--sec:#6FD8E2;--secT:rgba(111,216,226,.11);--okT:rgba(63,203,138,.14);--dif:#BFA6F2;--difT:rgba(191,166,242,.12);--exT:rgba(255,255,255,.05)}
+/* 대사 색: 누가 말하는지가 색으로 바로 보이게 */
+.ln.capt .sp{color:var(--ca)}
+.ln.fo .sp{color:var(--fo)}
+.ln.capt .wh,.ln.capt .wp{color:var(--ca)}
+.ln.fo .wh,.ln.fo .wp{color:var(--fo)}
+[data-me=CAPT] .ln.capt .sp,[data-me=CAPT] .ln.capt .wh{color:var(--ca)}
+[data-me=CAPT] .ln.fo .sp{color:var(--fo)}[data-me=CAPT] .ln.fo .wh{color:var(--fo)}
+/* 말풍선 보기 */
+.ln.capt .bb,[data-me=CAPT] .ln.capt .bb,[data-me=FO] .ln.capt .bb{background:var(--caT)}
+.ln.fo .bb,[data-me=CAPT] .ln.fo .bb,[data-me=FO] .ln.fo .bb{background:var(--foT)}
+[data-me=CAPT] .ln.capt .bb,[data-me=FO] .ln.fo .bb{font-weight:600}
+.ln.both .bb{background:linear-gradient(90deg,var(--caT),var(--foT))}
+.lane span:nth-child(2),[data-me=CAPT] .lane span:nth-child(2){color:var(--ca)}
+.lane span:nth-child(3),[data-me=CAPT] .lane span:nth-child(3){color:var(--fo)}
+/* 표 머리줄: 엑셀처럼 칸을 채움 */
+.scr.sheet>.shd .h2{color:var(--ca);background:var(--caT)}
+.scr.sheet>.shd .h3{background:var(--exT)}
+.scr.sheet>.shd .h4{color:var(--fo);background:var(--foT)}
+[data-me=CAPT] .shd .h2{background:var(--caH)}
+[data-me=FO] .shd .h4{background:var(--foH)}
+/* 내 역할 열만 옅게 칠함 */
+.scr.sheet .c2,.scr.sheet .c4{background:none}
+[data-me=CAPT] .scr.sheet .c2{background:var(--caT)}
+[data-me=FO] .scr.sheet .c4{background:var(--foT)}
+.scr.sheet .c3{background:var(--exT)}
+[data-me] .scr.sheet .ln.both .bb{background:linear-gradient(90deg,var(--caT),var(--foT)),var(--card)!important}
+.scr.sheet .ln.ext .wh{color:var(--t3)}
+/* 단계 줄 = 청록 띠 */
+.scr.sheet .ph>header{background:var(--secT)}
+.scr.sheet .ph>header h2{color:var(--sec)}
+.scr.sheet .ph>header .rf{color:var(--sec);opacity:.85}
+.ph>header h2{color:var(--sec)}
+/* 메모 배지: POM 확인 = 초록 · 실무 = 회색 · 다름 = 보라 */
+.tp.pom .tg{background:var(--okT);color:var(--ok)}
+.tp.diff{color:var(--t3)}
+.tp.diff .tg{background:var(--difT);color:var(--dif)}
+/* 레슨 한눈에 표 */
+.gc[data-who=CAPT] .sp,main[data-me=CAPT] .gc[data-who=CAPT],main[data-me=CAPT] .gc[data-who=CAPT] .act{color:var(--ca)}
+.gc[data-who=FO] .sp,main[data-me=FO] .gc[data-who=FO],main[data-me=FO] .gc[data-who=FO] .act{color:var(--fo)}
+.gh [data-who=CAPT],main[data-me=CAPT] .gh [data-who=CAPT]{color:var(--ca)}
+.gh [data-who=FO],main[data-me=FO] .gh [data-who=FO]{color:var(--fo)}
+/* 가리기 버튼 */
+.hme{min-height:40px;font-size:14px}
+.hme[aria-pressed=true]{background:var(--spf);color:#fff}
+@media (max-width:760px){[data-me=CAPT] .scr.sheet .c2,[data-me=FO] .scr.sheet .c4{background:none}.scr.sheet .ln.capt .bb{background:var(--caT)!important}.scr.sheet .ln.fo .bb{background:var(--foT)!important}}
+/* 역할 버튼도 같은 색 */
+.pills button[data-me=CAPT][aria-pressed=true],.pills button[data-pf=CAPT][aria-pressed=true]{background:#C3313B;color:#fff}
+.pills button[data-me=FO][aria-pressed=true],.pills button[data-pf=FO][aria-pressed=true]{background:#F2B33D;color:#3A2600}
 
 </style>
 <script src="../report.js"></script>
@@ -921,7 +973,7 @@ const SHEETFIGS = {prep:['prep'],normal:['to','ils'],ga:['ga'],npa:['npa'],abn:[
 
 const S = {tab:'map', hide:'none', me:'FO', pf:'FO', c:true, n:true, p:true, t:true, sv:'sheet', step:false, cur:{}, prof:'to'};
 try{ Object.assign(S, JSON.parse(localStorage.getItem('b737script')||'{}')); }catch(e){}
-if(S.hide!=='none') S.me = S.hide; S.step = false; S.weak = false; S.voice = false; if(!S.cur) S.cur = {};
+if(S.hide!=='none') S.me = S.hide; S.hide = 'none'; S.gcover = false; S.step = false; S.weak = false; S.voice = false; if(!S.cur) S.cur = {};
 const save = () => { try{ localStorage.setItem('b737script', JSON.stringify(S)); }catch(e){} };
 
 /* Squawk: 열 때마다 새로 (비상 코드는 그대로) */
@@ -999,7 +1051,7 @@ function pomChips(key){
 const LANE = {CAPT:['capt','CAPT'],FO:['fo','F/O'],BOTH:['both','CAPT · F/O'],EXT:['ext','']};
 function renderSheet(id){
   const sh = SHEETS[id]; let n=0, ph=0, open=false; const L = sh.les ? lesPlan(id) : null;
-  let h = `${sh.les?lesHead(id,L):`<h1 class="hd1">${esc(sh.title)}</h1>`}<div class="roles"><div class="pills" role="group" aria-label="내 역할"><span class="lb">내 역할</span>${[['FO','F/O'],['CAPT','CAPT']].map(([v,t])=>`<button data-me="${v}" aria-pressed="${S.me===v}">${t}</button>`).join('')}</div>${sh.flow?'':`<div class="pills" role="group" aria-label="PF"><span class="lb">PF</span>${[['FO','F/O'],['CAPT','CAPT']].map(([v,t])=>`<button data-pf="${v}" aria-pressed="${S.pf===v}">${t}</button>`).join('')}</div>`}<div class="seg svw" role="group" aria-label="대본 보기 방식"><button data-sv="sheet" aria-pressed="${S.sv!=='bub'}">표</button><button data-sv="bub" aria-pressed="${S.sv==='bub'}">말풍선</button></div></div>${sh.les?`<div class="lvw"><div class="seg" role="group" aria-label="보기"><button data-lv="gl" aria-pressed="${S.lview!=='scr'}">한눈에</button><button data-lv="scr" aria-pressed="${S.lview==='scr'}">대본 · 한 줄씩</button></div><button class="gcv" data-gcv aria-pressed="${!!S.gcover}">내 쪽 가리기</button></div>${glHTML(id,L)}`:''}<div class="gsum" id="gsum" hidden></div>${sh.les?'':wbkHTML(id)}<div class="scr${S.sv==='bub'?'':' sheet'}" id="scr"><div class="lane" aria-hidden="true"><span></span><span>CAPT</span><span>F/O</span></div><div class="shd" aria-hidden="true"><span></span><span class="h2">CAPT</span><span class="h3">ATC · 객실 · 지상</span><span class="h4">F/O</span><span class="h5">메모</span><span class="h6">POM</span></div>`;
+  let h = `${sh.les?lesHead(id,L):`<h1 class="hd1">${esc(sh.title)}</h1>`}<div class="roles"><div class="pills" role="group" aria-label="내 역할"><span class="lb">내 역할</span>${[['FO','F/O'],['CAPT','CAPT']].map(([v,t])=>`<button data-me="${v}" aria-pressed="${S.me===v}">${t}</button>`).join('')}</div>${sh.flow?'':`<div class="pills" role="group" aria-label="PF"><span class="lb">PF</span>${[['FO','F/O'],['CAPT','CAPT']].map(([v,t])=>`<button data-pf="${v}" aria-pressed="${S.pf===v}">${t}</button>`).join('')}</div>`}<button class="btn hme" data-hideme aria-pressed="${S.hide!=='none'}">내 대사 가리기</button><div class="seg svw" role="group" aria-label="대본 보기 방식"><button data-sv="sheet" aria-pressed="${S.sv!=='bub'}">표</button><button data-sv="bub" aria-pressed="${S.sv==='bub'}">말풍선</button></div></div>${sh.les?`<div class="lvw"><div class="seg" role="group" aria-label="보기"><button data-lv="gl" aria-pressed="${S.lview!=='scr'}">한눈에</button><button data-lv="scr" aria-pressed="${S.lview==='scr'}">대본 · 한 줄씩</button></div><button class="gcv" data-gcv aria-pressed="${!!S.gcover}">내 쪽 가리기</button></div>${glHTML(id,L)}`:''}<div class="gsum" id="gsum" hidden></div>${sh.les?'':wbkHTML(id)}<div class="scr${S.sv==='bub'?'':' sheet'}" id="scr"><div class="lane" aria-hidden="true"><span></span><span>CAPT</span><span>F/O</span></div><div class="shd" aria-hidden="true"><span></span><span class="h2">CAPT</span><span class="h3">ATC · 객실 · 지상</span><span class="h4">F/O</span><span class="h5">메모</span><span class="h6">POM</span></div>`;
   sh.lines.forEach((l,li)=>{
     if(l[0]==='_') return;
     if(l[0]==='#'){
@@ -1024,7 +1076,7 @@ function renderSheet(id){
 }
 function applyView(){
   const t = $('scr'); if(!t) return; main.dataset.me = S.me; $('hideWho').value = S.hide;
-  main.querySelectorAll('[data-me]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.me===S.me));
+  main.querySelectorAll('[data-me]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.me===S.me)); main.querySelectorAll('[data-hideme]').forEach(b=>b.setAttribute('aria-pressed',S.hide!=='none'));
   t.classList.toggle('no-c',!S.c); t.classList.toggle('no-t',S.t===false); t.classList.toggle('no-n',!S.n); t.classList.toggle('no-p',!S.p);
   t.querySelectorAll('.ln').forEach(r=>{
     const p=r.dataset.p, on = S.hide!=='none' && (p===S.hide || p==='BOTH'); r.classList.toggle('hid',on);
@@ -1994,6 +2046,7 @@ main.addEventListener('click',e=>{
   else if((b=q('.pc[data-k]'))) openPom(b.dataset.k,+b.dataset.q);
   else if((b=q('.go,[data-go]'))){ goScript(b.dataset.tab,b.dataset.sub); if('weakgo' in b.dataset) stepStart(true); }
   else if((b=q('button[data-sv]'))) setSv(b.dataset.sv);
+  else if((b=q('[data-hideme]'))){ $('hideWho').value = S.hide==='none' ? S.me : 'none'; $('hideWho').onchange({target:$('hideWho')}); }
   else if((b=q('[data-wb]'))){ if(b.dataset.wb!==S.tab) show(b.dataset.wb,true); }
   else if((b=q('button[data-me]'))) setMe(b.dataset.me);
   else if((b=q('button[data-pf]'))){ setPf(b.dataset.pf); main.querySelector(`[data-pf=${S.pf}]`).focus({preventScroll:true}); }

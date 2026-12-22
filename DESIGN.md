@@ -350,3 +350,11 @@ A 16px-radius card with a 28px circular number disc on the raised tint. Hover dr
 - **Don't** add a second typeface, uppercase letterspaced labels, or proportional numerals.
 - **Don't** put large bright fields on screen at night; the night ground is always the deep tinted dark.
 - **Don't** bring back manual costume devices: binder chrome, printed-manual CAUTION/WARNING plates, or hairline-only ruling.
+
+## Exception: role colours on the normal-procedure page (normal/)
+
+The owner asked for this page to read like the team's integrated Excel workbook, so it breaks the One Space Rule for roles only:
+- CAPT = red (`--ca`), F/O = amber (`--fo`), ATC · cabin · ground = neutral grey (`--exT`), phase rows = teal band (`--sec`/`--secT`).
+- Memo badges: manual-confirmed = green (`--ok`), practice tip = grey, differs from manual = violet (`--dif`).
+- The space blue stays for controls, navigation and focus. Each role colour has a day and a night value.
+- Hiding lines is always opt-in ("내 대사 가리기"); the page opens with everything visible.
