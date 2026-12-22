@@ -97,6 +97,7 @@ button{font:inherit;color:inherit}
     <p>회사 교안 서른두 과목을 처음 보는 사람 기준으로 풀어 쓰고, B737-800 FCOM R.29와 다른 곳은 FCOM대로 고치고, 회사 POM Rev.30-1의 절차·콜아웃·리밋까지 보탠 정리본이에요. 과목을 고르면 장별 탭으로 넘겨 볼 수 있어요.</p>
   </section>
   <section class="today" id="today" hidden></section>
+  <section class="tnn" id="tnn" hidden></section>
   <div id="cards"></div>
   <div class="legend">
     <h3>표시 읽는 법</h3>
@@ -233,6 +234,14 @@ td:first-child{font-weight:600}
 .intoc button{background:var(--accs);color:var(--acci);border:0;border-radius:999px;padding:5px 11px;font-size:13px;line-height:1.3;cursor:pointer;text-align:left}
 article h3{scroll-margin-top:calc(var(--dh,56px) + 16px)}
 @media(max-width:860px){article h3{scroll-margin-top:calc(var(--dh,56px) + 70px)}}
+.tnn{background:var(--panel);border:1px solid var(--line);border-left:5px solid #ff9f1c;border-radius:12px;padding:14px 16px;margin:10px 0 6px}
+.tnn h2{margin:0;font-size:13px;color:light-dark(#b35c00,#ffb547);font-weight:700;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.tnn h2 small{color:var(--mute);font-weight:500}
+.tnn .nm{font-size:clamp(19px,4.6vw,24px);font-weight:700;line-height:1.25;margin:6px 0 4px;letter-spacing:.01em}
+.tnn .alt{font-size:13px;color:var(--mute);margin:0}
+.tnn .go{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tnn .go button{background:light-dark(#fff4e5,#3a2408);border:1px solid light-dark(#f4c27a,#7a4a10);color:light-dark(#8a4a00,#ffcc80);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;min-height:34px}
+.tnn .tip{font-size:13px;color:var(--mute);margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line)}
 </style>
 <main id="search" class="wrap" hidden><div class="res" id="res"></div></main>
 <div class="wrap load" id="load">불러오는 중…</div>
@@ -278,6 +287,7 @@ function ckbar(k,i){
   bs.forEach(b=>b.addEventListener('change',up));up();
   $('#art').querySelector('.task-list').before(bar);
 }
+const TNN=[["ABORTED ENGINE START", ["eng-7"], "", "IRS FAULT", ["qa-7"], ""], ["EEC ALTERNATE MODE", ["eng-2"], "", "FUEL LEAK ENGINE", ["fuel-13"], ""], ["ENGINE FAILURE/SHUTDOWN", ["qa-1"], "", "FUEL QUANTITY INDICATION INOP / FUEL TEMP LOW", ["fuel-6"], ""], ["ENGINE FIRE, SEVERE DAMAGE OR SEPARATION", ["qa-2", "fire-3"], "", "FUEL PUMP LOW PRESSURE / IMBAL", ["fuel-3", "fuel-11"], ""], ["ENGINE LIMIT/SURGE/STALL", ["qa-3"], "", "LOSS OF SYSTEM A", ["hyd-2"], ""], ["ENGINE HIGH OIL TEMPERATURE · ENGINE LOW OIL PRESSURE", ["eng-5", "eng-6"], "", "LOSS OF SYSTEM B", ["hyd-2"], ""], ["ENGINE OVERHEAT", ["fire-2", "fire-3"], "", "MANUAL REVERSION", ["hyd-3"], ""], ["ENGINE TAILPIPE FIRE", ["fire-4"], "", "ANTISKID INOPERATIVE", ["qb-3"], ""], ["HIGH ENGINE VIBRATION", ["eng-5"], "", "AUTO BRAKE DISARM", ["qb-4"], ""], ["ENGINE IN-FLIGHT START", ["qa-4"], "", "LANDING GEAR LEVER WILL NOT MOVE UP AFTER TAKEOFF", ["qb-9"], ""], ["LOSS OF THRUST ON BOTH ENGINES", ["qa-5"], "", "MANUAL GEAR EXTENSION", ["qb-10"], ""], ["ONE ENGINE INOPERATIVE LANDING", [], "One Engine Inoperative", "PARTIAL OR ALL GEAR UP LANDING", ["qb-11"], ""], ["REVERSER · REVERSER UNLOCKED (IN FLIGHT)", ["eng-8"], "", "AUTO FAIL / UNSCHEDULED PRESSURIZATION CHANGE", ["air-7"], ""], ["SMOKE, FIRE OR FUMES", ["qc-9", "qc-10"], "", "CABIN ALTITUDE WARNING OR RAPID DEPRESSURIZATION", ["air-7"], "cabin altitude"], ["APU DET INOP / APU FIRE", ["fire-5"], "", "DITCHING", [], "ditching"], ["CARGO FIRE", ["fire-6"], "", "EMERGENCY DESCENT", [], "emergency descent"], ["SMOKE OR FUMES REMOVAL", ["qc-11"], "", "FMC FAIL", ["qa-10"], ""], ["WHEEL WELL FIRE", ["qb-12", "fire-7"], "", "VOLCANIC ASH", [], "volcanic"], ["ALL FLAPS UP LANDING", ["fc-7"], "", "TAIL STRIKE", ["up-1"], ""], ["JAMMED OR RESTRICTED FLIGHT CONTROLS", ["fc-8"], "", "WINDOW DAMAGE", ["qa-6"], ""], ["FLIGHT CONTROL LOW PRESSURE", ["hyd-2"], "", "BLEED TRIP OFF", ["air-1", "air-2"], ""], ["LEADING EDGE FLAPS TRANSIT", ["fc-7"], "", "EQUIPMENT COOLING OFF", ["air-6"], ""], ["RUNAWAY STABILIZER", ["fc-3"], "", "PACK", ["qc-8", "air-4"], ""], ["SPEED BRAKE DO NOT ARM · STABILIZER OUT OF TRIM", ["fc-6", "fc-3"], "", "WING-BODY OVERHEAT", ["air-3"], ""], ["TRAILING EDGE FLAP ASYMMETRY", ["fc-7"], "", "ZONE TEMP", ["air-5"], ""], ["TRAILING EDGE FLAP DISAGREE", ["fc-7"], "", "ENGINE COWL ANTI-ICE · COWL VALVE OPEN · TAI INDICATION", ["ai-6"], ""], ["TRAILING EDGE FLAPS UP LANDING", ["fc-7"], "", "WING ANTI-ICE VALVE OPEN", ["ai-7"], ""], ["EVACUATION", [], "evacuation", "LOSS OF BOTH ENGINE DRIVEN GENERATORS", ["el-1", "el-3"], ""], ["AIRSPEED UNRELIABLE", ["fi-3"], "", "SOURCE OFF", ["el-1"], ""], ["DISPLAY FAILURE · DISPLAY SOURCE", ["fi-9"], "", "TR UNIT · TRANSFER BUS OFF", ["el-1", "el-2"], ""], ["ADS-B OUT FAILURE", ["qa-9"], "", "OVERWING DOOR", ["ag-8"], ""]];
 const kst=()=>{const d=new Date(Date.now()+9*36e5);return{d:d.toISOString().slice(0,10),t:d.toISOString().slice(11,16)}};
 const WD='일월화수목금토';
 function plan(){
@@ -304,8 +314,17 @@ function tabs(cur){
   $('#tabs').innerHTML=D.map(s=>`<button class="tab${HL[s.k]?' hl':''}" role="tab" data-go="${s.k}" aria-selected="${s.k===cur}"${HL[s.k]?' title="오늘 수업"':''}>${esc(s.n)}</button>`).join('');
   const a=$('#tabs [aria-selected=true]');if(a)a.scrollIntoView({block:'nearest',inline:'center'});
 }
+function tnn(){
+  const el=$('#tnn'),n=kst(),y=+n.d.slice(0,4),mo=+n.d.slice(5,7),dd=+n.d.slice(8),r=TNN[dd-1];if(!r){el.hidden=true;return}
+  const ev=mo%2===0,[o,lo,so,e,le,se]=r,nm=ev?e:o,ls=ev?le:lo,sq=ev?se:so,other=ev?o:e;
+  const t2=new Date(Date.UTC(y,mo-1,dd+1)),m2=t2.getUTCMonth()+1,d2=t2.getUTCDate(),r2=TNN[d2-1],nx=r2?(m2%2===0?r2[3]:r2[0]):'';
+  const title=k=>{const[a,b]=k.split(/-(?=\d+$)/),s=D.find(x=>x.k===a);return s&&s.c[+b]?s.n+' · '+s.c[+b].s:k};
+  const bt=ls.map(k=>`<button data-go="${k}">${esc(title(k))}</button>`).join('')+(sq?`<button data-q="${esc(sq)}">사이트에서 "${esc(sq)}" 찾기</button>`:'');
+  el.innerHTML=`<h2>Today's Non-normal<small>${mo}/${dd} · ${ev?'짝수':'홀수'} 달 · POM 5.3.10</small></h2><p class="nm">${esc(nm)}</p><p class="alt">${ev?'홀수':'짝수'} 달이었다면 ${esc(other)}</p>${bt?`<div class="go">${bt}</div>`:'<p class="alt">사이트에 따로 정리된 장은 없어요. QRH에서 바로 확인해요.</p>'}<p class="tip">브리핑 때 짚어 볼 것(예): 어떻게 알아채나 → memory items 유무 → 누가 무엇을 → QRH 핵심 단계 → 착륙·회항 판단${nx?` · 내일은 ${esc(nx)}`:''}</p>`;
+  el.hidden=false;
+}
 function home(){
-  plan();tabs('');show('home');today();
+  plan();tabs('');show('home');today();tnn();
   delete document.documentElement.dataset.g;
   const card=s=>`<button class="card${HL[s.k]?' hl':''}" data-g="${GOF[s.k]||'sys'}" data-go="${s.k}">${HL[s.k]?`<span class="when">● ${HL[s.k]==='종일'?'수업 있음':HL[s.k]+' 수업'}</span>`:''}<div class="fma"><span>${s.k.toUpperCase()}</span><span>${s.c.length}장</span><span>FCOM</span></div><h2>${esc(s.n)}</h2><p>${esc(s.d)}</p><small>${esc(s.c.slice(1,4).map(c=>c.s).join(' · '))} …</small></button>`;
   const used=new Set(),html=GROUPS.map(([t,sub,ks])=>{const ss=ks.map(k=>D.find(s=>s.k===k)).filter(Boolean);ss.forEach(s=>used.add(s.k));return ss.length?`<h2 class="grp" data-g="${GOF[ks[0]]}">${esc(t)}<small>${esc(sub)}</small></h2><div class="cards">${ss.map(card).join('')}</div>`:''}).join('');
@@ -348,6 +367,7 @@ function route(){
   chapter(m[1],m[2]!=null?+m[2]:(store.get('last-'+m[1])||0));
 }
 document.addEventListener('click',e=>{
+  const q=e.target.closest('[data-q]');if(q){$('#q').value=q.dataset.q;search(q.dataset.q);scrollTo(0,0);return}
   const b=e.target.closest('[data-go]');if(!b||b.disabled)return;
   const g=b.dataset.go;$('#q').value='';
   if(location.hash==='#'+g)route();else location.hash=g;
