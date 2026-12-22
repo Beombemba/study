@@ -470,6 +470,19 @@ main[data-lv=gl] .fdx{display:none}
 .gfd .gtd>summary::before,.fdx .gtd>summary::before{content:'▸ '}
 .fdx{padding-bottom:10px}
 
+/* Memory item 색 */
+.mif{color:var(--sec);font-weight:700}
+.mval{color:var(--sp)}
+.mnx{color:var(--ok);font-weight:700}
+.mnote{color:var(--t2);font-size:14px}
+.mcf{display:inline-block;font-size:11.5px;font-weight:800;color:var(--dif);border:1.5px solid currentColor;border-radius:6px;padding:0 5px;line-height:1.5;vertical-align:1px}
+.mwho{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:var(--fo);border-radius:6px;padding:0 5px;line-height:1.55;margin-right:3px;vertical-align:1px}
+.mleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin:-2px 0 12px}
+.mleg .cau{display:inline;margin:0;font-size:13.5px;font-weight:700;color:var(--bad)}
+.hidv .hv .mwho{background:transparent;color:transparent}
+.mleg{margin:10px 0 14px}
+.mleg .mval{font-weight:800}
+
 /* 레슨 한눈에 */
 .lvw{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0 4px}
 .seg{display:inline-flex;background:var(--raised);border-radius:12px;padding:3px}
@@ -1768,13 +1781,22 @@ function renderCK(){
   bindHide('ckHide');
 }
 function renderMem(){
+  /* 색은 뜻이 있는 곳에만: 조건(If) · 조치 값 · 다음 체크리스트 · 주의 · 누가 */
+  const who = t => esc(t).replace(/\b(PF|PM|CAPT)(?=:)/g,'<span class="mwho">$1</span>');
+  const val = b => { const m=b.match(/^Confirm … (.*)$/); return (m?'<span class="mcf">Confirm</span> ':'')+`<span class="hv act2 mval">${who(m?m[1]:b)}</span>`; };
   const line = (l,first) => {
-    if(l.startsWith('>>')) return `<span class="sub2 act2">→ ${esc(l.slice(2))}</span>`;
+    if(l.startsWith('>>')) return `<span class="sub2 mnx">→ ${esc(l.slice(2))}</span>`;
     if(l.startsWith('!')) return `<span class="cau">${esc(l.slice(1))}</span>`;
-    const [a,b]=l.split('|'), t = b!==undefined ? `${esc(a)} … <span class="hv act2">${esc(b)}</span>` : esc(a);
+    let [a,b]=l.split('|'); let pre='';
+    const c=a.match(/^((?:If|When) [^—]*?) — (.*)$/); if(c){ pre=`<span class="mif">${esc(c[1])}</span> `; a=c[2]; }
+    if(b===undefined){
+      if(/^(If|When) /.test(a)||/:$/.test(a)) return `<span class="${first?'':'sub2 '}mif">${esc(a)}</span>`;
+      return `<span class="${first?'':'sub2 '}mnote">${esc(a)}</span>`;
+    }
+    const t = `${pre}${esc(a)} … ${val(b)}`;
     return first?t:`<span class="sub2">${t}</span>`;
   };
-  main.innerHTML = `<h1 class="hd1">Memory Items</h1><p class="lead">QRH 기준. PF가 체크리스트 이름과 함께 지시하고, PM은 조치 전에 소리 내어 말해요 (POM 8.1.2.1).</p><div class="tools">${hideBtn('miHide','조치')}</div>
+  main.innerHTML = `<h1 class="hd1">Memory Items</h1><p class="lead">QRH 기준. PF가 체크리스트 이름과 함께 지시하고, PM은 조치 전에 소리 내어 말해요 (POM 8.1.2.1).</p><p class="mleg"><span class="mif">If 조건</span><span class="mval">조치</span><span class="mnx">→ 다음 체크리스트</span><span class="mcf">Confirm</span><span class="cau">주의</span></p><div class="tools">${hideBtn('miHide','조치')}</div>
   <div class="lists">${MI.map(([t,c,st])=>`<section class="lc"><h3>${esc(t)}</h3><p class="cond">${esc(c)}</p><ol>${st.map(s=>`<li>${s.map((l,i)=>line(l,i===0)).join('')}</li>`).join('')}</ol></section>`).join('')}</div>
   <section class="sec"><h2>Escape maneuver · GPWS <span class="rf">POM 5.2.3.1 · 8.3</span></h2>${ESCHTML}</section>`;
   bindHide('miHide');
