@@ -63,6 +63,9 @@ button{font:inherit;color:inherit}
 .card h2{margin:0;font-size:21px;line-height:1.2}
 .card p{margin:0;color:#aeb4bb;font-size:14px}
 .card small{margin-top:auto;color:#8b929a;font-size:13px}
+.grp{margin:26px 0 0;font-size:15px;color:var(--mute);font-weight:600;display:flex;align-items:baseline;gap:8px}
+.grp small{font-weight:400;font-size:13px}
+.cards+.grp{margin-top:18px}
 .legend{display:grid;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0 40px}
 .legend h3{margin:0 0 4px;font-size:16px}
 .legend div{font-size:15px}
@@ -83,6 +86,7 @@ button{font:inherit;color:inherit}
 .tab.hl{border-color:var(--green)}
 .tab.hl::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:1px}
 .card.hl{outline:2px solid var(--green);outline-offset:-2px}
+@media(max-width:700px){.card{min-height:0;padding:14px 16px;gap:6px}.card h2{font-size:18px}.card small{display:none}.cards{gap:10px;padding-top:10px}}
 .card .when{color:var(--green);font-size:13px;font-weight:700}
 </style>
 <main id="home" class="wrap" hidden>
@@ -91,12 +95,14 @@ button{font:inherit;color:inherit}
     <p>회사 교안 서른두 과목을 처음 보는 사람 기준으로 풀어 쓰고, B737-800 FCOM R.29와 다른 곳은 FCOM대로 고치고, 회사 POM Rev.30-1의 절차·콜아웃·리밋까지 보탠 정리본이에요. 과목을 고르면 장별 탭으로 넘겨 볼 수 있어요.</p>
   </section>
   <section class="today" id="today" hidden></section>
-  <div class="cards" id="cards"></div>
+  <div id="cards"></div>
   <div class="legend">
     <h3>표시 읽는 법</h3>
     <div><mark class="fix">FCOM 수정</mark> PPT 내용이 FCOM과 달라서 FCOM대로 고친 부분</div>
     <div><mark class="fc">FCOM</mark> PPT에 없거나 짧아서 FCOM 내용을 보탠 부분</div>
     <div><mark class="pom">POM 4.1.4</mark> 회사 POM에서 가져온 절차·콜아웃·리밋 (숫자는 POM 장 번호). 과목마다 "POM으로 보는 회사 절차·리밋" 장에 모았어요.</div>
+    <div><b class="mi">#</b> FCOM·POM 리밋 중 <b>꼭 외워야 하는 항목</b>(memory item). 문구까지 외울 필요는 없고 지킬 수 있을 만큼만 외우면 돼요.</div>
+    <div><mark class="pom">안전공지 26-22</mark> 회사 운항안전공지처럼 POM 밖의 회사 지시도 같은 초록 표시로 적었어요.</div>
     <div><b>[AMM]·[MRG]·[MEL]</b> 교안이 정비 매뉴얼·MRG·MEL에서 가져온 참고 내용 (Hydraulics, Electrical, Fire Protection). 조종사 절차의 기준은 FCOM·QRH·POM이에요.</div>
     <div>MAX 내용은 -800용 FCOM으로 확인할 수 없어 교안 그대로 옮겼어요. 시스템 설명은 FCOM, 회사 절차·콜아웃·리밋은 POM을 기준으로 했어요. 색 이름은 조종석에서 쓰는 대로 amber·green·white처럼 영어로 적었어요.</div>
     <div>체크리스트의 체크 표시는 내 브라우저에만 저장돼요.</div>
@@ -141,10 +147,12 @@ th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;verti
 th{background:light-dark(#f2f0eb,#20242a);font-weight:600;white-space:nowrap}
 tr:last-child td{border-bottom:0}
 td p,th p{margin:0}
+@media(max-width:700px){td:first-child{min-width:6.5em}}
 mark{border-radius:4px;padding:1px 6px;font-size:.86em;font-weight:600;white-space:nowrap}
 mark.fix{background:var(--fix);color:var(--mag)}
 mark.fc{background:var(--fc);color:var(--fcink)}
 mark.pom{background:var(--pm);color:var(--pmink)}
+.mi{display:inline-block;min-width:1.5em;text-align:center;border-radius:4px;padding:0 4px;margin-right:2px;font-size:.85em;font-weight:700;background:var(--fix);color:var(--mag)}
 .task-list{list-style:none;padding-left:0}
 .task-list li{padding:6px 0;border-bottom:1px dashed var(--line)}
 .task-list label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
@@ -177,6 +185,13 @@ const show=id=>{for(const m of ['home','subj','search'])$('#'+m).hidden=m!==id};
 const setDeckH=()=>document.documentElement.style.setProperty('--dh',$('.deck').offsetHeight+'px');
 
 let S=[],HL={};
+const GROUPS=[
+  ['시스템','FCOM SD 순서로 보는 계통',['af','fi','fm','eng','hyd','el','fire','ag','air','ai','com','km','fc','fuel','lg','ws','tc','diff']],
+  ['비정상·절차','QRH, MEL, 회복 조작',['qc','qa','qb','mel','up','par']],
+  ['저시정·항법·EDTO','CAT II·III, PBN·RVSM, EDTO',['cat','sn','ed']],
+  ['성능·중량','Performance, W&B',['p1','p2','p3','wb']],
+  ['기타','SIM 팁',['sim']]
+];
 const kst=()=>{const d=new Date(Date.now()+9*36e5);return{d:d.toISOString().slice(0,10),t:d.toISOString().slice(11,16)}};
 const WD='일월화수목금토';
 function plan(){
@@ -205,7 +220,10 @@ function tabs(cur){
 }
 function home(){
   plan();tabs('');show('home');today();
-  $('#cards').innerHTML=D.map(s=>`<button class="card${HL[s.k]?' hl':''}" data-go="${s.k}">${HL[s.k]?`<span class="when">● ${HL[s.k]==='종일'?'수업 있음':HL[s.k]+' 수업'}</span>`:''}<div class="fma"><span>${s.k.toUpperCase()}</span><span>${s.c.length}장</span><span>FCOM</span></div><h2>${esc(s.n)}</h2><p>${esc(s.d)}</p><small>${esc(s.c.slice(1,4).map(c=>c.s).join(' · '))} …</small></button>`).join('');
+  const card=s=>`<button class="card${HL[s.k]?' hl':''}" data-go="${s.k}">${HL[s.k]?`<span class="when">● ${HL[s.k]==='종일'?'수업 있음':HL[s.k]+' 수업'}</span>`:''}<div class="fma"><span>${s.k.toUpperCase()}</span><span>${s.c.length}장</span><span>FCOM</span></div><h2>${esc(s.n)}</h2><p>${esc(s.d)}</p><small>${esc(s.c.slice(1,4).map(c=>c.s).join(' · '))} …</small></button>`;
+  const used=new Set(),html=GROUPS.map(([t,sub,ks])=>{const ss=ks.map(k=>D.find(s=>s.k===k)).filter(Boolean);ss.forEach(s=>used.add(s.k));return ss.length?`<h2 class="grp">${esc(t)}<small>${esc(sub)}</small></h2><div class="cards">${ss.map(card).join('')}</div>`:''}).join('');
+  const rest=D.filter(s=>!used.has(s.k));
+  $('#cards').innerHTML=html+(rest.length?`<h2 class="grp">그 밖의 과목</h2><div class="cards">${rest.map(card).join('')}</div>`:'');
 }
 function chapter(k,i){
   const s=D.find(x=>x.k===k);if(!s)return home();
@@ -225,13 +243,15 @@ function chapter(k,i){
 function search(q){
   q=q.trim();if(!q)return route();
   tabs('');show('search');
-  const ql=q.toLowerCase(),hits=[];
+  const ql=q.toLowerCase(),words=ql.split(/\s+/).filter(Boolean),hits=[];
   for(const s of D)s.c.forEach((c,j)=>{
-    const txt=(c.t+' '+c.h.replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ');
-    const at=txt.toLowerCase().indexOf(ql);
-    if(at>-1)hits.push({k:s.k,j,n:s.n,t:c.s,snip:txt.slice(Math.max(0,at-40),at+q.length+60),at:Math.min(at,40)});
+    const txt=(c.t+' '+c.h.replace(/<[^>]+>/g,' ')).replace(/\s+/g,' '),tl=txt.toLowerCase();
+    let at=tl.indexOf(ql),len=q.length;
+    if(at<0){if(words.length<2||!words.every(w=>tl.includes(w)))return;at=tl.indexOf(words[0]);len=words[0].length}
+    hits.push({k:s.k,j,n:s.n,t:c.s,snip:txt.slice(Math.max(0,at-40),at+len+60),at:Math.min(at,40),len,exact:tl.includes(ql)});
   });
-  $('#res').innerHTML=`<h1>“${esc(q)}” 검색 결과 ${hits.length}곳</h1>`+(hits.length?hits.map(h=>{const a=esc(h.snip.slice(0,h.at)),m=esc(h.snip.slice(h.at,h.at+q.length)),b=esc(h.snip.slice(h.at+q.length));return `<button class="hit" data-go="${h.k}-${h.j}"><b>${esc(h.n)} · ${esc(h.t)}</b><span>…${a}<em>${m}</em>${b}…</span></button>`}).join(''):'<p>찾는 말이 없어요. 영어 약어나 다른 표현으로 다시 찾아보세요.</p>');
+  hits.sort((a,b)=>b.exact-a.exact);
+  $('#res').innerHTML=`<h1>“${esc(q)}” 검색 결과 ${hits.length}곳</h1>`+(hits.length?hits.map(h=>{const a=esc(h.snip.slice(0,h.at)),m=esc(h.snip.slice(h.at,h.at+h.len)),b=esc(h.snip.slice(h.at+h.len));return `<button class="hit" data-go="${h.k}-${h.j}"><b>${esc(h.n)} · ${esc(h.t)}</b><span>…${a}<em>${m}</em>${b}…</span></button>`}).join(''):'<p>찾는 말이 없어요. 영어 약어나 다른 표현으로 다시 찾아보세요. 띄어 쓴 여러 단어는 모두 들어 있는 곳을 찾아요.</p>');
 }
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
