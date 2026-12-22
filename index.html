@@ -303,7 +303,10 @@ firebase.initializeApp({
   messagingSenderId:"967371236328",appId:"1:967371236328:web:d8ea1c12335b35928bfa5d"
 });
 if(!window.firebase){document.getElementById('app').innerHTML='<div style="min-height:100dvh;display:grid;place-items:center;padding:24px;text-align:center;font:15px/1.7 system-ui;color:#555">인터넷에 연결되어 있지 않아요.<br>인터넷이 될 때 한 번 열어 두면, 그다음부터는 인터넷 없이도 열려요.</div>';throw new Error('firebase not loaded')}
-const db=firebase.firestore(), ADMIN_KEY="rpj7646", CHUNK=200;
+const db=firebase.firestore(), CHUNK=200;
+// 관리자 비밀번호는 원문 대신 SHA-256 값만 둔다 (페이지 소스에 비밀번호가 그대로 보이지 않게)
+const ADMIN_HASH="617a314afb1a73b19f97efa354983020030c7b59b461a20be8f8a3c4af4d5524";
+async function isAdminPw(pw){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===ADMIN_HASH}catch(e){return false}}
 // 인터넷이 없어도 한 번 받아 둔 문제 · 기록을 기기 저장본으로 읽고, 쓴 기록은 다시 연결되면 올림
 try{db.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
 
@@ -667,9 +670,9 @@ function bindAuth(){
   $('#login-id').onkeydown=e=>{if(e.key==='Enter')$('#login-pw').focus()};
   $('#btn-admin').onclick=()=>{$('#admin-modal').style.display='block';$('#admin-pw').value='';$('#admin-err').style.display='none';setTimeout(()=>{const e=$('#admin-pw');if(e)e.focus()},100)};
   $('#admin-cancel').onclick=()=>{$('#admin-modal').style.display='none'};
-  $('#admin-go').onclick=()=>{
+  $('#admin-go').onclick=async()=>{
     const pw=$('#admin-pw').value.trim(),pl=pw.toLowerCase();
-    if(pl===ADMIN_KEY||pl==='admin'){const g=$('#admin-go');g.disabled=true;g.textContent='서버에서 불러오는 중...';(async()=>{await loadMembers();await loadQuizList();S.screen='admin';R()})()}
+    if(await isAdminPw(pl)){const g=$('#admin-go');g.disabled=true;g.textContent='서버에서 불러오는 중...';(async()=>{await loadMembers();await loadQuizList();S.screen='admin';R()})()}
     else{$('#admin-err').textContent='비밀번호 오류 (입력: '+pw.length+'자)';$('#admin-err').style.display='block'}
   };
   $('#admin-pw').onkeydown=e=>{if(e.key==='Enter')$('#admin-go').click()};
