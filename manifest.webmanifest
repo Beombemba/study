@@ -1,0 +1,3 @@
+{ "name": "BEOMBEMBA", "short_name": "BEOMBEMBA", "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#E8EBFA", "theme_color": "#E8EBFA", "lang": "ko",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }] }

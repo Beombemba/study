@@ -67,7 +67,7 @@
   addEventListener("error", function (e) {
     if (e.target && e.target !== window) return; // 그림 · 파일 로드 실패는 제외 (오프라인일 때 흔함)
     var msg = e.message || "";
-    if (!msg || /^Script error\.?$/i.test(msg) || /ResizeObserver loop/i.test(msg)) return;
+    if (!msg || /^Script error\.?$/i.test(msg) || /ResizeObserver loop/i.test(msg) || /firebase not loaded/i.test(msg)) return; // 인터넷 없이 처음 연 경우는 화면에 이미 안내가 나옴
     var at = (e.filename || "").split("/").pop() + ":" + (e.lineno || 0) + ":" + (e.colno || 0);
     remember(msg + " @" + at);
     autoReport(msg, "위치: " + at + (e.error && e.error.stack ? "\n" + e.error.stack.split("\n").slice(0, 4).join("\n") : ""));
@@ -81,7 +81,7 @@
   addEventListener("online", flush);
 
   // ---- 화면
-  var CSS = ".bmbr-fab{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom) + var(--bmbr-lift,0px));z-index:9000;width:40px;height:40px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--card,#fff);color:var(--t2,#5A5E76);box-shadow:0 1px 3px rgba(10,12,40,.18),0 6px 18px rgba(10,12,40,.12);opacity:.88;-webkit-tap-highlight-color:transparent}" +
+  var CSS = "body::after{content:\"\";display:block;height:calc(64px + env(safe-area-inset-bottom))}html[data-rpt-nofab] body::after{display:none}@media print{body::after{display:none}}.bmbr-fab{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom) + var(--bmbr-lift,0px));z-index:9000;width:40px;height:40px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--card,#fff);color:var(--t2,#5A5E76);box-shadow:0 1px 3px rgba(10,12,40,.18),0 6px 18px rgba(10,12,40,.12);opacity:.88;-webkit-tap-highlight-color:transparent}" +
     ".bmbr-fab:hover{opacity:1}.bmbr-fab svg{width:20px;height:20px}" +
     ".bmbr-ov{position:fixed;inset:0;z-index:9001;background:rgba(10,12,24,.42);display:flex;align-items:flex-end;justify-content:center;padding:12px}" +
     "@media (min-width:600px){.bmbr-ov{align-items:center}}" +
@@ -145,14 +145,28 @@
     setTimeout(function () { (card.querySelector(".bmbr-chip") || ta).focus(); }, 30);
   }
 
+  // 화면 아래에 붙은 막대(퀴즈 하단 버튼, 연습 단계 막대 등)가 있으면 그 위로 버튼을 올린다
   function lift() {
     if (!fab) return;
-    var h = 0;
-    document.querySelectorAll(".stepbar, [data-rpt-avoid]").forEach(function (e) {
-      var cs = getComputedStyle(e);
-      if (cs.display !== "none" && cs.visibility !== "hidden" && (cs.position === "fixed" || cs.position === "sticky")) h = Math.max(h, e.getBoundingClientRect().height);
-    });
-    fab.style.setProperty("--bmbr-lift", h ? h + "px" : "0px");
+    var h = 0, x = innerWidth - 34, y = innerHeight - 34;
+    var seen = [];
+    var check = function (e) {
+      for (; e && e !== document.body && e !== document.documentElement; e = e.parentElement) {
+        if (e === fab || seen.indexOf(e) >= 0) return;
+        seen.push(e);
+        var cs = getComputedStyle(e);
+        if (cs.position === "fixed" || cs.position === "sticky") {
+          var r = e.getBoundingClientRect();
+          if (cs.visibility !== "hidden" && cs.display !== "none" && r.height > 0 && r.bottom >= innerHeight - 4 && r.height < innerHeight * 0.5) h = Math.max(h, innerHeight - r.top);
+          return;
+        }
+      }
+    };
+    var cur = fab.style.pointerEvents; fab.style.pointerEvents = "none";
+    (document.elementsFromPoint ? document.elementsFromPoint(x, y) : []).forEach(check);
+    fab.style.pointerEvents = cur;
+    document.querySelectorAll(".stepbar, [data-rpt-avoid]").forEach(check);
+    fab.style.setProperty("--bmbr-lift", h ? Math.round(h) + "px" : "0px");
   }
   function mount() {
     var st = el("style"); st.textContent = CSS; document.head.appendChild(st);
@@ -161,7 +175,7 @@
       fab.type = "button"; fab.title = "문제 신고"; fab.setAttribute("aria-label", "문제 신고");
       fab.onclick = function () { open(); };
       document.body.appendChild(fab);
-      lift(); setInterval(lift, 800); addEventListener("resize", lift);
+      lift(); setInterval(lift, 800); addEventListener("resize", lift); addEventListener("scroll", lift, { passive: true });
     }
     flush();
   }
