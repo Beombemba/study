@@ -33,7 +33,8 @@
       "https://k.kakaocdn.net/dn/ewJ733/dJMcagBofBe/DkIE4YN00kdCkIYZRSixXK/img_m.jpg",
       "https://k.kakaocdn.net/dn/ewJ733/dJMcagBofBe/DkIE4YN00kdCkIYZRSixXK/img_l.jpg"
      ],
-     "url": "https://pf.kakao.com/_xbSqDn/115680494"
+     "url": "https://pf.kakao.com/_xbSqDn/115680494",
+     "today": true
     },
     {
      "id": "115637020",
@@ -98,7 +99,9 @@
      ],
      "url": "https://pf.kakao.com/_xbSqDn/110700580"
     }
-   ]
+   ],
+   "got": "2026-12-23",
+   "fetched": "2026-12-23T10:10+09:00"
   },
   {
    "name": "쿡킹포유",
@@ -120,5 +123,5 @@
    "fetched": "2026-12-23T10:06+09:00"
   }
  ],
- "updated": "2026-12-23T10:06+09:00"
+ "updated": "2026-12-23T10:10+09:00"
 }
