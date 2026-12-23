@@ -855,6 +855,17 @@ function bindAdmin(){
       const raw=$('#adm-json').value.trim();
       if(!raw)throw new Error('JSON을 붙여넣거나 파일을 선택하세요');
       const p=JSON.parse(raw);
+      if(Array.isArray(p.quizzes)){
+        const qs=p.quizzes.filter(x=>x&&x.questions?.length);
+        if(!qs.length)throw new Error('quizzes 안에 questions가 있는 문제집이 없습니다');
+        if(sel!=='__new')throw new Error('여러 문제집 파일은 "새 문제집 추가"를 고른 뒤 올려주세요');
+        btn.disabled=true;let n=0;
+        for(let k=0;k<qs.length;k++){btn.textContent='업로드 중... '+(k+1)+'/'+qs.length+' · '+qs[k].title;await saveQuiz(qs[k].title||('새 문제집 '+(k+1)),qs[k].questions);n+=qs[k].questions.length}
+        alert('업로드 완료! 문제집 '+qs.length+'개 · '+n+'문제');
+        btn.disabled=false;btn.textContent='저장';$('#adm-json').value='';
+        const fn=$('#adm-file-name');if(fn)fn.style.display='none';
+        R();return;
+      }
       if(!p.questions?.length)throw new Error('questions 배열이 없습니다');
       btn.disabled=true;
       if(sel==='__new'){
