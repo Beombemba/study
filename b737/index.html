@@ -350,7 +350,7 @@ function lunchCard(){
   if(!LUNCH||wd===0||wd===6){el.hidden=true;return}
   const mo=+n.d.slice(5,7),dd=+n.d.slice(8);
   const big=u=>u.includes('kakaocdn')?u.replace(/img_(l|s|m)\.jpg/,'img_xl.jpg'):u,thumb=u=>u.includes('kakaocdn')?u.replace('img_xl.jpg','img_l.jpg'):u;
-  const col=s=>{const ps=s.got===n.d?(s.posts||[]).filter(p=>p.today&&!/석식/.test(p.title)):[];
+  const col=s=>{let ps=s.got===n.d?(s.posts||[]).filter(p=>p.today&&!/석식/.test(p.title)):[];if(!ps.length&&s.got===n.d&&s.posts&&s.posts.length&&!/석식/.test(s.posts[0].title))ps=[s.posts[0]];
     if(!ps.length){return`<div class="src"><b>${esc(s.name)}</b><p class="none">아직 오늘 메뉴가 안 올라왔어요. 보통 오전에 올라와요.</p><a href="${esc(s.link)}" target="_blank" rel="noopener">원문 보기 ↗</a></div>`}
     return ps.map(p=>`<div class="src"><b>${esc(s.name)}</b><p class="t">${esc(p.title||p.text.slice(0,40))}</p><div class="ph">${p.images.map((u,j)=>`<button data-lb="${esc(p.images.map(big).join('|'))}" data-i="${j}" aria-label="${esc(s.name)} 메뉴 사진 ${j+1}"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(thumb(u))}" alt=""></button>`).join('')}</div><a href="${esc(p.url||s.link)}" target="_blank" rel="noopener">원문 보기 ↗</a></div>`).join('')};
   el.innerHTML=`<h2>오늘 점심<small>${mo}/${dd} · 밥플러스 vs 쿡킹포유</small></h2><div class="two">${LUNCH.sources.map(col).join('')}</div>`;
