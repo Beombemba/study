@@ -50,6 +50,7 @@ button{font:inherit;color:inherit}
   <div id="sprog"></div>
 </header>
 <button id="totop" aria-label="맨 위로">↑</button>
+<div id="lbox" hidden role="dialog" aria-label="메뉴 사진"><img alt=""><p class="n"></p><button class="pv" aria-label="이전">‹</button><button class="nx" aria-label="다음">›</button><button class="x" aria-label="닫기">✕</button></div>
 
 <style>
 .wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
@@ -97,6 +98,7 @@ button{font:inherit;color:inherit}
     <p>회사 교안 서른두 과목을 처음 보는 사람 기준으로 풀어 쓰고, B737-800 FCOM R.29와 다른 곳은 FCOM대로 고치고, 회사 POM Rev.30-1의 절차·콜아웃·리밋까지 보탠 정리본이에요. 과목을 고르면 장별 탭으로 넘겨 볼 수 있어요.</p>
   </section>
   <section class="today" id="today" hidden></section>
+  <section class="lunch" id="lunch" hidden></section>
   <section class="tnn" id="tnn" hidden></section>
   <div id="cards"></div>
   <div class="legend">
@@ -242,6 +244,24 @@ article h3{scroll-margin-top:calc(var(--dh,56px) + 16px)}
 .tnn .go{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tnn .go button{background:light-dark(#fff4e5,#3a2408);border:1px solid light-dark(#f4c27a,#7a4a10);color:light-dark(#8a4a00,#ffcc80);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;min-height:34px}
 .tnn .tip{font-size:13px;color:var(--mute);margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line)}
+.lunch{background:var(--panel);border:1px solid var(--line);border-left:5px solid #22b573;border-radius:12px;padding:14px 16px;margin:10px 0 6px}
+.lunch h2{margin:0 0 8px;font-size:13px;color:light-dark(#0f7a4a,#4cd6a0);font-weight:700;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.lunch h2 small{color:var(--mute);font-weight:500}
+.lunch .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.lunch .src b{font-size:17px}
+.lunch .src .t{font-size:13px;color:var(--mute);margin:2px 0 6px}
+.lunch .ph{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.lunch .ph button{flex:none;width:112px;height:112px;padding:0;border:0;border-radius:8px;overflow:hidden;background:var(--line);scroll-snap-align:start;cursor:zoom-in}
+.lunch .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.lunch .none{font-size:14px;color:var(--mute);margin:4px 0}
+.lunch a{font-size:13px;color:var(--acc)}
+#lbox{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center}
+#lbox[hidden]{display:none}
+#lbox img{max-width:100vw;max-height:88vh;object-fit:contain}
+#lbox .n{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#ddd;font-size:14px}
+#lbox button{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);color:#fff;border:0;width:44px;height:64px;font-size:26px;border-radius:8px;cursor:pointer}
+#lbox .pv{left:8px}#lbox .nx{right:8px}
+#lbox .x{top:calc(12px + env(safe-area-inset-top));right:12px;transform:none;width:44px;height:44px;left:auto}
 </style>
 <main id="search" class="wrap" hidden><div class="res" id="res"></div></main>
 <div class="wrap load" id="load">불러오는 중…</div>
@@ -323,8 +343,22 @@ function tnn(){
   el.innerHTML=`<h2>Today's Non-normal<small>${mo}/${dd} · ${ev?'짝수':'홀수'} 달 · POM 5.3.10</small></h2><p class="nm">${esc(nm)}</p><p class="alt">${ev?'홀수':'짝수'} 달이었다면 ${esc(other)}</p>${bt?`<div class="go">${bt}</div>`:'<p class="alt">사이트에 따로 정리된 장은 없어요. QRH에서 바로 확인해요.</p>'}<p class="tip">브리핑 때 짚어 볼 것(예): 어떻게 알아채나 → memory items 유무 → 누가 무엇을 → QRH 핵심 단계 → 착륙·회항 판단${nx?` · 내일은 ${esc(nx)}`:''}</p>`;
   el.hidden=false;
 }
+let LUNCH=null,LB={l:[],i:0};
+function lbShow(){const b=$('#lbox');b.querySelector('img').src=LB.l[LB.i];b.querySelector('.n').textContent=`${LB.i+1} / ${LB.l.length}`;b.hidden=false}
+function lunchCard(){
+  const el=$('#lunch'),n=kst(),wd=new Date(n.d+'T00:00:00+09:00').getUTCDay();
+  if(!LUNCH||wd===0||wd===6){el.hidden=true;return}
+  const mo=+n.d.slice(5,7),dd=+n.d.slice(8);
+  const big=u=>u.includes('kakaocdn')?u.replace(/img_(l|s|m)\.jpg/,'img_xl.jpg'):u,thumb=u=>u.includes('kakaocdn')?u.replace('img_xl.jpg','img_l.jpg'):u;
+  const col=s=>{const ps=s.got===n.d?(s.posts||[]).filter(p=>p.today&&!/석식/.test(p.title)):[];
+    if(!ps.length){return`<div class="src"><b>${esc(s.name)}</b><p class="none">아직 오늘 메뉴가 안 올라왔어요. 보통 오전에 올라와요.</p><a href="${esc(s.link)}" target="_blank" rel="noopener">원문 보기 ↗</a></div>`}
+    return ps.map(p=>`<div class="src"><b>${esc(s.name)}</b><p class="t">${esc(p.title||p.text.slice(0,40))}</p><div class="ph">${p.images.map((u,j)=>`<button data-lb="${esc(p.images.map(big).join('|'))}" data-i="${j}" aria-label="${esc(s.name)} 메뉴 사진 ${j+1}"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(thumb(u))}" alt=""></button>`).join('')}</div><a href="${esc(p.url||s.link)}" target="_blank" rel="noopener">원문 보기 ↗</a></div>`).join('')};
+  el.innerHTML=`<h2>오늘 점심<small>${mo}/${dd} · 밥플러스 vs 쿡킹포유</small></h2><div class="two">${LUNCH.sources.map(col).join('')}</div>`;
+  el.hidden=false;
+}
+function loadLunch(){fetch('../lunch/lunch.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j){LUNCH=j;if(!$('#home').hidden)lunchCard()}}).catch(()=>{})}
 function home(){
-  plan();tabs('');show('home');today();tnn();
+  plan();tabs('');show('home');today();tnn();lunchCard();
   delete document.documentElement.dataset.g;
   const card=s=>`<button class="card${HL[s.k]?' hl':''}" data-g="${GOF[s.k]||'sys'}" data-go="${s.k}">${HL[s.k]?`<span class="when">● ${HL[s.k]==='종일'?'수업 있음':HL[s.k]+' 수업'}</span>`:''}<div class="fma"><span>${s.k.toUpperCase()}</span><span>${s.c.length}장</span><span>FCOM</span></div><h2>${esc(s.n)}</h2><p>${esc(s.d)}</p><small>${esc(s.c.slice(1,4).map(c=>c.s).join(' · '))} …</small></button>`;
   const used=new Set(),html=GROUPS.map(([t,sub,ks])=>{const ss=ks.map(k=>D.find(s=>s.k===k)).filter(Boolean);ss.forEach(s=>used.add(s.k));return ss.length?`<h2 class="grp" data-g="${GOF[ks[0]]}">${esc(t)}<small>${esc(sub)}</small></h2><div class="cards">${ss.map(card).join('')}</div>`:''}).join('');
@@ -367,6 +401,7 @@ function route(){
   chapter(m[1],m[2]!=null?+m[2]:(store.get('last-'+m[1])||0));
 }
 document.addEventListener('click',e=>{
+  const lb=e.target.closest('[data-lb]');if(lb){LB={l:lb.dataset.lb.split('|'),i:+lb.dataset.i};lbShow();return}
   const q=e.target.closest('[data-q]');if(q){$('#q').value=q.dataset.q;search(q.dataset.q);scrollTo(0,0);return}
   const b=e.target.closest('[data-go]');if(!b||b.disabled)return;
   const g=b.dataset.go;$('#q').value='';
@@ -374,6 +409,9 @@ document.addEventListener('click',e=>{
 });
 let t;$('#q').addEventListener('input',e=>{clearTimeout(t);const v=e.target.value;t=setTimeout(()=>search(v),200)});
 addEventListener('hashchange',route);
+loadLunch();setInterval(()=>{if(!document.hidden)loadLunch()},300000);
+$('#lbox').onclick=e=>{const b=$('#lbox');if(e.target.closest('.pv'))LB.i=(LB.i+LB.l.length-1)%LB.l.length;else if(e.target.closest('.nx'))LB.i=(LB.i+1)%LB.l.length;else{b.hidden=true;return}lbShow()};
+addEventListener('keydown',e=>{if($('#lbox').hidden)return;if(e.key==='Escape')$('#lbox').hidden=true;else if(e.key==='ArrowRight'){LB.i=(LB.i+1)%LB.l.length;lbShow()}else if(e.key==='ArrowLeft'){LB.i=(LB.i+LB.l.length-1)%LB.l.length;lbShow()}});
 let sp=0;addEventListener('scroll',()=>{if(sp)return;sp=requestAnimationFrame(()=>{sp=0;const h=document.documentElement,max=h.scrollHeight-innerHeight,on=!$('#subj').hidden;
   $('#sprog').style.width=on&&max>0?Math.min(100,scrollY/max*100)+'%':'0';$('#totop').classList.toggle('on',scrollY>900)})},{passive:true});
 $('#totop').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});

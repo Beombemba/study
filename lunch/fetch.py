@@ -41,7 +41,6 @@ def kakao(prev):
     data = json.loads(body)
     items = data.get('items') or data.get('posts') or []
     log.append(f'kakao {st} items={len(items)}')
-    md = f'{NOW.month}/{NOW.day}'
     for it in items:
         title = it.get('title') or ''
         ts = it.get('created_at') or it.get('published_at') or 0
@@ -51,9 +50,10 @@ def kakao(prev):
         post = {'id': str(it.get('id', '')), 'title': title, 'text': text.strip(),
                 'date': dt.isoformat(timespec='minutes') if dt else '', 'images': pics[:16],
                 'url': f"https://pf.kakao.com/_xbSqDn/{it.get('id')}" if it.get('id') else src['link']}
+        if '메뉴' in title and re.search(rf'(^|\D){NOW.month}/{NOW.day}(\D|$)', title):
+            post['today'] = True
+            if '석식' not in title: src['got'] = TODAY
         src['posts'].append(post)
-        if '메뉴' in title and (title.startswith(md + '(') or md + '(' in title or (dt and dt.date().isoformat() == TODAY)):
-            src['got'] = TODAY
     return src
 
 def naver(prev):
@@ -80,11 +80,12 @@ def naver(prev):
             date = next((v[f] for f in ('createdString', 'createdAt', 'createdDate', 'date', 'writtenAt') if v.get(f)), '')
             if txt or pics:
                 if not src['posts']: log.append('naver sample keys ' + ','.join(list(v)[:40]))
-                src['posts'].append({'id': str(v.get('feedId') or v.get('id') or k), 'title': (v.get('title') or '')[:80],
-                                     'text': txt.strip()[:600], 'date': str(date), 'images': pics[:12], 'url': src['link']})
-    first = src['posts'][0]['id'] if src['posts'] else ''
-    pfirst = prev['posts'][0]['id'] if prev and prev.get('posts') else ''
-    if first and (first != pfirst or (prev or {}).get('got') == TODAY):
+                post = {'id': str(v.get('feedId') or v.get('id') or k), 'title': (v.get('title') or '')[:80],
+                        'text': txt.strip()[:600], 'date': str(date), 'images': pics[:12], 'url': src['link']}
+                if str(date).startswith(TODAY.replace('-', '')) or re.search(rf'{NOW.month}월\s*{NOW.day}일', post['title'] + post['text']):
+                    post['today'] = True
+                src['posts'].append(post)
+    if any(p.get('today') for p in src['posts']):
         src['got'] = TODAY
     elif prev and prev.get('got'):
         src['got'] = prev['got']
