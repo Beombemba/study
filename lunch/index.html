@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E7EBF1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="오늘 점심">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<title>오늘 점심 · BEOMBEMBA</title>
+<script>(function(){var t=null;try{t=JSON.parse(localStorage.getItem('v4_theme'))}catch(e){}if(t!=='day'&&t!=='night'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'night':'day'}document.documentElement.setAttribute('data-theme',t)})()</script>
+<style>
+:root{--fn:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;--r:18px;--rs:12px;--pill:999px;--ease:cubic-bezier(.2,.8,.2,1)}
+:root,[data-theme=day]{color-scheme:light;--bg:#E7EBF1;--card:#FFFFFF;--raised:rgba(17,19,34,.045);--sp:#B45309;--spm:rgba(180,83,9,.10);--a:#C2410C;--am:rgba(194,65,12,.10);--b:#0F7C6E;--bm:rgba(15,124,110,.10);--t:#11131F;--t2:#5A5E76;--t3:#646880;--bd:rgba(17,19,34,.07);--bd2:rgba(17,19,34,.12);--ok:#13804F;--okm:rgba(19,128,79,.10);--warn:#A86400;--warnm:rgba(214,138,0,.13)}
+[data-theme=night]{color-scheme:dark;--bg:#0D1016;--card:#181C26;--raised:rgba(255,255,255,.06);--sp:#F2A65A;--spm:rgba(242,166,90,.13);--a:#FB923C;--am:rgba(251,146,60,.14);--b:#3FC7B4;--bm:rgba(63,199,180,.14);--t:#ECEDF4;--t2:#A7AAC0;--t3:#8084A0;--bd:rgba(255,255,255,.07);--bd2:rgba(255,255,255,.12);--ok:#3FCB8A;--okm:rgba(63,203,138,.13);--warn:#F2B53C;--warnm:rgba(242,181,60,.14)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font-family:var(--fn);background:var(--bg);color:var(--t);min-height:100dvh;word-break:keep-all;overflow-wrap:break-word;font-variant-numeric:tabular-nums;letter-spacing:-.01em;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+button{font-family:var(--fn);cursor:pointer;border:none;background:none;color:inherit;letter-spacing:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2.5px solid var(--sp);outline-offset:2px}
+.ico{width:18px;height:18px;flex-shrink:0;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.page{max-width:980px;margin:0 auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 0 8px}
+.back{display:inline-flex;align-items:center;gap:4px;padding:9px 14px 9px 10px;border-radius:var(--pill);background:var(--card);font-size:14.5px;font-weight:700;color:var(--t2)}
+.back .ico{width:16px;height:16px}
+.ib{width:40px;height:40px;border-radius:var(--pill);background:var(--card);display:grid;place-items:center;color:var(--t2)}
+.hd{padding:14px 2px 6px}
+.hd h1{font-size:28px;font-weight:800;letter-spacing:-.03em}
+.hd h1 span{color:var(--sp)}
+.hd p{margin-top:6px;font-size:14px;color:var(--t2);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--t3);display:inline-block}
+.dot.live{background:var(--ok);box-shadow:0 0 0 0 var(--okm);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--okm)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.dot.live{animation:none}}
+.notice{display:flex;gap:8px;align-items:center;margin:12px 0 0;padding:12px 14px;border-radius:var(--rs);background:var(--warnm);color:var(--t);font-size:14px;font-weight:600;width:100%;text-align:left}
+.notice .ico{color:var(--warn)}
+.notice small{display:block;font-weight:500;color:var(--t2);font-size:12.5px;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+@media (min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border-radius:var(--r);padding:16px 16px 14px;border-top:5px solid var(--c);min-width:0}
+.card[data-k=a]{--c:var(--a);--cm:var(--am)}
+.card[data-k=b]{--c:var(--b);--cm:var(--bm)}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ch b{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--c)}
+.ch a{font-size:13px;color:var(--t2);font-weight:600;white-space:nowrap}
+.tt{font-size:14px;color:var(--t2);margin:4px 0 10px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:var(--pill);background:var(--cm);color:var(--c);margin-right:6px;vertical-align:1px}
+.hero{display:block;width:100%;aspect-ratio:4/5;border-radius:var(--rs);overflow:hidden;background:var(--raised);padding:0;cursor:zoom-in;position:relative}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero.err img,.strip .err img{visibility:hidden}
+.hero.err::before{content:'사진을 못 불러왔어요 · 위 원문 링크에서 보기';position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:var(--t2);font-size:14px}
+.hero .cnt{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:var(--pill)}
+.strip{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:none;width:58px;height:58px;border-radius:10px;overflow:hidden;background:var(--raised);padding:0;cursor:zoom-in}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.txt{white-space:pre-line;font-size:14.5px;line-height:1.6;margin-top:10px;color:var(--t)}
+.empty{padding:26px 10px;text-align:center;color:var(--t2);font-size:14.5px;line-height:1.6;background:var(--raised);border-radius:var(--rs)}
+.empty b{display:block;color:var(--t);font-size:16px;margin-bottom:4px}
+details{margin-top:12px}
+summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--t2);list-style:none;display:flex;align-items:center;gap:4px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'▸';transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+.pv{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:13.5px}
+.pv .strip{margin:0}
+.foot{margin-top:22px;font-size:12.5px;color:var(--t3);line-height:1.6;text-align:center}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+#lb[hidden]{display:none}
+#lb img{max-width:100vw;max-height:86dvh;object-fit:contain;user-select:none;-webkit-user-drag:none}
+#lb .n{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#ddd;font-size:14px}
+#lb .t{position:absolute;top:calc(18px + env(safe-area-inset-top));left:16px;right:70px;color:#eee;font-size:14px;font-weight:700}
+#lb button{position:absolute;background:rgba(255,255,255,.14);color:#fff;width:44px;height:44px;border-radius:var(--pill);display:grid;place-items:center}
+#lb .p{left:10px;top:50%;transform:translateY(-50%)}#lb .nx{right:10px;top:50%;transform:translateY(-50%)}
+#lb .x{top:calc(10px + env(safe-area-inset-top));right:12px}
+@media (hover:none){#lb .p,#lb .nx{display:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a class="back" href="../"><svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>문제은행</a>
+    <button class="ib" id="themeBtn" type="button"></button>
+  </div>
+  <header class="hd">
+    <h1>오늘 <span>점심</span></h1>
+    <p id="st"><span class="dot"></span>불러오는 중…</p>
+  </header>
+  <div id="nt"></div>
+  <main class="grid" id="grid"></main>
+  <p class="foot">평일 09:45부터 5분마다 카카오 채널 · 네이버 플레이스를 확인해요.<br>오늘 메뉴를 받은 곳은 그날 더 확인하지 않아요. 사진은 각 식당이 올린 원본이에요.</p>
+</div>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="메뉴 사진">
+  <p class="t"></p>
+  <img alt="">
+  <p class="n"></p>
+  <button class="p" aria-label="이전 사진"><svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button class="nx" aria-label="다음 사진"><svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+  <button class="x" aria-label="닫기"><svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WD='일월화수목금토';
+function kst(){const d=new Date(Date.now()+9*3600e3);return{d:d.toISOString().slice(0,10),y:d.getUTCFullYear(),m:d.getUTCMonth()+1,day:d.getUTCDate(),w:d.getUTCDay(),hm:d.getUTCHours()*60+d.getUTCMinutes()}}
+const pad=n=>String(n).padStart(2,'0');
+
+// 테마 (문제은행과 같은 설정을 씀)
+const SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-2.93 1.41-1.41m11.32-11.32 1.41-1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41"/>',MOON='<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+function paintTheme(){const day=document.documentElement.getAttribute('data-theme')==='day';$('#themeBtn').innerHTML=`<svg class="ico" viewBox="0 0 24 24">${day?MOON:SUN}</svg>`;$('#themeBtn').setAttribute('aria-label',day?'밤 모드로 전환':'낮 모드로 전환');const m=document.querySelector('meta[name=theme-color]');m.setAttribute('content',getComputedStyle(document.documentElement).getPropertyValue('--bg').trim())}
+$('#themeBtn').onclick=()=>{const n=document.documentElement.getAttribute('data-theme')==='day'?'night':'day';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('v4_theme',JSON.stringify(n))}catch(e){}paintTheme()};
+paintTheme();
+
+// 글 제목·본문에서 메뉴 날짜 읽기 ("12/23 (수) 메뉴", "12월 23일 수요일 메뉴")
+function menuDate(p,now){
+  const s=(p.title||'')+' '+(p.text||'');
+  let m=s.match(/(\d{1,2})\s*\/\s*(\d{1,2})\s*\(/)||s.match(/(\d{1,2})\s*\/\s*(\d{1,2})/)||s.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+  if(m){const mo=+m[1],da=+m[2];if(mo<1||mo>12||da<1||da>31)return null;let y=now.y;if(mo<now.m-6)y++;else if(mo>now.m+6)y--;return`${y}-${pad(mo)}-${pad(da)}`}
+  if(/^\d{8}$/.test(p.date||''))return`${p.date.slice(0,4)}-${p.date.slice(4,6)}-${p.date.slice(6)}`;
+  return null;
+}
+const isMenu=p=>/메뉴|식단/.test((p.title||'')+(p.text||''));
+const isDinner=p=>/석식/.test(p.title||'');
+const big=u=>/kakaocdn/.test(u)?u.replace(/img_(s|m|l)\.jpg/,'img_xl.jpg'):u;
+const thumb=u=>/kakaocdn/.test(u)?u.replace(/img_xl\.jpg/,'img_l.jpg'):u;
+const lbl=iso=>{const d=new Date(iso+'T00:00:00Z');return`${d.getUTCMonth()+1}/${d.getUTCDate()} (${WD[d.getUTCDay()]})`};
+const posted=p=>{const s=String(p.date||'');if(/^\d{8}$/.test(s))return`${s.slice(0,4)}-${s.slice(4,6)}-${s.slice(6)}`;return s.slice(0,10)};
+
+let DATA=null,GAL=[];
+function img(p,i,cls){return`<img ${i>1?'loading="lazy"':''} decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('err')" src="${esc(cls==='hero'?big(p.images[i]):thumb(p.images[i]))}" alt="">`}
+function gal(p,name){GAL.push({t:name+' · '+(p.title||''),l:p.images.map(big)});return GAL.length-1}
+function postHTML(p,name,kind){
+  const g=gal(p,name),n=p.images.length;
+  const tag=kind?`<span class="tag">${kind}</span>`:'';
+  const text=p.text&&p.text.trim()&&p.text.trim()!==(p.title||'').trim()?`<p class="txt">${esc(p.text.trim())}</p>`:'';
+  if(!n)return`<p class="tt">${tag}${esc(p.title||'')}</p>${text}`;
+  return`<p class="tt">${tag}${esc(p.title||'')}</p>
+    <button class="hero" data-g="${g}" data-i="0" aria-label="${esc(name)} 메뉴 사진 크게 보기">${img(p,0,'hero')}${n>1?`<span class="cnt">1 / ${n}</span>`:''}</button>
+    ${n>1?`<div class="strip">${p.images.map((u,i)=>`<button data-g="${g}" data-i="${i}" aria-label="사진 ${i+1}">${img(p,i)}</button>`).join('')}</div>`:''}${text}`;
+}
+function render(){
+  const now=kst(),wk=now.w>0&&now.w<6;GAL=[];
+  const st=$('#st');
+  if(!DATA){st.innerHTML='<span class="dot"></span>아직 모은 메뉴가 없어요';$('#grid').innerHTML='';return}
+  const srcs=DATA.sources||[];
+  const all=srcs.every(s=>s.got===now.d);
+  const up=DATA.updated?DATA.updated.slice(11,16):'';
+  const live=wk&&!all&&now.hm>=585&&now.hm<780;
+  st.innerHTML=`<span class="dot ${live?'live':''}"></span>${now.m}/${now.day} (${WD[now.w]}) · ${!wk?'주말이에요':all?'두 곳 다 올라왔어요':live?'5분마다 확인 중':now.hm<585?'09:45부터 확인해요':'오늘 확인 끝'}${up?` · 마지막 확인 ${up}`:''}`;
+  // 공지 (최근 10일 안의 메뉴 아닌 글: 휴무 안내 등)
+  const lim=new Date(Date.now()+9*3600e3-10*864e5).toISOString().slice(0,10);
+  const notes=[];srcs.forEach(s=>(s.posts||[]).forEach(p=>{if(!isMenu(p)&&posted(p)>=lim)notes.push([s,p])}));
+  $('#nt').innerHTML=notes.map(([s,p])=>`<button class="notice" ${p.images.length?`data-g="${gal(p,s.name)}" data-i="0"`:`data-href="${esc(p.url||s.link)}"`}><svg class="ico" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span>${esc(p.title||'공지')}<small>${esc(s.name)} 공지</small></span></button>`).join('');
+  $('#grid').innerHTML=srcs.map((s,k)=>{
+    const ps=(s.posts||[]).filter(isMenu).map(p=>({p,d:menuDate(p,now)}));
+    let today=ps.filter(x=>x.d===now.d&&!isDinner(x.p)).map(x=>x.p);
+    if(!today.length&&s.got===now.d&&s.posts&&s.posts[0]&&!isDinner(s.posts[0]))today=[s.posts[0]];
+    const later=ps.filter(x=>x.d&&x.d>now.d&&!isDinner(x.p)).sort((a,b)=>a.d<b.d?-1:1);
+    const dinner=ps.filter(x=>x.d===now.d&&isDinner(x.p)).map(x=>x.p);
+    const body=today.length?today.map(p=>postHTML(p,s.name,'오늘')).join('')
+      :`<div class="empty"><b>${wk?'아직 안 올라왔어요':'오늘은 주말이에요'}</b>${wk?'보통 오전에 올라와요. 이 페이지를 열어두면 알아서 다시 불러와요.':'평일 오전에 다시 확인해요.'}</div>`;
+    const more=later.length?`<details${today.length?'':' open'}><summary>미리 올라온 메뉴 ${later.length}개</summary>${later.map(x=>`<div style="margin-top:10px">${postHTML(x.p,s.name,lbl(x.d))}</div>`).join('')}</details>`:'';
+    const din=dinner.length?`<details><summary>오늘 석식</summary>${dinner.map(p=>`<div style="margin-top:10px">${postHTML(p,s.name,'석식')}</div>`).join('')}</details>`:'';
+    return`<section class="card" data-k="${k?'b':'a'}"><div class="ch"><b>${esc(s.name)}</b><a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.place||'네이버 플레이스')} ↗</a></div>${body}${din}${more}</section>`;
+  }).join('');
+}
+function load(){
+  return fetch('lunch.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j){DATA=j;render()}else if(!DATA)render()}).catch(()=>{if(!DATA)render()});
+}
+// 사진 크게 보기 (스와이프 · 화살표 키)
+let LB={g:0,i:0};
+function lbShow(){const G=GAL[LB.g];if(!G)return;const b=$('#lb');b.querySelector('img').src=G.l[LB.i];b.querySelector('img').setAttribute('referrerpolicy','no-referrer');b.querySelector('.t').textContent=G.t;b.querySelector('.n').textContent=G.l.length>1?`${LB.i+1} / ${G.l.length}`:'';b.hidden=false;document.body.style.overflow='hidden'}
+function lbGo(d){const n=GAL[LB.g].l.length;LB.i=(LB.i+d+n)%n;lbShow()}
+function lbClose(){$('#lb').hidden=true;document.body.style.overflow=''}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-g]');if(t){LB={g:+t.dataset.g,i:+t.dataset.i};lbShow();return}
+  const h=e.target.closest('[data-href]');if(h){window.open(h.dataset.href,'_blank','noopener')}
+});
+$('#lb').addEventListener('click',e=>{if(e.target.closest('.p'))lbGo(-1);else if(e.target.closest('.nx'))lbGo(1);else if(e.target.closest('.x')||e.target===$('#lb'))lbClose();else if(e.target.tagName==='IMG'){const r=e.target.getBoundingClientRect();lbGo(e.clientX<r.left+r.width/2?-1:1)}});
+let tx=null;$('#lb').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('#lb').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>45)lbGo(dx<0?1:-1)});
+addEventListener('keydown',e=>{if($('#lb').hidden)return;if(e.key==='Escape')lbClose();else if(e.key==='ArrowRight')lbGo(1);else if(e.key==='ArrowLeft')lbGo(-1)});
+load();
+setInterval(()=>{if(!document.hidden&&$('#lb').hidden)load()},5*60e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+</script>
+</body>
+</html>

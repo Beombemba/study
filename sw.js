@@ -2,8 +2,8 @@
 // 화면 파일(html · json)은 인터넷이 되면 항상 최신을 받고, 실패하거나 3초 넘게 걸리면 저장본을 씀.
 // 그림 · 글꼴 · Firebase 스크립트는 저장본 우선. 문제 · 기록 데이터는 Firestore 자체 오프라인 저장(enablePersistence)이 맡음.
 // carry/(필기 이전)는 자기 서비스 워커가 따로 있음.
-const CACHE = "bmb-v11";
-const CORE = ["./", "index.html", "report.js", "manifest.webmanifest", "icon.png", "normal/", "normal/index.html", "b737/", "b737/index.html", "b737/content.json", "b737/schedule.json",
+const CACHE = "bmb-v12";
+const CORE = ["./", "index.html", "report.js", "manifest.webmanifest", "icon.png", "normal/", "normal/index.html", "b737/", "b737/index.html", "b737/content.json", "b737/schedule.json", "lunch/",
 "normal/img/fctm-fma-hdgsel.jpg", "normal/img/fctm-fma-lnav-vnav.jpg", "normal/img/pom-aor-capt.jpg", "normal/img/pom-aor-fo.jpg", "normal/img/pom-ch8-emerdes.jpg", "normal/img/pom-fig1-takeoff.jpg", "normal/img/pom-fig2-ils.jpg", "normal/img/pom-fig3-vnav.jpg", "normal/img/pom-fig4-vs.jpg", "normal/img/pom-fig5-ga.jpg", "normal/img/pom-scanflow.jpg"];
 const CDN = ["https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js", "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"];
 

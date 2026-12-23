@@ -525,6 +525,7 @@ const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 
 // ═══ ICONS (Lucide, stroke 2) ═══
 const ICP={
+food:'<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
   wrong:'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
   star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
   down:'<polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/>',
@@ -615,12 +616,12 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
 // ═══ AUTH (아이디 + 비번 직접 입력) ═══
 // 이 사이트에 있는 다른 학습 페이지 (로그인 없이 열림)
-const HUB=[['normal/','plane','B737 노말 연습','CPT · FFS 대본, 콜아웃, Limitations, 음성 연습'],['b737/','book','B737 기종교육','교안 과목별 정리'],['carry/','folder','필기 이전','개정판 매뉴얼에 기존 필기 옮기기']];
+const HUB=[['normal/','plane','B737 노말 연습','CPT · FFS 대본, 콜아웃, Limitations, 음성 연습'],['b737/','book','B737 기종교육','교안 과목별 정리'],['carry/','folder','필기 이전','개정판 매뉴얼에 기존 필기 옮기기'],['lunch/','food','오늘 점심','밥플러스 · 쿡킹포유 메뉴 사진']];
 function launchHTML(){
   let lim='';
   if(canAccess('__lim')){const sk=limSkip(),all=LIM.map(c=>({...c,_k:limKey(c)})).filter(c=>!sk[c._k]),st=limStats(all),due=st.due+Math.min(st.nw,20);
     lim=`<button id="lt-lim" class="lt">${I('book','ico-s')}<span><b>Limitations 암기</b><small>${due?'오늘 복습 '+due+'장':'POM 4장 구술'}</small></span></button>`}
-  const tile=([h,ic,t])=>`<a class="lt" href="${h}">${I(ic,'ico-s')}<span><b>${t.replace('B737 ','')}</b><small>${{'normal/':'대본 · 콜 · 기준','b737/':'교안 정리','carry/':'매뉴얼 개정'}[h]}</small></span></a>`;
+  const tile=([h,ic,t])=>`<a class="lt" href="${h}">${I(ic,'ico-s')}<span><b>${t.replace('B737 ','')}</b><small>${{'normal/':'대본 · 콜 · 기준','b737/':'교안 정리','carry/':'매뉴얼 개정','lunch/':'밥플러스 · 쿡킹포유'}[h]}</small></span></a>`;
   return`<nav class="launch" aria-label="바로가기">${lim}${HUB.map(tile).join('')}</nav>`;
 }
 const hubLinks=()=>HUB.map(([h,ic,t,d])=>`<a class="tool" href="${h}" style="text-decoration:none">${I(ic,'ico-s')}<span class="tool-t">${t}<span class="meta" style="font-weight:500">${d}</span></span>${I('cr','ico-s')}</a>`).join('');
