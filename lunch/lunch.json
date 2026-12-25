@@ -20,21 +20,28 @@
     },
     {
      "id": "115680540",
-     "title": "12/24 (목) 메뉴",
-     "text": "",
+     "title": "12/24 (목) 중식메뉴",
+     "text": "맛있게 드세요 😄",
      "date": "2026-12-21T15:05+09:00",
      "images": [
-      "https://k.kakaocdn.net/dn/bByfux/dJMcabGIjZb/7sr1LqnQ4d77ni6asK5Nqk/img_xl.jpg",
-      "https://k.kakaocdn.net/dn/bByfux/dJMcabGIjZb/7sr1LqnQ4d77ni6asK5Nqk/img_s.jpg",
-      "https://k.kakaocdn.net/dn/bByfux/dJMcabGIjZb/7sr1LqnQ4d77ni6asK5Nqk/img_m.jpg",
-      "https://k.kakaocdn.net/dn/bByfux/dJMcabGIjZb/7sr1LqnQ4d77ni6asK5Nqk/img_l.jpg",
-      "https://k.kakaocdn.net/dn/bG0GD3/dJMcadksOZ1/3XR9a3Zn3ljy2G6kyByQ8k/img_xl.jpg",
-      "https://k.kakaocdn.net/dn/bG0GD3/dJMcadksOZ1/3XR9a3Zn3ljy2G6kyByQ8k/img_s.jpg",
-      "https://k.kakaocdn.net/dn/bG0GD3/dJMcadksOZ1/3XR9a3Zn3ljy2G6kyByQ8k/img_m.jpg",
-      "https://k.kakaocdn.net/dn/bG0GD3/dJMcadksOZ1/3XR9a3Zn3ljy2G6kyByQ8k/img_l.jpg"
+      "https://k.kakaocdn.net/dn/H3ci9/dJMcacS7Stz/ky4bJu0kveqUxFFC9d4bWK/img_xl.jpg",
+      "https://k.kakaocdn.net/dn/H3ci9/dJMcacS7Stz/ky4bJu0kveqUxFFC9d4bWK/img_s.jpg",
+      "https://k.kakaocdn.net/dn/H3ci9/dJMcacS7Stz/ky4bJu0kveqUxFFC9d4bWK/img_m.jpg",
+      "https://k.kakaocdn.net/dn/H3ci9/dJMcacS7Stz/ky4bJu0kveqUxFFC9d4bWK/img_l.jpg",
+      "https://k.kakaocdn.net/dn/bUk0bz/dJMcahmXoBo/L5jKknqxSAZOu8HTu2ZnA1/img_xl.jpg",
+      "https://k.kakaocdn.net/dn/bUk0bz/dJMcahmXoBo/L5jKknqxSAZOu8HTu2ZnA1/img_s.jpg",
+      "https://k.kakaocdn.net/dn/bUk0bz/dJMcahmXoBo/L5jKknqxSAZOu8HTu2ZnA1/img_m.jpg",
+      "https://k.kakaocdn.net/dn/bUk0bz/dJMcahmXoBo/L5jKknqxSAZOu8HTu2ZnA1/img_l.jpg",
+      "https://k.kakaocdn.net/dn/wSGQE/dJMcabz0IIV/deG1iGlo7UO2pCciDQcdwk/img_xl.jpg",
+      "https://k.kakaocdn.net/dn/wSGQE/dJMcabz0IIV/deG1iGlo7UO2pCciDQcdwk/img_s.jpg",
+      "https://k.kakaocdn.net/dn/wSGQE/dJMcabz0IIV/deG1iGlo7UO2pCciDQcdwk/img_m.jpg",
+      "https://k.kakaocdn.net/dn/wSGQE/dJMcabz0IIV/deG1iGlo7UO2pCciDQcdwk/img_l.jpg",
+      "https://k.kakaocdn.net/dn/bAFzcr/dJMcahG3zBH/P5heMokpXmie3UUHcqxIc1/img_xl.jpg",
+      "https://k.kakaocdn.net/dn/bAFzcr/dJMcahG3zBH/P5heMokpXmie3UUHcqxIc1/img_s.jpg",
+      "https://k.kakaocdn.net/dn/bAFzcr/dJMcahG3zBH/P5heMokpXmie3UUHcqxIc1/img_m.jpg",
+      "https://k.kakaocdn.net/dn/bAFzcr/dJMcahG3zBH/P5heMokpXmie3UUHcqxIc1/img_l.jpg"
      ],
-     "url": "https://pf.kakao.com/_xbSqDn/115680540",
-     "today": true
+     "url": "https://pf.kakao.com/_xbSqDn/115680540"
     },
     {
      "id": "115680521",
@@ -100,7 +107,6 @@
      "url": "https://pf.kakao.com/_xbSqDn/110700580"
     }
    ],
-   "got": "2026-12-24",
    "fetched": "2026-12-24T10:09+09:00"
   },
   {
@@ -116,13 +122,12 @@
      "images": [
       "https://ldb-phinf.pstatic.net/20261224_231/1798073985040h9od2_JPEG/IMG_0366.jpg"
      ],
-     "url": "https://m.place.naver.com/restaurant/2004631119/feed",
-     "today": true
+     "url": "https://m.place.naver.com/restaurant/2004631119/feed"
     }
    ],
    "got": "2026-12-24",
    "fetched": "2026-12-24T10:09+09:00"
   }
  ],
- "updated": "2026-12-24T10:09+09:00"
+ "updated": "2026-12-25T10:24+09:00"
 }

@@ -1,4 +1,4 @@
 kakao 200 items=5
-naver 200 len=407962
+naver 200 len=408077
 naver typenames {"Panorama": 1, "PlaceDetailBase": 1, "PlaceMenuItem": 1, "PlaceMenuCategory": 2, "FsasReview": 3, "VisitorReviewStatsResult": 1, "SubwayStationInfo": 1, "InnerRoute": 8, "BusStation": 6, "RestaurantSeatItems": 1, "InformationFacilities": 6, "PlaceDetailTopPhotoItem": 10, "PhotoViewerItemAuthor": 5, "Query": 1, "Feed": 1}
 naver sample keys __typename,type,feedId,title,desc,category,period,media,isDeleted,isPinned,relativeCreated,createdString,blogId,id,isLikeEnabled,thumbnail,isBanner,banner,couponPromotionSeq
