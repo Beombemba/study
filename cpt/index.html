@@ -42,15 +42,16 @@ h2{font-size:17px;margin:28px 14px 8px;scroll-margin-top:76px}
 .refs+.cap{border-top:1px solid var(--line)}
 .end{padding:20px 14px;color:var(--sub);font-size:14.5px}
 dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--bg);color:var(--ink)}
+[hidden]{display:none!important}
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:rgb(0 0 0/.55)}
 @media(min-width:760px){dialog{width:760px;margin:auto;height:94%;border-radius:12px}}
 .dh{flex:none;background:var(--card);border-bottom:1px solid var(--line)}
-.dt{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px}
+.dt{display:flex;align-items:center;gap:6px;padding:8px 8px 8px 14px}
 .dt div{flex:1;min-width:0;line-height:1.3}
 .dt b{display:block;font-size:17px}
 .dt span{font-size:14px;color:var(--sub);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dt button{flex:none;min-width:52px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:15px;padding:0 12px}
+.dt button{flex:none;min-width:48px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:15px;padding:0 10px}
 .sib{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px;scrollbar-width:none}
 .sib button{flex:none;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:none;font-size:14.5px;font-weight:600;white-space:nowrap}
 .sib button[aria-current]{background:var(--ink);color:var(--card);border-color:var(--ink)}
@@ -93,7 +94,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
 <header class="bar"><div class="hb"><a href="../normal/#home">‹ 목차</a><b id="now"></b></div></header>
 <main id="main"><div class="top"><h1>CPT 레슨 자료</h1><p>불러오는 중</p></div></main>
 <dialog id="dlg" aria-labelledby="dk">
- <div class="dh"><div class="dt"><div><b id="dk"></b><span id="dn"></span></div><button id="dz" aria-pressed="false">크게</button><button id="dx">닫기</button></div><div class="sib" id="ds"></div></div>
+ <div class="dh"><div class="dt"><div><b id="dk"></b><span id="dn"></span></div><button id="dw">글로</button><button id="dz" aria-pressed="false">크게</button><button id="dx">닫기</button></div><div class="sib" id="ds"></div></div>
  <div class="db" id="db" tabindex="-1"><div class="in" id="di"></div></div>
 </dialog>
 <script>
@@ -126,18 +127,19 @@ function lesson(l){
     if(it.miss)b+=`<p class="miss"${it.m.length||it.r.length?'':' style="padding-top:10px"'}>여기 없는 자료: ${esc(it.miss.join(', '))}</p>`;
     b+='</section>'});
   h+='<div class="jump">'+J.map(j=>`<button data-j="${j[1]}">${j[0]}</button>`).join('')+'</div>'+b;
-  h+='<p class="end">POM · FCTM · QRH · TIP은 원본 쪽을 자른 그림이고, FOM(REV 45) · FCOM · MEL(REV 31)은 원문 글자를 옮긴 것입니다. 실제 운항에는 회사 최신본을 쓰세요.</p>';
+  h+='<p class="end">모두 원본 쪽을 자른 그림이에요. FOM과 FCOM은 ‘글로’를 누르면 큰 글씨로 볼 수 있어요. 실제 운항에는 회사 최신본을 쓰세요.</p>';
   $('main').innerHTML=h;fill($('main'));
 }
-function open(id,it){
-  const r=D.R[id];sib=it?[...it.m.map(m=>[m[0],m[1]]),...it.r.map(x=>[x,D.R[x].k])]:null;
+let txt=false,now=0;
+function open(id,it,t){
+  const r=D.R[id];now=id;txt=!!r.h&&(!r.p||!!t);$('dw').hidden=!(r.h&&r.p);$('dw').textContent=txt?'원본':'글로';sib=it?[...it.m.map(m=>[m[0],m[1]]),...it.r.map(x=>[x,D.R[x].k])]:null;
   $('dk').textContent=(sib&&sib.find(x=>x[0]===id)||[0,r.k])[1];$('dk').style.color=`var(--${r.b})`;$('dn').textContent=r.t;
   $('ds').innerHTML=sib&&sib.length>1?sib.map(x=>`<button data-r="${x[0]}"${x[0]===id?' aria-current="true"':''}>${esc(x[1])}</button>`).join(''):'';
   let h=r.n?`<div class="note">${esc(r.n)}</div>`:'';
-  if(r.toc)h+=`<details class="toc"><summary>목차 ${r.toc.length}개</summary>${r.toc.map((t,k)=>`<button data-t="${k}">${esc((t[0]?t[0]+' ':'')+t[1])}</button>`).join('')}</details>`;
-  if(r.h)h+=`<div class="txt">${r.h}</div>`;
+  if(r.toc&&!(txt&&r.p))h+=`<details class="toc"><summary>목차 ${r.toc.length}개</summary>${r.toc.map((t,k)=>`<button data-t="${k}">${esc((t[0]?t[0]+' ':'')+t[1])}</button>`).join('')}</details>`;
+  if(txt)h+=`<div class="txt">${r.h}</div>`;
   else h+=r.p.map((p,j)=>`<div class="lab">${esc(r.b==='TIP'?p.l:r.b+' '+p.l)}</div><div class="pg-img" id="p${j}"><img data-s="${p.s}" data-k="${p.k}" width="${p.w}" height="${p.h}" alt="${esc(r.b+' '+p.l+' '+r.t)}">${(r.toc||[]).map((t,k)=>t[2]===j?`<i class="mk" id="m${k}" style="top:${t[3]*100}%"></i>`:'').join('')}</div>`).join('')+'<div style="height:48px"></div>';
-  $('di').innerHTML=h;fill($('di'));$('dz').hidden=!!r.h;zoom(false);
+  $('di').innerHTML=h;fill($('di'));$('dz').hidden=txt;zoom(false);
   if(!$('dlg').open)$('dlg').showModal();
   $('db').scrollTo(0,0);const c=$('ds').querySelector('[aria-current]');if(c)$('ds').scrollLeft=c.offsetLeft-60;$('db').focus({preventScroll:true});
 }
@@ -156,9 +158,10 @@ document.addEventListener('click',e=>{
   const r=e.target.closest('[data-r]'),j=e.target.closest('[data-j]'),t=e.target.closest('[data-t]');
   if(r){const inD=r.closest('dialog');if(inD){location.replace('#r'+r.dataset.r)}else go(r.dataset.r,+r.dataset.i)}
   else if(j)$(j.dataset.j).scrollIntoView({block:'start'});
-  else if(t){const R=D.R[+location.hash.slice(2)],x=R.toc[t.dataset.t];t.closest('details').open=false;const el=R.h?$(x[2]):$('m'+t.dataset.t);if(el)$('db').scrollTop+=el.getBoundingClientRect().top-$('db').getBoundingClientRect().top-6}
+  else if(t){const R=D.R[+location.hash.slice(2)],x=R.toc[t.dataset.t];t.closest('details').open=false;const el=txt?$(x[2]):$('m'+t.dataset.t);if(el)$('db').scrollTop+=el.getBoundingClientRect().top-$('db').getBoundingClientRect().top-6}
 });
 $('dx').onclick=shut;$('dlg').addEventListener('cancel',e=>{e.preventDefault();shut()});
+$('dw').onclick=()=>open(now,from,!txt);
 $('dz').onclick=()=>zoom(!$('di').classList.contains('z'));
 $('di').addEventListener('dblclick',e=>{if(e.target.tagName==='IMG'){const b=e.target.getBoundingClientRect();zoom(!$('di').classList.contains('z'),(e.clientX-b.left)/b.width)}});
 function start([L,R]){
