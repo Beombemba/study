@@ -98,9 +98,13 @@ button{font:inherit;color:inherit}
   </section>
   <section class="today" id="today" hidden></section>
   <section class="tnn" id="tnn" hidden></section>
+  <div class="newb"><h2>12/29 업데이트</h2><p>새 교안 4개와 현행 QRH로 다시 맞춰 봤어요. 틀린 곳을 고치고 아래 장을 새로 넣었어요.</p><div class="go"><button data-go="air-12">Air · QRH 한눈에</button><button data-go="ai-13">Anti-ice · QRH 한눈에</button><button data-go="qc-3">외워서 하는 체크리스트 모음</button><button data-go="qc-14">QRH 확인 문제 5개</button></div></div>
   <div id="cards"></div>
   <div class="legend">
     <h3>표시 읽는 법</h3>
+    <div class="kx"><article><strong class="hn">250kt</strong> 숫자·한도 <strong class="hx">금지</strong> 하지 말 것 <strong class="hy">핵심어</strong> 그 줄에서 가장 중요한 말</article></div>
+    <div>💡 핵심 · ⚠️ 주의 · ⛔ 금지 · 🪤 헷갈리는 함정 · 🧠 외워서 바로 하는 것</div>
+    <div><mark class="qr">QRH 7.28</mark> 현행 QRH(2026.09.30 개정)와 맞춰 본 부분 (숫자는 QRH 쪽 번호)</div>
     <div><mark class="fix">FCOM 수정</mark> PPT 내용이 FCOM과 달라서 FCOM대로 고친 부분</div>
     <div><mark class="fc">FCOM</mark> PPT에 없거나 짧아서 FCOM 내용을 보탠 부분</div>
     <div><mark class="pom">POM 4.1.4</mark> 회사 POM에서 가져온 절차·콜아웃·리밋 (숫자는 POM 장 번호). 과목마다 "POM으로 보는 회사 절차·리밋" 장에 모았어요.</div>
@@ -201,7 +205,7 @@ article h4{color:var(--acci);font-size:16px}
 article h4::before{content:"▸ ";color:var(--acc)}
 article li::marker{color:var(--acc)}
 article ol>li::marker{font-weight:700}
-article strong{background:linear-gradient(transparent 58%,var(--hi) 58%);padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+article strong{font-weight:700}
 article th strong,article .task-list strong{background:none}
 th{background:var(--accs);color:var(--acci)}
 tbody tr:nth-child(even) td{background:light-dark(#faf9f6,#1b1f23)}
@@ -244,6 +248,49 @@ article h3{scroll-margin-top:calc(var(--dh,56px) + 16px)}
 .tnn .go button{background:light-dark(#fff4e5,#3a2408);border:1px solid light-dark(#f4c27a,#7a4a10);color:light-dark(#8a4a00,#ffcc80);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;min-height:34px}
 .tnn .tip{font-size:13px;color:var(--mute);margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line)}
 </style>
+<style>
+/* 읽기 편의 v3: 형광펜 색에 뜻을 줌 · 주의 상자 · 단계 번호 · 그림 설명 */
+:root{--nb:light-dark(#dcebff,#143456);--ni:light-dark(#0b4a94,#a9d1ff);--xb:light-dark(#ffe1e1,#4a1a1d);--xi:light-dark(#b01522,#ffb3b3);--wb:light-dark(#fff4dc,#33260b);--wi:light-dark(#8a5200,#ffd083);--wl:#f0a020;--vb:light-dark(#f0eafe,#261b42);--vi:light-dark(#5b21b6,#d3c2ff);--vl:#8b5cf6;--tb:light-dark(#fdeaf5,#3a1530);--ti:light-dark(#a01474,#ffb3e2);--tl:#e0489f}
+article strong.hy{background:linear-gradient(transparent 56%,var(--hi) 56%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+article strong.hn{background:var(--nb);color:var(--ni);border-radius:4px;padding:1px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+article strong.hx{background:var(--xb);color:var(--xi);border-radius:4px;padding:1px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+article .pg{font-size:.78em;font-weight:400;color:var(--mute);white-space:nowrap}
+article h1 .pg{font-size:.45em;margin-left:.3em}
+article,.pn{word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:700px){article th{white-space:normal}}
+article p.cap{margin:-8px 0 20px;font-size:13.5px;line-height:1.5;color:var(--mute);padding-left:10px;border-left:2px solid var(--line)}
+article p.cap em{font-style:normal}
+article ul>li{margin:5px 0}
+article ol{list-style:none;counter-reset:st;padding-left:0}
+article ol>li{counter-increment:st;position:relative;padding:3px 0 7px 36px}
+article ol>li::before{content:counter(st);position:absolute;left:0;top:4px;width:25px;height:25px;border-radius:50%;background:var(--acc);color:light-dark(#fff,#0e1012);font:700 13px/25px system-ui;text-align:center}
+article ol>li:not(:last-child)::after{content:"";position:absolute;left:12px;top:31px;bottom:-2px;width:2px;background:var(--accs)}
+article li.co,article p.co{list-style:none;margin:8px 0;padding:9px 12px;border-radius:8px;border-left:4px solid var(--wl);background:var(--wb)}
+article ul>li.co{margin-left:-1em}
+article ol>li.co{padding-left:44px}article ol>li.co::before{left:9px;top:10px}
+article .co.cr{border-left-color:#d1242f;background:var(--xb)}
+.bx{border-radius:12px;padding:12px 15px;margin:16px 0;border:1px solid var(--bl);border-left-width:5px;background:var(--bb);--bl:var(--acc);--bb:var(--accs);--bi:var(--acci)}
+.bx .bt{display:block;color:var(--bi);font-size:15px;margin-bottom:3px}
+.bx .bt::before{margin-right:6px}
+.bx p{margin:4px 0}.bx ol,.bx ul{margin:6px 0 2px}
+.bx.key .bt::before{content:"💡"}
+.bx.warn{--bl:var(--wl);--bb:var(--wb);--bi:var(--wi)}.bx.warn .bt::before{content:"⚠️"}
+.bx.stop{--bl:#d1242f;--bb:var(--xb);--bi:var(--xi)}.bx.stop .bt::before{content:"⛔"}
+.bx.why{--bl:var(--vl);--bb:var(--vb);--bi:var(--vi)}.bx.why .bt::before{content:"❓"}
+.bx.trap{--bl:var(--tl);--bb:var(--tb);--bi:var(--ti)}.bx.trap .bt::before{content:"🪤"}
+.bx.mem{--bl:#d1242f;--bb:var(--panel);--bi:var(--xi);border-width:2px;border-left-width:6px}.bx.mem .bt::before{content:"🧠"}
+.bx.mem ol>li::before{background:#d1242f;color:#fff}.bx.mem ol>li:not(:last-child)::after{background:var(--xb)}
+mark.qr{background:light-dark(#fdefe6,#3a1d0e);color:light-dark(#9a3412,#ffc4a3)}
+.ans{margin:6px 0 20px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:0 14px}
+.ans summary{cursor:pointer;padding:10px 0;font-weight:600;color:var(--acci);min-height:44px}
+.ans p{margin:0 0 10px}
+.legend .kx{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.legend article{max-width:none;display:contents}
+.newb{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:12px;padding:12px 16px;margin:10px 0 6px}
+.newb h2{margin:0;font-size:14px}.newb p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.newb .go{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.newb .go button{background:var(--accs);color:var(--acci);border:0;border-radius:999px;padding:6px 12px;font-size:13px;min-height:34px;cursor:pointer}
+</style>
 <main id="search" class="wrap" hidden><div class="res" id="res"></div></main>
 <div class="wrap load" id="load">불러오는 중…</div>
 
@@ -266,6 +313,7 @@ const GROUPS=[
 ];
 const GID=['sys','nnc','lvo','perf','etc'],GOF={};GROUPS.forEach((g,i)=>g[2].forEach(k=>GOF[k]=GID[i]));
 const setG=k=>{const g=GOF[k];if(g&&g!=='sys')document.documentElement.dataset.g=g;else delete document.documentElement.dataset.g};
+const nopg=t=>t.replace(/\s*\((?:교안 ?)?p\.[^)]*\)/g,'').replace(/\s*\[(?:FCOM|QRH|POM)\]\s*$/,'').trim();
 const LT=/\b(amber|green|blue|red|white|cyan|magenta)\b/gi;
 const LT1=/\b(amber|green|blue|red|white|cyan|magenta)\b/i;
 function lights(root){
@@ -273,10 +321,33 @@ function lights(root){
   const ns=[];while(w.nextNode())ns.push(w.currentNode);
   for(const n of ns){const f=document.createElement('span');f.innerHTML=esc(n.nodeValue).replace(LT,m=>`<span class="lt lt-${m.toLowerCase()}">${m}</span>`);n.replaceWith(...f.childNodes)}
 }
+// 형광펜: 숫자·한도 = 파랑, 하지 말 것 = 빨강, 핵심어 = 노랑(한 줄에 하나만)
+const NOPE=/마세요|금지|말기|말고|하지 않|쓰지 않|불가|못 써|못 쓰|안 돼|권장 안|권장하지 않|do not/i;
+const NUMS=/\d[\d,.]*\s*(?:ft|kt|knots|psi|°C|°F|%|분|초|시간|일|kg|lbs|NM|SM|m\b|Hz|CPS|V\b|A\b|K\b|RPM|units|fpm|ppm|도\b)|FL\s?\d{2,3}|M?\.\d{2}\b|[±−]\s?\d/;
+function paint(root){
+  root.querySelectorAll('.task-list label').forEach(l=>{const s=document.createElement('span');s.append(...[...l.childNodes].filter(n=>n.nodeName!=='INPUT'));l.append(s)});
+  root.querySelectorAll('strong').forEach(b=>{
+    if(b.closest('th,h1,h3,h4,.bt,summary,.pn')||b.querySelector('mark'))return;
+    const t=b.textContent;
+    if(NOPE.test(t)){b.classList.add('hx');return}
+    if(b.closest('td:first-child'))return;
+    if(NUMS.test(t)&&t.length<60){b.classList.add('hn');return}
+    const box=b.closest('li,p,td');
+    if(t.length<=40&&box&&!box.dataset.y){b.classList.add('hy');box.dataset.y=1}
+  });
+  root.querySelectorAll('li,p').forEach(e=>{const t=e.textContent.trim();
+    if(e.closest('.bx,.task-list,td'))return;
+    if(/^(?:⚠|WARNING)/.test(t))e.classList.add('co','cr');else if(/^CAUTION/.test(t))e.classList.add('co')});
+  root.querySelectorAll('ol[start]').forEach(o=>{o.style.counterReset='st '+(o.start-1)});
+  root.querySelectorAll('p>em:only-child').forEach(e=>{if(/^(?:원본|교안|안전공지)/.test(e.textContent)&&e.parentElement.textContent.trim()===e.textContent.trim())e.parentElement.classList.add('cap')});
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/p\.\d/.test(n.nodeValue)&&!n.parentElement.closest('.pg,button')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const ns=[];while(w.nextNode())ns.push(w.currentNode);
+  for(const n of ns){const s=esc(n.nodeValue).replace(/\((?:교안 ?)?p\.\d[\d–·, ]*(?:,? ?(?:CI|QRH)[\w\s.–]*)?\)/g,'<span class="pg">$&</span>');if(s.includes('<span')){const f=document.createElement('span');f.innerHTML=s;n.replaceWith(...f.childNodes)}}
+}
 function intoc(){
   const hs=[...$('#art').querySelectorAll(':scope > h3')];if(hs.length<4)return;
   const nav=document.createElement('nav');nav.className='intoc';nav.setAttribute('aria-label','이 장 목차');
-  nav.innerHTML='<b>이 장에서</b>'+hs.map((h,j)=>`<button type="button" data-j="${j}">${esc(h.textContent.replace(/\s*(FCOM 수정|FCOM|POM [\d.,\s]+|안전공지[\s\d-]+)\s*$/,'').trim())}</button>`).join('');
+  nav.innerHTML='<b>이 장에서</b>'+hs.map((h,j)=>`<button type="button" data-j="${j}">${esc(h.textContent.replace(/\s*\((?:교안 ?)?p\.[^)]*\)/g,'').replace(/(?:\s*(?:FCOM 수정|FCOM(?: [A-Z]+[\s\d.]*)?|\[?QRH\]?(?: [\d.–]+)?|QRH CI[\d.]+|POM [\d.,\s–]+|안전공지[\s\d-]+))+\s*$/,'').trim())}</button>`).join('');
   nav.onclick=e=>{const b=e.target.closest('button');if(b)hs[+b.dataset.j].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
   $('#art h1').after(nav);
 }
@@ -288,7 +359,7 @@ function ckbar(k,i){
   bs.forEach(b=>b.addEventListener('change',up));up();
   $('#art').querySelector('.task-list').before(bar);
 }
-const TNN=[["ABORTED ENGINE START", ["eng-7"], "", "IRS FAULT", ["qa-7"], ""], ["EEC ALTERNATE MODE", ["eng-2"], "", "FUEL LEAK ENGINE", ["fuel-13"], ""], ["ENGINE FAILURE/SHUTDOWN", ["qa-1"], "", "FUEL QUANTITY INDICATION INOP / FUEL TEMP LOW", ["fuel-6"], ""], ["ENGINE FIRE, SEVERE DAMAGE OR SEPARATION", ["qa-2", "fire-3"], "", "FUEL PUMP LOW PRESSURE / IMBAL", ["fuel-3", "fuel-11"], ""], ["ENGINE LIMIT/SURGE/STALL", ["qa-3"], "", "LOSS OF SYSTEM A", ["hyd-2"], ""], ["ENGINE HIGH OIL TEMPERATURE · ENGINE LOW OIL PRESSURE", ["eng-5", "eng-6"], "", "LOSS OF SYSTEM B", ["hyd-2"], ""], ["ENGINE OVERHEAT", ["fire-2", "fire-3"], "", "MANUAL REVERSION", ["hyd-3"], ""], ["ENGINE TAILPIPE FIRE", ["fire-4"], "", "ANTISKID INOPERATIVE", ["qb-3"], ""], ["HIGH ENGINE VIBRATION", ["eng-5"], "", "AUTO BRAKE DISARM", ["qb-4"], ""], ["ENGINE IN-FLIGHT START", ["qa-4"], "", "LANDING GEAR LEVER WILL NOT MOVE UP AFTER TAKEOFF", ["qb-9"], ""], ["LOSS OF THRUST ON BOTH ENGINES", ["qa-5"], "", "MANUAL GEAR EXTENSION", ["qb-10"], ""], ["ONE ENGINE INOPERATIVE LANDING", [], "One Engine Inoperative", "PARTIAL OR ALL GEAR UP LANDING", ["qb-11"], ""], ["REVERSER · REVERSER UNLOCKED (IN FLIGHT)", ["eng-8"], "", "AUTO FAIL / UNSCHEDULED PRESSURIZATION CHANGE", ["air-7"], ""], ["SMOKE, FIRE OR FUMES", ["qc-9", "qc-10"], "", "CABIN ALTITUDE WARNING OR RAPID DEPRESSURIZATION", ["air-7"], "cabin altitude"], ["APU DET INOP / APU FIRE", ["fire-5"], "", "DITCHING", [], "ditching"], ["CARGO FIRE", ["fire-6"], "", "EMERGENCY DESCENT", [], "emergency descent"], ["SMOKE OR FUMES REMOVAL", ["qc-11"], "", "FMC FAIL", ["qa-10"], ""], ["WHEEL WELL FIRE", ["qb-12", "fire-7"], "", "VOLCANIC ASH", [], "volcanic"], ["ALL FLAPS UP LANDING", ["fc-7"], "", "TAIL STRIKE", ["up-1"], ""], ["JAMMED OR RESTRICTED FLIGHT CONTROLS", ["fc-8"], "", "WINDOW DAMAGE", ["qa-6"], ""], ["FLIGHT CONTROL LOW PRESSURE", ["hyd-2"], "", "BLEED TRIP OFF", ["air-1", "air-2"], ""], ["LEADING EDGE FLAPS TRANSIT", ["fc-7"], "", "EQUIPMENT COOLING OFF", ["air-6"], ""], ["RUNAWAY STABILIZER", ["fc-3"], "", "PACK", ["qc-8", "air-4"], ""], ["SPEED BRAKE DO NOT ARM · STABILIZER OUT OF TRIM", ["fc-6", "fc-3"], "", "WING-BODY OVERHEAT", ["air-3"], ""], ["TRAILING EDGE FLAP ASYMMETRY", ["fc-7"], "", "ZONE TEMP", ["air-5"], ""], ["TRAILING EDGE FLAP DISAGREE", ["fc-7"], "", "ENGINE COWL ANTI-ICE · COWL VALVE OPEN · TAI INDICATION", ["ai-6"], ""], ["TRAILING EDGE FLAPS UP LANDING", ["fc-7"], "", "WING ANTI-ICE VALVE OPEN", ["ai-7"], ""], ["EVACUATION", [], "evacuation", "LOSS OF BOTH ENGINE DRIVEN GENERATORS", ["el-1", "el-3"], ""], ["AIRSPEED UNRELIABLE", ["fi-3"], "", "SOURCE OFF", ["el-1"], ""], ["DISPLAY FAILURE · DISPLAY SOURCE", ["fi-9"], "", "TR UNIT · TRANSFER BUS OFF", ["el-1", "el-2"], ""], ["ADS-B OUT FAILURE", ["qa-9"], "", "OVERWING DOOR", ["ag-8"], ""]];
+const TNN=[["ABORTED ENGINE START", ["eng-7"], "", "IRS FAULT", ["qa-7"], ""], ["EEC ALTERNATE MODE", ["eng-2"], "", "FUEL LEAK ENGINE", ["fuel-13"], ""], ["ENGINE FAILURE/SHUTDOWN", ["qa-1"], "", "FUEL QUANTITY INDICATION INOP / FUEL TEMP LOW", ["fuel-6"], ""], ["ENGINE FIRE, SEVERE DAMAGE OR SEPARATION", ["qa-2", "fire-3"], "", "FUEL PUMP LOW PRESSURE / IMBAL", ["fuel-3", "fuel-11"], ""], ["ENGINE LIMIT/SURGE/STALL", ["qa-3"], "", "LOSS OF SYSTEM A", ["hyd-3"], ""], ["ENGINE HIGH OIL TEMPERATURE · ENGINE LOW OIL PRESSURE", ["eng-5", "eng-6"], "", "LOSS OF SYSTEM B", ["hyd-3"], ""], ["ENGINE OVERHEAT", ["fire-2", "fire-3"], "", "MANUAL REVERSION", ["hyd-3"], ""], ["ENGINE TAILPIPE FIRE", ["fire-4"], "", "ANTISKID INOPERATIVE", ["qb-3"], ""], ["HIGH ENGINE VIBRATION", ["eng-5"], "", "AUTO BRAKE DISARM", ["qb-4"], ""], ["ENGINE IN-FLIGHT START", ["qa-4"], "", "LANDING GEAR LEVER WILL NOT MOVE UP AFTER TAKEOFF", ["qb-9"], ""], ["LOSS OF THRUST ON BOTH ENGINES", ["qa-5"], "", "MANUAL GEAR EXTENSION", ["qb-10"], ""], ["ONE ENGINE INOPERATIVE LANDING", [], "One Engine Inoperative", "PARTIAL OR ALL GEAR UP LANDING", ["qb-11"], ""], ["REVERSER · REVERSER UNLOCKED (IN FLIGHT)", ["eng-8"], "", "AUTO FAIL / UNSCHEDULED PRESSURIZATION CHANGE", ["air-12", "air-7"], ""], ["SMOKE, FIRE OR FUMES", ["qc-9", "qc-10"], "", "CABIN ALTITUDE WARNING OR RAPID DEPRESSURIZATION", ["air-12", "air-7"], "cabin altitude"], ["APU DET INOP / APU FIRE", ["fire-5"], "", "DITCHING", [], "ditching"], ["CARGO FIRE", ["fire-6"], "", "EMERGENCY DESCENT", [], "emergency descent"], ["SMOKE OR FUMES REMOVAL", ["qc-11"], "", "FMC FAIL", ["qa-10"], ""], ["WHEEL WELL FIRE", ["qb-12", "fire-7"], "", "VOLCANIC ASH", [], "volcanic"], ["ALL FLAPS UP LANDING", ["fc-7"], "", "TAIL STRIKE", ["qb-14", "up-1"], ""], ["JAMMED OR RESTRICTED FLIGHT CONTROLS", ["fc-8"], "", "WINDOW DAMAGE", ["ai-3", "qa-6"], ""], ["FLIGHT CONTROL LOW PRESSURE", ["hyd-2"], "", "BLEED TRIP OFF", ["air-12", "air-1"], ""], ["LEADING EDGE FLAPS TRANSIT", ["fc-7"], "", "EQUIPMENT COOLING OFF", ["air-12", "air-6"], ""], ["RUNAWAY STABILIZER", ["fc-3"], "", "PACK", ["qc-8", "air-4", "air-12"], ""], ["SPEED BRAKE DO NOT ARM · STABILIZER OUT OF TRIM", ["fc-6", "fc-3"], "", "WING-BODY OVERHEAT", ["air-3"], ""], ["TRAILING EDGE FLAP ASYMMETRY", ["fc-7"], "", "ZONE TEMP", ["air-12", "air-5"], ""], ["TRAILING EDGE FLAP DISAGREE", ["fc-7"], "", "ENGINE COWL ANTI-ICE · COWL VALVE OPEN · TAI INDICATION", ["ai-13", "ai-6"], ""], ["TRAILING EDGE FLAPS UP LANDING", ["fc-7"], "", "WING ANTI-ICE VALVE OPEN", ["ai-13", "ai-7"], ""], ["EVACUATION", [], "evacuation", "LOSS OF BOTH ENGINE DRIVEN GENERATORS", ["el-1", "el-3"], ""], ["AIRSPEED UNRELIABLE", ["fi-3"], "", "SOURCE OFF", ["el-1"], ""], ["DISPLAY FAILURE · DISPLAY SOURCE", ["fi-9"], "", "TR UNIT · TRANSFER BUS OFF", ["el-1", "el-2"], ""], ["ADS-B OUT FAILURE", ["qa-9"], "", "OVERWING DOOR", ["ag-8"], ""]];
 const kst=()=>{const d=new Date(Date.now()+9*36e5);return{d:d.toISOString().slice(0,10),t:d.toISOString().slice(11,16)}};
 const WD='일월화수목금토';
 function plan(){
@@ -336,14 +407,14 @@ function chapter(k,i){
   const s=D.find(x=>x.k===k);if(!s)return home();
   i=Math.max(0,Math.min(s.c.length-1,i|0));
   tabs(k);show('subj');setG(k);
-  $('#toc').innerHTML='<h2>'+esc(s.n)+'</h2>'+s.c.map((c,j)=>`<button class="chip" data-go="${k}-${j}" aria-current="${j===i}">${esc(c.s)}</button>`).join('');
+  $('#toc').innerHTML='<h2>'+esc(s.n)+'</h2>'+s.c.map((c,j)=>`<button class="chip" data-go="${k}-${j}" aria-current="${j===i}">${esc(nopg(c.s))}</button>`).join('');
   const c=s.c[i],p=s.c[i-1],n=s.c[i+1];
   $('#art').innerHTML=`<p class="kick">${esc(s.n)} · ${i+1} / ${s.c.length}</p><div class="cprog" aria-hidden="true">${s.c.map((_,j)=>`<i class="${j<i?'on':j===i?'cur':''}"></i>`).join('')}</div><h1>${esc(c.t)}</h1>${c.h}
-  <div class="pn"><button data-go="${k}-${i-1}" ${p?'':'disabled'}><small>이전</small>${p?esc(p.s):''}</button><button data-go="${k}-${i+1}" ${n?'':'disabled'}><small>다음</small>${n?esc(n.s):''}</button></div>`;
+  <div class="pn"><button data-go="${k}-${i-1}" ${p?'':'disabled'}><small>이전</small>${p?esc(nopg(p.s)):''}</button><button data-go="${k}-${i+1}" ${n?'':'disabled'}><small>다음</small>${n?esc(nopg(n.s)):''}</button></div>`;
   $('#art').querySelectorAll('img').forEach(im=>{im.onclick=()=>zoomImg(im)});
   const saved=store.get('chk-'+k+'-'+i)||[];
   $('#art').querySelectorAll('.task-list input').forEach((b,j)=>{b.disabled=false;b.checked=!!saved[j];b.onchange=()=>{store.set('chk-'+k+'-'+i,[...$('#art').querySelectorAll('.task-list input')].map(x=>x.checked))}});
-  lights($('#art'));ckbar(k,i);intoc();
+  paint($('#art'));lights($('#art'));ckbar(k,i);intoc();
   const cur=$('#toc [aria-current=true]');if(cur)cur.scrollIntoView({block:'nearest',inline:'center'});
   store.set('last-'+k,i);
   window.scrollTo(0,0);
