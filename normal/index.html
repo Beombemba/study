@@ -526,7 +526,15 @@ main:has(.step){padding-bottom:50vh}
 .gcv[aria-pressed=true]{color:var(--sp);border-color:var(--sp)}
 main[data-lv=gl] #scr,main[data-lv=gl] #gsum,main[data-lv=gl] .lx,main[data-lv=gl] .scr~details.more2{display:none}
 main[data-lv=scr] .gl,main[data-lv=gl] .lvw~.roles .gcv{display:none}
-main[data-lv=scr] .lfd,main[data-lv=gl] .lfd,main[data-lv=fd] .gl,main[data-lv=fd] #scr,main[data-lv=fd] #gsum,main[data-lv=fd] .lx,main[data-lv=fd] .scr~details.more2{display:none}
+main[data-lv=scr] .lfd,main[data-lv=gl] .lfd,main[data-lv=fd] .gl,main[data-lv=fd] #scr,main[data-lv=fd] #gsum,main[data-lv=fd] .lx,main[data-lv=fd] .scr~details.more2,main[data-lv=fq] .gl,main[data-lv=fq] #scr,main[data-lv=fq] #gsum,main[data-lv=fq] .lx,main[data-lv=fq] .lfd,main[data-lv=fq] .scr~details.more2,main:not([data-lv=fq]) .lfq{display:none}
+.lfq.in .gph{background:none;padding:0;box-shadow:none}
+.lfq{display:grid;gap:10px}.lfq .gph,.lfq details.more2,.lfq .foot{margin:0}
+.fqs h2{font-size:17px;font-weight:800;margin:0 0 4px}
+.fqr li{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:50px;padding:7px 0;border-top:1px solid var(--bd);font-size:16px;font-weight:600;line-height:1.3}
+.fqr li:first-child{border-top:0}.fqr small{display:block;font-size:13.5px;font-weight:500;color:var(--t2)}
+.fqr b{flex:none;max-width:62%;text-align:right;font-size:22px;font-weight:800;color:var(--sp);font-variant-numeric:tabular-nums}
+.fqr b.t{font-size:14.5px;font-weight:600;color:var(--t2)}
+@media(max-width:480px){.ltab>*{font-size:15px;padding:0 3px}}
 .bar[data-lv=gl] #stepBtn,.bar[data-lv=gl] #fq,.bar:not([data-lv=gl]) #gcvBtn{display:none}
 .ltab{display:flex;gap:2px;margin:18px 0 16px;border-bottom:1px solid var(--bd2)}
 .ltab>*{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 6px;font-size:16px;font-weight:700;color:var(--t2);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px}
@@ -1124,7 +1132,7 @@ function pomChips(key){
 const LANE = {CAPT:['capt','CAPT'],FO:['fo','F/O'],BOTH:['both','CAPT · F/O'],EXT:['ext','']};
 function renderSheet(id){
   const sh = SHEETS[id]; let n=0, ph=0, open=false; const L = sh.les ? lesPlan(id) : null;
-  let h = `${sh.les?lesHead(id,L):`<h1 class="hd1">${esc(sh.title)}</h1>`}${sh.les?glHTML(id,L)+lesFd(id,L):''}<div class="gsum" id="gsum" hidden></div>${sh.les?'':wbkHTML(id)}<div class="scr${S.sv==='bub'?'':' sheet'}" id="scr"><div class="lane" aria-hidden="true"><span></span><span>CAPT</span><span>F/O</span></div><div class="shd" aria-hidden="true"><span></span><span class="h2">CAPT</span><span class="h3">ATC · 객실 · 지상</span><span class="h4">F/O</span><span class="h5">메모</span><span class="h6">POM</span></div>`;
+  let h = `${sh.les?lesHead(id,L):`<h1 class="hd1">${esc(sh.title)}</h1>`}${sh.les?glHTML(id,L)+lesFd(id,L)+`<div class="lfq">${lesFq(sh,FLOW.find(x=>x.id===sh.les))}</div>`:''}<div class="gsum" id="gsum" hidden></div>${sh.les?'':wbkHTML(id)}<div class="scr${S.sv==='bub'?'':' sheet'}" id="scr"><div class="lane" aria-hidden="true"><span></span><span>CAPT</span><span>F/O</span></div><div class="shd" aria-hidden="true"><span></span><span class="h2">CAPT</span><span class="h3">ATC · 객실 · 지상</span><span class="h4">F/O</span><span class="h5">메모</span><span class="h6">POM</span></div>`;
   sh.lines.forEach((l,li)=>{
     if(l[0]==='_') return;
     if(l[0]==='#'){
@@ -1147,8 +1155,9 @@ function renderSheet(id){
   $('jump').innerHTML = phases(id).map((l,i)=>`<option value="ph-${id}-${i}">${esc(l[1])}</option>`).join('');
   applyView(); fqStrip(0);
 }
-const lvNow = () => ['scr','fd'].includes(S.lview) ? S.lview : 'gl';
-function lvSet(les){ const v=les?lvNow():''; main.dataset.lv=v; $('bar').dataset.lv=v; $('bar').hidden=v==='fd';
+const lvNow = () => { const o=SHEETS[S.tab]; return S.lview==='fq'&&o&&o.les&&!hasFq(o,FLOW.find(x=>x.id===o.les)) ? 'fd' : ['scr','fd','fq'].includes(S.lview) ? S.lview : 'gl'; };
+const lvDoc = () => ['fd','fq'].includes(lvNow());   // 대본 조작 막대가 필요 없는 탭
+function lvSet(les){ const v=les?lvNow():''; main.dataset.lv=v; $('bar').dataset.lv=v; $('bar').hidden=!!les&&lvDoc();
   main.querySelectorAll('.ltab button').forEach(b=>b.dataset.lv===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')); }
 function applyView(){
   $('meWho').value=S.me; $('svWho').value=S.sv==='bub'?'bub':'sheet'; $('gcvBtn').setAttribute('aria-pressed',!!S.gcover);
@@ -1255,7 +1264,22 @@ function lesHead(id, L){
   const cpt=o.g==='CPT', T=(v,t)=>`<button data-lv="${v}">${t}</button>`;
   return `<h1 class="hd1">${esc(sh.title)}</h1><p class="lead">${esc(o.s)} · ${lesLine(sh)}</p>`
     + (o.scr.length>1?`<nav class="pills" aria-label="비행편">${o.scr.map(k=>`<button data-lsw="${k}" aria-pressed="${k===id}">${esc(SHEETS[k].route)}</button>`).join('')}</nav>`:'')
-    + `<nav class="ltab" aria-label="${esc(o.t)} 자료">${cpt?`<a href="../cpt/#${o.id}" data-pip>훈련 항목</a>`:''}${T('gl','순서')}${T('scr','대본')}${T('fd',cpt?'비행 자료':'자료')}</nav>`;
+    + `<nav class="ltab" aria-label="${esc(o.t)} 자료">${cpt?`<a href="../cpt/#${o.id}" data-pip>훈련 항목</a>`:''}${T('gl','순서')}${T('scr','대본')}${T('fd',cpt?'비행 자료':'자료')}${hasFq(sh,o)?T('fq','주파수'):''}</nav>`;
+}
+/* '주파수' 탭: 비행 순서대로 출발 · 항로 · 도착 */
+const hasFq = (sh,o) => !!((o.freq&&o.freq.length)||(sh.fq&&sh.fq.length));
+function lesFq(sh, o){
+  const row=(n,f,sub)=>{ const t=!/^\d/.test(f), m=!t&&/^([\d. ·]+)(\(.*\))$/.exec(f); return `<li><span>${esc(n)}${m||sub?`<small>${esc(m?m[2].slice(1,-1):sub)}</small>`:''}</span><b${t?' class="t"':''}>${esc(m?m[1].trim():f)}</b></li>`; };
+  const sec=(t,rows)=>rows.length?`<section class="gph fqs"><h2>${t}</h2><ol class="fqr">${rows.join('')}</ol></section>`:'';
+  let h='';
+  if(o.freq&&o.freq.length){
+    const a0=o.freq[0][0], a1=o.freq[o.freq.length-1][0], G=a=>o.freq.filter(x=>x[0]===a).map(([,n,f])=>row(n,f.replace(' (아래 표)',''))), nm=a=>APT[a]?APT[a].n:a, co=FD[sh.les]&&FD[sh.les].co;
+    h += sec(`출발 · ${nm(a0)} <span class="rf">${a0}</span>`, G(a0).concat(co?[row('Company',co[0][0],co[0][1])]:[]))
+      + sec('항로', G('En route')) + sec(`도착 · ${nm(a1)} <span class="rf">${a1}</span>`, G(a1).concat(co?[row('Company',co[1][0],co[1][1])]:[]));
+  } else h += sec('비행 순서대로', sh.fq.map(e=>row(e[0],e[1])));
+  if(o.fnote) h += `<p class="foot">${esc(o.fnote)}</p>`;
+  const ap=lesApts(o);
+  return h + enrBlock() + aptBlock(ap);
 }
 /* '비행 자료' 탭: 숫자 · 주파수 · 나머지 참고 자료 */
 function lesFd(id, L){
@@ -1951,7 +1975,7 @@ function freqHTML(cur){
 function openFreq(){
   pdList=[]; const sh=SHEETS[S.tab];
   if(sh.les){
-    $('pd').innerHTML=`<div class="dt"><div><h2>주파수</h2><span class="rf">${esc(sh.title)}</span></div><button class="ib" data-x aria-label="닫기">${I('x')}</button></div><div class="sec" style="margin:0"><div class="tbl"><table><tbody>${sh.fq.map(e=>`<tr><td><b>${esc(e[0])}</b></td><td class="fv">${e[1]}</td></tr>`).join('')}</tbody></table></div>${enrBlock()}${lesApts(FLOW.find(f=>f.id===sh.les)).map(aptTable).join('')}</div>`;
+    $('pd').innerHTML=`<div class="dt"><div><h2>주파수</h2><span class="rf">${esc(sh.title)}</span></div><button class="ib" data-x aria-label="닫기">${I('x')}</button></div><div class="lfq in">${lesFq(sh,FLOW.find(f=>f.id===sh.les))}</div>`;
     $('pd').querySelector('[data-x]').onclick=()=>closeD($('pomDlg')); openD($('pomDlg')); $('pomDlg').scrollTop=0; return;
   }
   $('pd').innerHTML=`<div class="dt"><div><h2>주파수 · 브리핑 값</h2><span class="rf">김포 32R → 제주 ILS Z 07</span></div><button class="ib" data-x aria-label="닫기">${I('x')}</button></div><div class="sec" style="margin:0">${freqHTML(fqCur(curLi()))}</div>`;
@@ -2094,7 +2118,7 @@ function show(tab, push){
   S.tab=tab; save(); main.classList.remove('hidv');
   document.querySelectorAll('.nav button').forEach(b=>(b.dataset.f?b.dataset.f===les||(tab==='flow'&&!SHEETS[b.dataset.t]&&b.dataset.f===S.flow):b.dataset.t===tab)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   $('tabNow').textContent=tab==='home'?'':TABNAME[tab]; $('topBack').querySelector('span').textContent=tab==='home'?'문제은행':'목차'; document.title=TABNAME[tab]+' · B737 노말 연습';
-  const sc=!!SHEETS[tab]; $('bar').hidden=!sc||(!!les&&lvNow()==='fd'); $('bar').dataset.lv='';
+  const sc=!!SHEETS[tab]; $('bar').hidden=!sc||(!!les&&lvDoc()); $('bar').dataset.lv='';
   if(sc) renderSheet(tab); else { fqStrip(); R[tab](); }
   setBarH(); scrollTo(0,0);
   if(push){ try{ history.pushState(null,'','#'+tab); }catch(e){} }
@@ -2106,7 +2130,7 @@ document.querySelectorAll('.nav').forEach(n=>{
 });
 $('tabBtn').onclick=()=>show('home',true); $('topBack').onclick=e=>{ if(S.tab!=='home'){ e.preventDefault(); show('home',true); } }; $('navX').onclick=()=>closeD($('navDlg'));
 /* 주소: #c11 또는 #c11-scr (gl 순서 · scr 대본 · fd 비행 자료) */
-function hashTab(){ const m=location.hash.slice(1).match(/^(.*?)(?:-(gl|scr|fd))?$/); if(m[2]){ S.lview=m[2]; S.pip=false; } return m[1]; }
+function hashTab(){ const m=location.hash.slice(1).match(/^(.*?)(?:-(gl|scr|fd|fq))?$/); if(m[2]){ S.lview=m[2]; S.pip=false; } return m[1]; }
 addEventListener('popstate',()=>{ const t=hashTab()||'home'; if(TABNAME[t]&&t!==S.tab) show(t); });
 addEventListener('pageshow',e=>{ if(e.persisted&&S.tab==='home') renderHome(); });
 
@@ -2176,7 +2200,7 @@ main.addEventListener('click',e=>{
   else if((b=q('[data-gj]'))){ const el=$(`gl-${S.tab}-${b.dataset.gj}`); if(el) scrollTo(0, el.getBoundingClientRect().top+scrollY-barH()-14); }
   else if((b=q('.gl.cover .gc'))&&main.dataset.me&&(b.dataset.who===main.dataset.me||b.dataset.who==='BOTH')&&!e.target.closest('.ckl')) b.classList.toggle('rev');
   else if((b=q('[data-lsw]'))){ if(b.dataset.lsw!==S.tab){ show(b.dataset.lsw,true); const a=main.querySelector('.lsw [aria-pressed=true]'); if(a) a.focus({preventScroll:true}); } }
-  else if((b=q('[data-jph]'))){ if(lvNow()==='fd') setLv('gl',null); const el=$(`${isGl()?'gl':'ph'}-${S.tab}-${b.dataset.jph}`); if(el){ if(S.step) stepExit(); scrollTo(0, el.getBoundingClientRect().top+scrollY-barH()-14); } }
+  else if((b=q('[data-jph]'))){ if(lvDoc()) setLv('gl',null); const el=$(`${isGl()?'gl':'ph'}-${S.tab}-${b.dataset.jph}`); if(el){ if(S.step) stepExit(); scrollTo(0, el.getBoundingClientRect().top+scrollY-barH()-14); } }
   else if((b=q('[data-to]'))){ e.preventDefault(); $(b.dataset.to).scrollIntoView(); }
   else if((b=q('.hid .sp')||q('.hidv .hv'))) b.classList.toggle('rev');
   else if((b=q('.fg img'))){ const i=$('lb').querySelector('img'); i.src=b.src; i.alt=b.alt; openD($('lb')); }
