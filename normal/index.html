@@ -257,6 +257,7 @@ details.lnt .nk{color:var(--t3);font-weight:600;font-size:13px;margin-left:6px;w
 details.more2{background:var(--card);border-radius:var(--r);padding:4px 18px;margin-top:10px}
 details.more2 summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 details.more2 summary::-webkit-details-marker{display:none}
+.cptl{display:block;background:var(--card);border-radius:var(--r);padding:12px 18px;margin-top:10px;color:inherit;text-decoration:none;line-height:1.45}.cptl b{display:block}.cptl span{font-size:14px;color:var(--t2,var(--t3))}
 details.more2 summary::after{content:"";margin-left:auto;width:9px;height:9px;border:solid var(--t3);border-width:0 2.2px 2.2px 0;transform:rotate(45deg) translateY(-3px);flex:none}
 details.more2[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
 details.more2 .tbl{padding:0;margin:0 0 8px}
@@ -1211,7 +1212,7 @@ function mrefHTML(lid){ const L=MREF.L[lid]; if(!L) return '';
   const card=k=>{ const r=MREF.R[k]; if(!r) return `<span class="mrx">${esc(k)}</span>`;
     return `<details class="mrr"><summary>${esc(r.t)}${r.p?` <span class="rf">POM p.${r.p}</span>`:''}</summary><ul>${r.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${r.n?`<p class="mrn">${esc(r.n)}</p>`:''}</details>`; };
   const rows=L.map(([name,ks,note])=>`<li class="mri"><div class="mrh">${esc(name)}</div>${note?`<p class="mrt">${esc(note)}</p>`:''}${ks.length?`<div class="mrc">${ks.map(card).join('')}</div>`:''}</li>`).join('');
-  return `<details class="more2 lbx mrefx"><summary>매뉴얼 찾아보기 <span class="rf">PIP 항목별 FOM · POM 요약</span></summary><p class="mrl">PIP에 적힌 근거를 찾아 요약했어요. 이름을 누르면 펼쳐져요. 회색은 프로젝트에 없는 자료(FCTM · Jeppesen · 회사 공지)라 직접 확인해야 해요.</p><ol class="mrlist">${rows}</ol></details>`; }
+  return `<details class="more2 lbx mrefx"><summary>매뉴얼 찾아보기 <span class="rf">PIP 항목별 FOM · POM 요약</span></summary><p class="mrl">PIP에 적힌 근거를 찾아 요약했어요. 이름을 누르면 펼쳐져요. 원문은 위의 ‘PIP 항목별 매뉴얼 원문’에 있고, Jeppesen 차트와 회사 공지는 직접 확인해야 해요.</p><ol class="mrlist">${rows}</ol></details>`; }
 function lesHead(id, L){
   const sh=SHEETS[id], o=FLOW.find(x=>x.id===sh.les); if(!o) return '';
   const g=o.g, sib=FLOW.filter(x=>x.g===g);
@@ -1221,6 +1222,7 @@ function lesHead(id, L){
   const facts = cpt ? [['활주로',o.rwy],['접근',sh.apch],['Spot',o.spot],['MEL',o.mel],['Performance',o.perf],['Weather',(o.wx||[]).join('\n')],['Clearance',o.clr]] : [['MEL',o.mel&&o.mel.replace('MEL ','')]];
   const fl = cpt ? (o.freq||[]).map(([a,n,f])=>[a==='En route'?n:a+' '+n,f.replace(' (아래 표)','')]) : (sh.fq||[]).map(e=>[e[0],e[1]]);
   const fx = facts.filter(x=>x[1]);
+  if(cpt) h += `<a class="cptl" href="../cpt/#${o.id}"><b>PIP 항목별 매뉴얼 원문</b><span>번호를 누르면 FOM · POM · FCTM · QRH 해당 부분이 열려요 (비밀번호 필요)</span></a>`;
   h += pipHTML(o.id) + mrefHTML(o.id);
   if(FD[id]){ const v=fdV(id); h += `<details class="more2 lbx fdx"><summary>비행 자료 · CDU 입력 <span class="rf">ZFW ${v.z} · Fuel ${v.fuel} · CG ${FD[id].cg}</span></summary>${fdHTML(id)}</details>`; }
   else if(fx.length||fl.length) h += `<details class="more2 lbx"><summary>브리핑 카드 <span class="rf">${esc([cpt&&o.rwy?'RWY '+o.rwy:'',cpt&&o.spot?'Spot '+o.spot:'',o.mel?o.mel.split(' ').slice(0,3).join(' '):''].filter(Boolean).join(' · '))}</span></summary>${fx.length?`<dl class="facts">${fx.map(([a,b])=>`<div><dt>${a}</dt><dd style="white-space:pre-line">${esc(b)}</dd></div>`).join('')}</dl>`:''}${fl.length?`<h3 class="lbh">주파수 순서</h3><ol class="fl">${fl.map(([n,f])=>`<li><span class="n">${esc(n)}</span><span class="v${/^\d/.test(f)?'':' t'}">${esc(f)}</span></li>`).join('')}</ol>`:''}</details>`;
