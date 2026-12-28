@@ -70,6 +70,14 @@ def naver(prev):
         t = v.get('__typename', '?') if isinstance(v, dict) else '?'
         tn[t] = tn.get(t, 0) + 1
     log.append('naver typenames ' + json.dumps(tn, ensure_ascii=False)[:900])
+    rq = state.get('ROOT_QUERY', {}) if isinstance(state.get('ROOT_QUERY'), dict) else {}
+    log.append('naver rootq ' + ' | '.join(k[:160] for k in rq if 'eed' in k)[:1500])
+    for k, v in state.items():
+        if isinstance(v, dict) and v.get('__typename') == 'Feed':
+            log.append('naver feed ' + k + ' ' + json.dumps({f: v.get(f) for f in ('title', 'createdString', 'isPinned', 'relativeCreated', 'period')}, ensure_ascii=False))
+    for mm in re.finditer(r'https?://[^"\'\s]*(?:feed|graphql)[^"\'\s]{0,120}', body):
+        log.append('naver url ' + mm.group(0)[:200])
+        if sum(1 for l in log if l.startswith('naver url')) > 15: break
     for k, v in state.items():
         if not isinstance(v, dict) or k.startswith('ROOT_QUERY'): continue
         if 'Feed' in v.get('__typename', '') or 'feed' in k.lower():
