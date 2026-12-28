@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f1f1ef,#151515);--card:light-dark(#fff,#1e2226);--ink:light-dark(#16191c,#e9ecef);--sub:light-dark(#565e66,#a4adb5);--line:light-dark(#d5dade,#343a40);--bar:light-dark(#1d2a36,#0e1114);--barink:#f4f6f8;
+--bg:light-dark(#E8EBFA,#0E1024);--card:light-dark(#fff,#191C36);--ink:light-dark(#11131F,#ECEDF4);--sub:light-dark(#4F536A,#B4B7CB);--line:light-dark(#d3d7ea,#30345a);--bar:var(--bg);--sp:light-dark(#2F3FB5,#A3ADFF);
 --FOM:light-dark(#8a3b12,#f0a277);--POM:light-dark(#0b5a8a,#7cc0ea);--FCTM:light-dark(#2f6b2f,#8fd08f);--FCOM:light-dark(#6a3f97,#c5a3ea);--QRH:light-dark(#a01f2d,#f59aa3);--MEL:light-dark(#6b5a00,#dcc654);--TIP:light-dark(#0f6a66,#74d0ca)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
@@ -83,10 +83,14 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
 .gate button{width:100%;min-height:50px;margin-top:10px;border:0;border-radius:8px;background:var(--ink);color:var(--card);font-weight:600}
 .gate p{color:var(--sub);margin:0}.gate .er{color:light-dark(#a01f2d,#f59aa3);margin-top:10px;min-height:1.5em}
 .back{display:inline-flex;align-items:center;min-height:44px;color:inherit}
+.bar{color:var(--ink)}.hb{max-width:820px;margin:auto;display:flex;align-items:center;min-height:56px;padding:0 12px}.hb a{min-height:44px;display:inline-flex;align-items:center;color:var(--sp);font-weight:700;text-decoration:none;font-size:15px;padding-right:12px}.hb b{flex:1;text-align:center;font-size:17px;padding-right:58px}
+.ltab{display:flex;gap:2px;margin:8px 14px 0;border-bottom:1px solid var(--line)}.ltab a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 6px;font-weight:700;color:var(--sub);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px}.ltab a[aria-current]{color:var(--sp);border-color:var(--sp)}
+.jump{padding-top:14px}
 </style>
+<script>(function(){var t=null;try{t=JSON.parse(localStorage.getItem('v4_theme'))}catch(e){}if(t)document.documentElement.dataset.theme=t==='night'?'dark':'light'})()</script>
 </head>
 <body>
-<nav class="bar" aria-label="CPT 레슨"><div class="tabs" id="tabs"></div></nav>
+<header class="bar"><div class="hb"><a href="../normal/#home">‹ 목차</a><b id="now"></b></div></header>
 <main id="main"><div class="top"><h1>CPT 레슨 자료</h1><p>불러오는 중</p></div></main>
 <dialog id="dlg" aria-labelledby="dk">
  <div class="dh"><div class="dt"><div><b id="dk"></b><span id="dn"></span></div><button id="dz" aria-pressed="false">크게</button><button id="dx">닫기</button></div><div class="sib" id="ds"></div></div>
@@ -96,7 +100,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
 const D={},$=i=>document.getElementById(i);
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const packs={};
-const SALT='DxBcrhmhwQ1Cil/p6McS3Q==',ITER=600000;let KEY=null;
+const SALT='c87twkMHcM/YeqVDDmHycw==',ITER=600000;let KEY=null;
 async function mkKey(p){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
   return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:Uint8Array.from(atob(SALT),c=>c.charCodeAt(0)),iterations:ITER},m,{name:'AES-GCM',length:256},false,['decrypt'])}
 async function dec(f,key){const r=await fetch(f);if(!r.ok)throw new Error('net');const b=new Uint8Array(await r.arrayBuffer());
@@ -106,14 +110,14 @@ function pack(k){return packs[k]||(packs[k]=dec('pack/'+k+'.bin',KEY).then(b=>{c
 function fill(root){
   root.querySelectorAll('img[data-s]').forEach(i=>{const s=i.dataset.s;
     pack(i.dataset.k).then(p=>{i.src=p[s]},()=>{i.alt='그림을 못 불러왔습니다. 다시 열어 주세요.'});i.removeAttribute('data-s')})}
+const NM={RKSS:'김포',RKPC:'제주',RKSI:'인천',RJFF:'후쿠오카',RJBB:'간사이',RKJJ:'광주',RKPK:'김해'};
 let cur=null,sib=null,pushed=false;
 const SEC={'GROUND OPERATIONS':'지상','IN-FLIGHT':'비행','AFTER LANDING':'착륙 후','PUS CIRCLING':'PUS circling'};
 function refBtn(id,label,k){const r=D.R[id];return `<button class="ref" data-r="${id}" data-i="${k}"><b style="color:var(--${r.b})">${esc(label||r.k)}</b><span>${esc(r.t)}</span></button>`}
 function lesson(l){
   cur=l;
-  $('tabs').innerHTML=D.L.map(x=>`<a href="#${x.id}"${x===l?' aria-current="page"':''}>${x.n.slice(4)}</a>`).join('');
-  const a=$('tabs').querySelector('[aria-current]');$('tabs').scrollLeft=a.offsetLeft-120;
-  let h=`<div class="top"><h1>${l.n}</h1><p>${l.r[0]} · ${l.r[1]} → ${l.r[2]}</p><a class="back" href="../normal/#${l.id}">노말 연습 ${l.n}로 가기</a></div>`,s='',J=[],b='';
+  $('now').textContent=l.n;document.title=l.n+' 훈련 항목';
+  let h=`<div class="top"><h1>${l.n} ${NM[l.r[1]]} → ${NM[l.r[2]]}</h1><p>${l.r[0]} · 노란 번호를 누르면 매뉴얼이 열려요</p></div><nav class="ltab"><a aria-current="page">훈련 항목</a><a href="../normal/#${l.id}-gl">순서</a><a href="../normal/#${l.id}-scr">대본</a><a href="../normal/#${l.id}-fd">비행 자료</a></nav>`,s='',J=[],b='';
   l.i.forEach((it,k)=>{
     if(it.s&&it.s!==s){s=it.s;const n=SEC[s]||'Extra';J.push([n,'s'+J.length]);b+=`<h2 id="s${J.length-1}">${esc(s)}</h2>`}
     b+='<section class="it">'+(it.hd?`<div class="cap hd">${esc(it.t)}</div>`:'')+it.p.map((p,j)=>`<div class="cut"><img data-s="${p.s}" data-k="${p.k}" width="${p.w}" height="${p.h}" alt="${j?'':esc(it.x)}">${it.o.filter(o=>o[0]===j).map(o=>`<button class="hot" data-r="${o[1]}" data-i="${k}" aria-label="${esc(D.R[o[1]].k)} 열기" style="left:${o[2]}%;top:${o[3]}%;width:${o[4]}%;height:${o[5]}%"></button>`).join('')}</div>`).join('');
@@ -164,12 +168,14 @@ function start([L,R]){
 }
 async function unlock(p){p=p.toLowerCase().replace(/[^a-z0-9]/g,'');const k=await mkKey(p),b=await dec('data.bin',k);KEY=k;try{localStorage.setItem('cptkey',p)}catch(e){}start(JSON.parse(new TextDecoder().decode(b)))}
 function gate(msg){
-  $('main').innerHTML='<form class="gate" id="gf"><h1>CPT 레슨 자료</h1><p>매뉴얼 원문이 들어 있어서 비밀번호로 잠가 뒀어요. 한 번 넣으면 이 기기에서는 다시 안 물어봐요.</p><label for="gp">비밀번호</label><input id="gp" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button id="gb">열기</button><p class="er" id="ge" role="alert"></p><a class="back" href="../normal/">노말 연습으로 돌아가기</a></form>';
+  $('main').innerHTML='<form class="gate" id="gf"><h1>CPT 레슨 자료</h1><p>매뉴얼 원문이 들어 있어서 비밀번호로 잠가 뒀어요. 한 번 넣으면 이 기기에서는 다시 안 물어봐요.</p><label for="gp">비밀번호</label><input id="gp" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button id="gb">열기</button><p class="er" id="ge" role="alert"></p><a class="back" href="../normal/#home">목차로 돌아가기</a></form>';
   $('ge').textContent=msg||'';
   $('gf').onsubmit=async e=>{e.preventDefault();if(!$('gp').value.trim())return;$('gb').disabled=true;$('gb').textContent='여는 중';$('ge').textContent='';
     try{await unlock($('gp').value)}catch(x){$('gb').disabled=false;$('gb').textContent='열기';$('ge').textContent=x.message==='net'||x instanceof TypeError?'인터넷 연결을 확인해 주세요.':'비밀번호가 달라요.'}}
 }
 (async()=>{let s;try{s=localStorage.getItem('cptkey')}catch(e){}
+  const lk=location.hash.match(/^#k-([a-z0-9-]+)$/i);   // 비번이 든 링크: 열쇠를 저장하고 목차로
+  if(lk){try{await unlock(lk[1]);location.replace('../normal/#home')}catch(x){gate('링크가 맞지 않아요. 비밀번호를 직접 넣어 주세요.')}return}
   if(!s)return gate();
   try{await unlock(s)}catch(x){gate(x.message==='net'||x instanceof TypeError?'인터넷 연결을 확인해 주세요.':'')}})();
 </script>
