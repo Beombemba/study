@@ -432,7 +432,6 @@ main:has(.step){padding-bottom:50vh}
 .lx{margin-top:26px}
 
 /* 레슨 비행 자료 */
-main[data-lv=gl] .fdx{display:none}
 .cdg,.fdc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
 .cdg{gap:8px;margin:4px 0 6px}
 .fdc{gap:0 32px}
@@ -517,7 +516,25 @@ main[data-lv=gl] .fdx{display:none}
 .gcv[aria-pressed=true]{color:var(--sp);border-color:var(--sp)}
 main[data-lv=gl] #scr,main[data-lv=gl] #gsum,main[data-lv=gl] .lx,main[data-lv=gl] .scr~details.more2{display:none}
 main[data-lv=scr] .gl,main[data-lv=gl] .lvw~.roles .gcv{display:none}
-main[data-lv=scr] .gcv{display:none}
+main[data-lv=scr] .lfd,main[data-lv=gl] .lfd,main[data-lv=fd] .gl,main[data-lv=fd] #scr,main[data-lv=fd] #gsum,main[data-lv=fd] .lx,main[data-lv=fd] .scr~details.more2{display:none}
+.bar[data-lv=gl] #stepBtn,.bar[data-lv=gl] #fq,.bar:not([data-lv=gl]) #gcvBtn{display:none}
+.ltab{display:flex;gap:2px;margin:18px 0 16px;border-bottom:1px solid var(--bd2)}
+.ltab>*{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 6px;font-size:16px;font-weight:700;color:var(--t2);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px}
+.ltab>[aria-current]{color:var(--sp);border-color:var(--sp)}
+@media(min-width:700px){.ltab>*{flex:none;padding:0 22px}}
+.lfd{display:grid;gap:10px}.lfd .gph,.lfd details.more2{margin:0}
+.hsec{margin-top:26px}.hsec h2{font-size:18px;font-weight:800;margin:0 0 8px 4px}
+.hlist{background:var(--card);border-radius:var(--r);overflow:hidden}
+.hrow{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:9px 14px 9px 18px;color:var(--t);text-decoration:none;border-top:1px solid var(--bd)}
+.hrow:first-child{border-top:0}.hrow:hover{background:var(--raised)}
+.hrow>b{flex:none;min-width:46px;font-size:21px;font-weight:800;color:var(--sp)}
+.hrow>span{flex:1;line-height:1.35}.hrow strong,.hrow small{display:block}.hrow strong{font-size:16.5px}.hrow small{font-size:14px;font-weight:500;color:var(--t2)}
+.hrow em{font-style:normal;font-size:13px;font-weight:700;color:var(--sp);background:var(--spm);border-radius:8px;padding:2px 8px}.hrow .ico{color:var(--t3)}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px}
+.hgrid button{min-height:52px;padding:8px 14px;background:var(--card);border-radius:var(--rs);font-size:15px;font-weight:700;line-height:1.3}
+@media(min-width:1000px){.hlist{display:grid;grid-template-columns:1fr 1fr;column-gap:1px}}
+.tback{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 8px 0 4px;font-size:15px;font-weight:700;color:var(--sp);text-decoration:none;white-space:nowrap}
+.nav button small{margin-left:auto;font-size:13px;font-weight:500;color:var(--t3)}.nav button[aria-current=page] small{color:inherit}
 .gl{margin-top:14px}
 .gph{background:var(--card);border-radius:var(--r);padding:12px 14px 10px;margin:0 0 12px;scroll-margin-top:calc(var(--topH) + 16px)}
 .gph>header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
@@ -756,13 +773,13 @@ a.pdf small{font-size:12px;font-weight:600;color:var(--t3)}
 <script src="../report.js"></script>
 </head>
 <body>
-<header class="top"><a class="ib" href="../" aria-label="문제은행으로"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a><button class="tabBtn" id="tabBtn" aria-haspopup="dialog"><span id="tabNow"></span><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="ib" data-search aria-label="찾기"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.6-3.6"/></svg></button><button class="ib rpt" data-report aria-label="문제 신고" title="문제 신고"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM12 8v4M12 14.5v.01"/></svg></button><button class="ib" data-theme-btn></button></header>
+<header class="top"><a class="tback" id="topBack" href="../"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>문제은행</span></a><button class="tabBtn" id="tabBtn"><span id="tabNow"></span></button><button class="ib" data-search aria-label="찾기"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.6-3.6"/></svg></button><button class="ib rpt" data-report aria-label="문제 신고" title="문제 신고"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM12 8v4M12 14.5v.01"/></svg></button><button class="ib" data-theme-btn></button></header>
 <div class="app">
 <aside class="side"><a class="home" href="../"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>문제은행</a><div class="brand"><b>B737 노말</b><span><button class="ib rpt" data-report aria-label="문제 신고" title="문제 신고"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM12 8v4M12 14.5v.01"/></svg></button><button class="ib" data-theme-btn></button></span></div><button class="sfind" data-search><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.6-3.6"/></svg><span>찾기</span><kbd>/</kbd></button><nav class="nav" aria-label="메뉴"></nav></aside>
 <div class="col">
 <div class="bar" id="bar" hidden><div class="bar-in">
-<div class="ctrl"><select class="sel" id="jump" aria-label="단계로 이동"></select><button class="btn pri" id="stepBtn" aria-pressed="false"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>한 줄씩 연습</span></button><button class="btn" id="moreBtn" aria-expanded="false" aria-controls="more">보기 설정</button></div>
-<div class="more" id="more"><select class="sel" id="hideWho" aria-label="가릴 대사"><option value="none">대사 모두 보기</option><option value="FO">부기장 대사 가리기</option><option value="CAPT">기장 대사 가리기</option></select><select class="sel" id="pfWho" aria-label="누가 PF인지"><option value="FO">부기장이 PF</option><option value="CAPT">기장이 PF</option></select><label class="ck1"><input type="checkbox" id="showC">교신</label><label class="ck1"><input type="checkbox" id="showN">메모</label><label class="ck1"><input type="checkbox" id="showT">실무 메모</label><label class="ck1"><input type="checkbox" id="showP">POM 페이지</label></div>
+<div class="ctrl"><select class="sel" id="jump" aria-label="단계로 이동"></select><button class="btn pri" id="stepBtn" aria-pressed="false"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>한 줄씩 연습</span></button><button class="btn" id="gcvBtn" aria-pressed="false">내 쪽 가리기</button><button class="btn" id="moreBtn" aria-expanded="false" aria-controls="more">보기 설정</button></div>
+<div class="more" id="more"><select class="sel" id="meWho" aria-label="내 역할"><option value="FO">나는 F/O</option><option value="CAPT">나는 기장</option></select><select class="sel" id="svWho" aria-label="대본 모양"><option value="sheet">표로 보기</option><option value="bub">말풍선으로 보기</option></select><select class="sel" id="hideWho" aria-label="가릴 대사"><option value="none">대사 모두 보기</option><option value="FO">부기장 대사 가리기</option><option value="CAPT">기장 대사 가리기</option></select><select class="sel" id="pfWho" aria-label="누가 PF인지"><option value="FO">부기장이 PF</option><option value="CAPT">기장이 PF</option></select><label class="ck1"><input type="checkbox" id="showC">교신</label><label class="ck1"><input type="checkbox" id="showN">메모</label><label class="ck1"><input type="checkbox" id="showT">실무 메모</label><label class="ck1"><input type="checkbox" id="showP">POM 페이지</label></div>
 <div class="fq" id="fq" hidden></div>
 </div></div>
 <main id="main"></main>
@@ -1007,7 +1024,12 @@ const TABS = [['map','한눈에','공부'],['les','CPT 레슨 연습','공부'],
  ['normal','Normal','대본'],['prep','Preflight Flow','대본'],['ga','Go-Around','대본'],['npa','NPA','대본'],['auto','Autoland','대본'],['abn','RTO · Fire · Emergency Descent','대본'],['inf','Engine Failure · Incapacitation','대본'],['esc','Windshear · TCAS · Stall','대본'],['gnd','Aborted Start · X-bleed','대본'],['cpt','CPT 추가 절차','대본'],['ffs','FFS 추가 절차','대본'],
  ['rule','판단 기준','기준'],['lim','Limitations','기준'],['mem','Memory Items','기준'],['ck','Checklist','기준'],
  ['freq','주파수 · 브리핑','참고'],['doc','비행 자료 PDF','참고'],['idx','POM 콜 색인','참고'],['ref','원칙 · 그림','참고']];
-const TABNAME = Object.fromEntries(TABS.map(t=>[t[0],t[1]]));
+const TABNAME = Object.fromEntries(TABS.map(t=>[t[0],t[1]])); TABNAME.home='목차';
+/* 목차: 첫 화면과 옆 메뉴가 같이 쓴다. [탭, 이름] */
+const MENU = [['절차 대본',[['normal','Normal 전체'],['prep','Preflight Flow'],['ga','Go-Around'],['npa','NPA'],['auto','Autoland'],['abn','RTO · Fire · Emergency Descent'],['inf','Engine Failure · Incapacitation'],['esc','Windshear · TCAS · Stall'],['gnd','Aborted Start · X-bleed'],['cpt','CPT 추가 절차'],['ffs','FFS 추가 절차']]],
+ ['외울 것',[['mem','Memory Items'],['lim','Limitations'],['call','Standard Callout'],['ck','Checklist'],['rule','판단 기준']]],
+ ['찾아볼 것',[['map','단계별 한눈에'],['freq','주파수 · 브리핑'],['doc','비행 자료 PDF'],['idx','POM 콜 색인'],['ref','원칙 · 그림'],['flow','레슨 개요']]]];
+const pipFirst = () => { if(S.pip!=null) return S.pip; try{ return !!localStorage.getItem('cptkey'); }catch(e){ return false; } };
 for(const k in SHEETS) if(SHEETS[k].les) TABNAME[k]=SHEETS[k].title;
 const SHEETFIGS = {prep:['prep'],normal:['to','ils'],ga:['ga'],npa:['npa'],abn:['emd']};
 
@@ -1091,7 +1113,7 @@ function pomChips(key){
 const LANE = {CAPT:['capt','CAPT'],FO:['fo','F/O'],BOTH:['both','CAPT · F/O'],EXT:['ext','']};
 function renderSheet(id){
   const sh = SHEETS[id]; let n=0, ph=0, open=false; const L = sh.les ? lesPlan(id) : null;
-  let h = `${sh.les?lesHead(id,L):`<h1 class="hd1">${esc(sh.title)}</h1>`}<div class="roles"><div class="pills" role="group" aria-label="내 역할"><span class="lb">내 역할</span>${[['FO','F/O'],['CAPT','CAPT']].map(([v,t])=>`<button data-me="${v}" aria-pressed="${S.me===v}">${t}</button>`).join('')}</div>${sh.flow?'':`<div class="pills" role="group" aria-label="PF"><span class="lb">PF</span>${[['FO','F/O'],['CAPT','CAPT']].map(([v,t])=>`<button data-pf="${v}" aria-pressed="${S.pf===v}">${t}</button>`).join('')}</div>`}<button class="btn hme" data-hideme aria-pressed="${S.hide!=='none'}">내 대사 가리기</button><div class="seg svw" role="group" aria-label="대본 보기 방식"><button data-sv="sheet" aria-pressed="${S.sv!=='bub'}">표</button><button data-sv="bub" aria-pressed="${S.sv==='bub'}">말풍선</button></div></div>${sh.les?`<div class="lvw"><div class="seg" role="group" aria-label="보기"><button data-lv="gl" aria-pressed="${S.lview!=='scr'}">한눈에</button><button data-lv="scr" aria-pressed="${S.lview==='scr'}">대본 · 한 줄씩</button></div><button class="gcv" data-gcv aria-pressed="${!!S.gcover}">내 쪽 가리기</button></div>${glHTML(id,L)}`:''}<div class="gsum" id="gsum" hidden></div>${sh.les?'':wbkHTML(id)}<div class="scr${S.sv==='bub'?'':' sheet'}" id="scr"><div class="lane" aria-hidden="true"><span></span><span>CAPT</span><span>F/O</span></div><div class="shd" aria-hidden="true"><span></span><span class="h2">CAPT</span><span class="h3">ATC · 객실 · 지상</span><span class="h4">F/O</span><span class="h5">메모</span><span class="h6">POM</span></div>`;
+  let h = `${sh.les?lesHead(id,L):`<h1 class="hd1">${esc(sh.title)}</h1>`}${sh.les?glHTML(id,L)+lesFd(id,L):''}<div class="gsum" id="gsum" hidden></div>${sh.les?'':wbkHTML(id)}<div class="scr${S.sv==='bub'?'':' sheet'}" id="scr"><div class="lane" aria-hidden="true"><span></span><span>CAPT</span><span>F/O</span></div><div class="shd" aria-hidden="true"><span></span><span class="h2">CAPT</span><span class="h3">ATC · 객실 · 지상</span><span class="h4">F/O</span><span class="h5">메모</span><span class="h6">POM</span></div>`;
   sh.lines.forEach((l,li)=>{
     if(l[0]==='_') return;
     if(l[0]==='#'){
@@ -1109,12 +1131,16 @@ function renderSheet(id){
   h += (open?'</div></section>':'') + '</div>';
   if(L&&L.rest.length) h += `<section class="sec lx"><h2>시간 되면 (Extra training)</h2><div class="ltr"><ul>${L.rest.map(ltrItem).join('')}</ul></div></section>`;
   if(SHEETFIGS[id]) h += `<details class="more2"><summary>${sh.flow?'POM Scan flow 그림':'POM 프로파일 그림'}</summary>${figsHTML(SHEETFIGS[id])}</details>`;
-  main.innerHTML = h; main.dataset.lv = sh.les ? (S.lview==='scr'?'scr':'gl') : '';
+  main.innerHTML = h; lvSet(sh.les);
   { const c=main.querySelector('.lsw [aria-pressed=true]'); if(c) c.parentElement.scrollLeft=c.offsetLeft-c.parentElement.offsetLeft-60; }
   $('jump').innerHTML = phases(id).map((l,i)=>`<option value="ph-${id}-${i}">${esc(l[1])}</option>`).join('');
   applyView(); fqStrip(0);
 }
+const lvNow = () => ['scr','fd'].includes(S.lview) ? S.lview : 'gl';
+function lvSet(les){ const v=les?lvNow():''; main.dataset.lv=v; $('bar').dataset.lv=v; $('bar').hidden=v==='fd';
+  main.querySelectorAll('.ltab button').forEach(b=>b.dataset.lv===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')); }
 function applyView(){
+  $('meWho').value=S.me; $('svWho').value=S.sv==='bub'?'bub':'sheet'; $('gcvBtn').setAttribute('aria-pressed',!!S.gcover);
   const t = $('scr'); if(!t) return; main.dataset.me = S.me; $('hideWho').value = S.hide;
   main.querySelectorAll('[data-me]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.me===S.me)); main.querySelectorAll('[data-hideme]').forEach(b=>b.setAttribute('aria-pressed',S.hide!=='none'));
   t.classList.toggle('no-c',!S.c); t.classList.toggle('no-t',S.t===false); t.classList.toggle('no-n',!S.n); t.classList.toggle('no-p',!S.p);
@@ -1212,28 +1238,30 @@ function mrefHTML(lid){ const L=MREF.L[lid]; if(!L) return '';
   const card=k=>{ const r=MREF.R[k]; if(!r) return `<span class="mrx">${esc(k)}</span>`;
     return `<details class="mrr"><summary>${esc(r.t)}${r.p?` <span class="rf">POM p.${r.p}</span>`:''}</summary><ul>${r.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${r.n?`<p class="mrn">${esc(r.n)}</p>`:''}</details>`; };
   const rows=L.map(([name,ks,note])=>`<li class="mri"><div class="mrh">${esc(name)}</div>${note?`<p class="mrt">${esc(note)}</p>`:''}${ks.length?`<div class="mrc">${ks.map(card).join('')}</div>`:''}</li>`).join('');
-  return `<details class="more2 lbx mrefx"><summary>매뉴얼 찾아보기 <span class="rf">PIP 항목별 FOM · POM 요약</span></summary><p class="mrl">PIP에 적힌 근거를 찾아 요약했어요. 이름을 누르면 펼쳐져요. 원문은 위의 ‘PIP 항목별 매뉴얼 원문’에 있고, Jeppesen 차트와 회사 공지는 직접 확인해야 해요.</p><ol class="mrlist">${rows}</ol></details>`; }
+  return `<details class="more2 lbx mrefx"><summary>매뉴얼 찾아보기 <span class="rf">PIP 항목별 FOM · POM 요약</span></summary><p class="mrl">PIP에 적힌 근거를 찾아 요약했어요. 이름을 누르면 펼쳐져요. 원문은 ‘훈련 항목’ 탭에 있어요.</p><ol class="mrlist">${rows}</ol></details>`; }
 function lesHead(id, L){
   const sh=SHEETS[id], o=FLOW.find(x=>x.id===sh.les); if(!o) return '';
-  const g=o.g, sib=FLOW.filter(x=>x.g===g);
-  let h = `<nav class="pills x lsw" aria-label="${g} 레슨 고르기"><span class="lb">${g}</span>${sib.flatMap(x=>x.scr.map((k,j)=>`<button data-lsw="${k}" aria-pressed="${k===id}">${esc((x.t.replace(g,'').trim()||x.t)+(x.scr.length>1?' '+'abcd'[j]:''))}</button>`)).join('')}</nav>`;
-  h += `<h1 class="hd1">${esc(sh.title)}</h1><p class="lead"><b>${esc(o.s)}</b><br>${lesLine(sh)}</p>`;
-  const cpt=g==='CPT';
+  const cpt=o.g==='CPT', T=(v,t)=>`<button data-lv="${v}">${t}</button>`;
+  return `<h1 class="hd1">${esc(sh.title)}</h1><p class="lead">${esc(o.s)} · ${lesLine(sh)}</p>`
+    + (o.scr.length>1?`<nav class="pills" aria-label="비행편">${o.scr.map(k=>`<button data-lsw="${k}" aria-pressed="${k===id}">${esc(SHEETS[k].route)}</button>`).join('')}</nav>`:'')
+    + `<nav class="ltab" aria-label="${esc(o.t)} 자료">${cpt?`<a href="../cpt/#${o.id}" data-pip>훈련 항목</a>`:''}${T('gl','순서')}${T('scr','대본')}${T('fd',cpt?'비행 자료':'자료')}</nav>`;
+}
+/* '비행 자료' 탭: 숫자 · 주파수 · 나머지 참고 자료 */
+function lesFd(id, L){
+  const sh=SHEETS[id], o=FLOW.find(x=>x.id===sh.les), cpt=o.g==='CPT'; let h='';
   const facts = cpt ? [['활주로',o.rwy],['접근',sh.apch],['Spot',o.spot],['MEL',o.mel],['Performance',o.perf],['Weather',(o.wx||[]).join('\n')],['Clearance',o.clr]] : [['MEL',o.mel&&o.mel.replace('MEL ','')]];
   const fl = cpt ? (o.freq||[]).map(([a,n,f])=>[a==='En route'?n:a+' '+n,f.replace(' (아래 표)','')]) : (sh.fq||[]).map(e=>[e[0],e[1]]);
   const fx = facts.filter(x=>x[1]);
-  if(cpt) h += `<a class="cptl" href="../cpt/#${o.id}"><b>PIP 항목별 매뉴얼 원문</b><span>번호를 누르면 FOM · POM · FCTM · QRH 해당 부분이 열려요 (비밀번호 필요)</span></a>`;
-  h += pipHTML(o.id) + mrefHTML(o.id);
-  if(FD[id]){ const v=fdV(id); h += `<details class="more2 lbx fdx"><summary>비행 자료 · CDU 입력 <span class="rf">ZFW ${v.z} · Fuel ${v.fuel} · CG ${FD[id].cg}</span></summary>${fdHTML(id)}</details>`; }
-  else if(fx.length||fl.length) h += `<details class="more2 lbx"><summary>브리핑 카드 <span class="rf">${esc([cpt&&o.rwy?'RWY '+o.rwy:'',cpt&&o.spot?'Spot '+o.spot:'',o.mel?o.mel.split(' ').slice(0,3).join(' '):''].filter(Boolean).join(' · '))}</span></summary>${fx.length?`<dl class="facts">${fx.map(([a,b])=>`<div><dt>${a}</dt><dd style="white-space:pre-line">${esc(b)}</dd></div>`).join('')}</dl>`:''}${fl.length?`<h3 class="lbh">주파수 순서</h3><ol class="fl">${fl.map(([n,f])=>`<li><span class="n">${esc(n)}</span><span class="v${/^\d/.test(f)?'':' t'}">${esc(f)}</span></li>`).join('')}</ol>`:''}</details>`;
+  if(FD[id]) h += `<section class="gph gfd">${fdHTML(id)}</section>`;
+  else if(fx.length||fl.length) h += `<section class="gph">${fx.length?`<dl class="facts">${fx.map(([a,b])=>`<div><dt>${a}</dt><dd style="white-space:pre-line">${esc(b)}</dd></div>`).join('')}</dl>`:''}${fl.length?`<h3 class="lbh">주파수 순서</h3><ol class="fl">${fl.map(([n,f])=>`<li><span class="n">${esc(n)}</span><span class="v${/^\d/.test(f)?'':' t'}">${esc(f)}</span></li>`).join('')}</ol>`:''}</section>`;
   if(L){
     const ph = it => it.i>=0 ? `<button class="phc" data-jph="${it.i}">${esc(L.P[it.i].replace(/ —.*| \(.*/,''))}</button>` : `<span class="phc x">시간 되면</span>`;
-    h += `<details class="more2 lov"><summary>오늘 훈련 항목 ${L.all.length}개 <span class="rf">단계 이름을 누르면 그 대본으로</span></summary><ul>${L.all.map(it=>`<li>${ph(it)}<span>${fmt(it.t)}</span></li>`).join('')}</ul></details>`;
+    h += `<details class="more2 lov"><summary>훈련 항목이 나오는 단계 <span class="rf">${L.all.length}개</span></summary><ul>${L.all.map(it=>`<li>${ph(it)}<span>${fmt(it.t)}</span></li>`).join('')}</ul></details>`;
   } else if(o.prof?.length){
-    h += `<details class="more2 lov"><summary>시나리오 항목 ${o.prof.length}개</summary><ul>${o.prof.map(p=>{ const [t,n]=ntItem(p); return `<li class="pv"><span>${esc(t)}</span>${ntOf(n)}</li>`; }).join('')}</ul></details>`;
+    h += `<details class="more2 lov" open><summary>시나리오 항목 ${o.prof.length}개</summary><ul>${o.prof.map(p=>{ const [t,n]=ntItem(p); return `<li class="pv"><span>${esc(t)}</span>${ntOf(n)}</li>`; }).join('')}</ul></details>`;
   }
-  h += `<div class="lks lprep"><span class="lb">구술 준비</span><button class="go" data-tab="lim" data-sub="">Limitations #${I('right','s')}</button><button class="go" data-tab="mem" data-sub="">Memory items${I('right','s')}</button><button class="go" data-tab="flow" data-sub="">레슨 개요${I('right','s')}</button></div>`;
-  return h;
+  h += mrefHTML(o.id) + pipHTML(o.id);
+  return `<div class="lfd">${h}</div>`;
 }
 
 
@@ -1350,13 +1378,12 @@ function glHTML(id, L){
   const tx = t => esc(glCut(t,64)).replace(/&quot;([^&]+?)&quot;|"([^"]+)"/g,(m,a,b)=>'“'+(a||b)+'”');
   const first = g => g.prof ? g.prof[0].r[1] : g.auto.length ? ((g.auto.find(r=>!r.atc&&r.L&&r.L.length)||{}).L?.[0]?.[0] || g.auto[0].t || '') : '';
   const key = g => [first(g)?tx(first(g)):'', ...g.cks.map(k=>`<b>✓ ${esc(k)} checklist</b>`)].filter(Boolean).join(' · ');
-  const v = FD[id]&&fdV(id), fd0 = v ? `<li><button data-gj="fd"><span class="gn">0</span><span class="gon">비행 자료 · CDU 입력</span><span class="gok">ZFW ${v.z} · Fuel ${v.fuel} · CG ${FD[id].cg} · Trim ${FD[id].tr.toFixed(2)}</span></button></li>` : '';
-  const ov = `<ol class="gov">${fd0}${G.map((g,i)=>`<li><button data-gj="${i}"><span class="gn">${i+1}</span><span class="gon">${esc(g.name.replace(/ \(.*$/,''))}${L&&L.at[i].length?`<em>★${L.at[i].length}</em>`:''}</span><span class="gok">${key(g)}</span></button></li>`).join('')}</ol>`;
-  return `<div class="gl${S.gcover?' cover':''}" id="gl"><section class="gph govw"><header><h2>레슨 흐름</h2><span class="rf">누르면 그 단계로</span></header>${ov}</section>${v?`<section class="gph gfd" id="gl-${id}-fd"><header><span class="gn">0</span><h2>비행 자료 · CDU 입력</h2><span class="rf">흰 글씨 = 입력할 값</span></header>${fdHTML(id)}</section>`:''}${G.map((g,i)=>glPhase(id,g,i,L)).join('')}${L&&L.rest.length?`<section class="gph"><header><span class="gn">+</span><h2>시간 되면 (Extra training)</h2></header><div class="gti">${L.rest.map(it=>`<details class="gtd"><summary>${fmt(it.t)}</summary><div class="ntb">${(it.n||[]).map(ntBody).join('')}</div></details>`).join('')}</div></section>`:''}</div>`;
+    const ov = `<ol class="gov">${G.map((g,i)=>`<li><button data-gj="${i}"><span class="gn">${i+1}</span><span class="gon">${esc(g.name.replace(/ \(.*$/,''))}${L&&L.at[i].length?`<em>★${L.at[i].length}</em>`:''}</span><span class="gok">${key(g)}</span></button></li>`).join('')}</ol>`;
+  return `<div class="gl${S.gcover?' cover':''}" id="gl"><section class="gph govw"><header><h2>레슨 흐름</h2><span class="rf">누르면 그 단계로</span></header>${ov}</section>${G.map((g,i)=>glPhase(id,g,i,L)).join('')}${L&&L.rest.length?`<section class="gph"><header><span class="gn">+</span><h2>시간 되면 (Extra training)</h2></header><div class="gti">${L.rest.map(it=>`<details class="gtd"><summary>${fmt(it.t)}</summary><div class="ntb">${(it.n||[]).map(ntBody).join('')}</div></details>`).join('')}</div></section>`:''}</div>`;
 }
 function setLv(v, ph){
-  S.lview=v; save(); main.dataset.lv=v;
-  main.querySelectorAll('button[data-lv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===v));
+  if(S.step&&v!=='scr') stepExit();
+  S.lview=v; S.pip=false; save(); lvSet(true); setBarH();
   const el = ph!=null ? $(`${v==='scr'?'ph':'gl'}-${S.tab}-${ph}`) : null;
   if(el) scrollTo(0, el.getBoundingClientRect().top+scrollY-barH()-14);
   else if(ph!=null) scrollTo(0,0);
@@ -2041,25 +2068,36 @@ if(window.ResizeObserver){ const shdT=()=>{ const b=$('bar'); document.documentE
 
 function setBarH(){ document.documentElement.style.setProperty('--barH',(document.querySelector('.top').offsetHeight+($('bar').hidden?0:$('bar').offsetHeight))+'px'); }
 function barH(){ return parseFloat(document.documentElement.style.getPropertyValue('--barH'))||0; }
-const R = {doc:renderDoc,map:renderMap,flow:renderFlow,call:renderCall,rule:renderRule,lim:renderLim,mem:renderMem,ck:renderCK,freq:renderFreq,idx:renderIdx,ref:renderRef};
+function renderHome(){
+  const go=pipFirst(), row=(o)=>{ const k=o.scr[0], sh=k&&SHEETS[k], cpt=o.g==='CPT', last=S.flow===o.id&&S.lastLes;
+    const rt = sh&&sh.route&&o.scr.length<2 ? sh.route : '', in_=`<b>${esc(o.t.replace(o.g,'').trim()||o.t)}</b><span><strong>${esc(cpt?rt:o.s.replace(/ \(.*/,''))}</strong>${cpt?`<small>${esc(o.s)}</small>`:rt?`<small>${esc(rt)}</small>`:''}</span>${last?'<em>최근</em>':''}${I('right','s')}`;
+    return cpt&&go ? `<a class="hrow" href="../cpt/#${o.id}">${in_}</a>` : `<button class="hrow" ${k?`data-hs="${k}"`:`data-hf="${o.id}"`}>${in_}</button>`; };
+  main.innerHTML = `<h1 class="hd1">B737 노말 연습</h1>` + ['CPT','FFS'].map(g=>`<section class="hsec"><h2>${g}</h2><div class="hlist">${FLOW.filter(x=>x.g===g).map(row).join('')}</div></section>`).join('')
+    + MENU.map(([g,its])=>`<section class="hsec"><h2>${g}</h2><div class="hgrid">${its.map(([t,l])=>`<button data-hs="${t}">${esc(l)}</button>`).join('')}</div></section>`).join('');
+}
+const R = {home:renderHome,doc:renderDoc,map:renderMap,flow:renderFlow,call:renderCall,rule:renderRule,lim:renderLim,mem:renderMem,ck:renderCK,freq:renderFreq,idx:renderIdx,ref:renderRef};
 function show(tab, push){
   if(tab==='les') tab = SHEETS[S.lastLes]?.les ? S.lastLes : 'c11';
-  if(!TABNAME[tab]) tab='map'; const les=SHEETS[tab]?.les; if(les){ S.flow=les; S.lastLes=tab; }
+  if(!TABNAME[tab]) tab='home'; const les=SHEETS[tab]?.les; if(les){ S.flow=les; S.lastLes=tab; }
   if(S.step) stepExit();
   S.tab=tab; save(); main.classList.remove('hidv');
-  document.querySelectorAll('.nav button').forEach(b=>b.dataset.t===(les?(FLOW.find(x=>x.id===les)?.g==='CPT'?'les':'flow'):tab)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  $('tabNow').textContent=TABNAME[tab]; document.title=TABNAME[tab]+' · B737 노말 연습';
-  const sc=!!SHEETS[tab]; $('bar').hidden=!sc;
+  document.querySelectorAll('.nav button').forEach(b=>(b.dataset.f?b.dataset.f===les||(tab==='flow'&&!SHEETS[b.dataset.t]&&b.dataset.f===S.flow):b.dataset.t===tab)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  $('tabNow').textContent=tab==='home'?'':TABNAME[tab]; $('topBack').querySelector('span').textContent=tab==='home'?'문제은행':'목차'; document.title=TABNAME[tab]+' · B737 노말 연습';
+  const sc=!!SHEETS[tab]; $('bar').hidden=!sc||(!!les&&lvNow()==='fd'); $('bar').dataset.lv='';
   if(sc) renderSheet(tab); else { fqStrip(); R[tab](); }
   setBarH(); scrollTo(0,0);
   if(push){ try{ history.pushState(null,'','#'+tab); }catch(e){} }
 }
 document.querySelectorAll('.nav').forEach(n=>{
-  n.innerHTML=TABS.map(([t,l,g],i)=>(i===0||TABS[i-1][2]!==g?`<h3>${g}</h3>`:'')+`<button data-t="${t}">${l}</button>`).join('')+'<h3>기타</h3><button data-rep>문제 신고</button>';
-  n.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; if($('navDlg').open) closeD($('navDlg')); if('rep' in b.dataset){ if(window.BMBReport) BMBReport.open(); return; } if(b.dataset.t!==S.tab&&!(b.dataset.t==='les'&&SHEETS[S.tab]?.les)) show(b.dataset.t,true); else scrollTo(0,0); };
+  const les=g=>`<h3>${g}</h3>`+FLOW.filter(x=>x.g===g).map(o=>`<button data-t="${o.scr[0]||'flow'}" data-f="${o.id}">${esc(o.t)}${o.g==='CPT'?` <small>${esc(SHEETS[o.scr[0]].route)}</small>`:''}</button>`).join('');
+  n.innerHTML=`<button data-t="home">목차</button>`+les('CPT')+les('FFS')+MENU.map(([g,its])=>`<h3>${g}</h3>`+its.map(([t,l])=>`<button data-t="${t}">${esc(l)}</button>`).join('')).join('')+'<h3>기타</h3><button data-rep>문제 신고</button>';
+  n.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; if($('navDlg').open) closeD($('navDlg')); if('rep' in b.dataset){ if(window.BMBReport) BMBReport.open(); return; } if(b.dataset.f) S.flow=b.dataset.f; if(b.dataset.t!==S.tab||b.dataset.t==='flow') show(b.dataset.t,true); else scrollTo(0,0); };
 });
-$('tabBtn').onclick=()=>openD($('navDlg')); $('navX').onclick=()=>closeD($('navDlg'));
-addEventListener('popstate',()=>{ const t=location.hash.slice(1)||'map'; if(TABNAME[t]&&t!==S.tab) show(t); });
+$('tabBtn').onclick=()=>show('home',true); $('topBack').onclick=e=>{ if(S.tab!=='home'){ e.preventDefault(); show('home',true); } }; $('navX').onclick=()=>closeD($('navDlg'));
+/* 주소: #c11 또는 #c11-scr (gl 순서 · scr 대본 · fd 비행 자료) */
+function hashTab(){ const m=location.hash.slice(1).match(/^(.*?)(?:-(gl|scr|fd))?$/); if(m[2]){ S.lview=m[2]; S.pip=false; } return m[1]; }
+addEventListener('popstate',()=>{ const t=hashTab()||'home'; if(TABNAME[t]&&t!==S.tab) show(t); });
+addEventListener('pageshow',e=>{ if(e.persisted&&S.tab==='home') renderHome(); });
 
 /* 테마: 문제은행과 같은 저장값 */
 function themePaint(){
@@ -2082,6 +2120,8 @@ function setPf(v){
 }
 $('hideWho').onchange=e=>{ if(e.target.value!=='none'){ S.hide=e.target.value; setMe(S.hide); return; } S.hide='none'; save(); if(S.step&&S.hide==='none') stepExit(); pending=false; applyView(); };
 $('pfWho').onchange=e=>setPf(e.target.value);
+$('meWho').onchange=e=>setMe(e.target.value); $('svWho').onchange=e=>setSv(e.target.value);
+$('gcvBtn').onclick=()=>{ S.gcover=!S.gcover; save(); $('gcvBtn').setAttribute('aria-pressed',S.gcover); const g=$('gl'); if(g){ g.classList.toggle('cover',S.gcover); g.querySelectorAll('.gc.rev').forEach(x=>x.classList.remove('rev')); } };
 for(const [id,k] of [['showC','c'],['showN','n'],['showP','p'],['showT','t']]) $(id).onchange=e=>{ S[k]=e.target.checked; save(); applyView(); };
 $('jump').onchange=e=>{
   const el=$(e.target.value); if(!el) return;
@@ -2117,13 +2157,15 @@ main.addEventListener('click',e=>{
   else if((b=q('button[data-me]'))) setMe(b.dataset.me);
   else if((b=q('button[data-pf]'))){ setPf(b.dataset.pf); main.querySelector(`[data-pf=${S.pf}]`).focus({preventScroll:true}); }
   else if((b=q('[data-back]'))) show('flow',true);
-  else if((b=q('button[data-lv]'))) setLv(b.dataset.lv, null);
+  else if((b=q('[data-pip]'))){ S.pip=true; save(); }
+  else if((b=q('button[data-lv]'))){ setLv(b.dataset.lv, null); scrollTo(0,0); }
+  else if((b=q('[data-hf]'))){ S.flow=b.dataset.hf; show('flow',true); }
+  else if((b=q('[data-hs]'))) show(b.dataset.hs,true);
   else if((b=q('[data-gs]'))) setLv('scr', +b.dataset.gs);
   else if((b=q('[data-gj]'))){ const el=$(`gl-${S.tab}-${b.dataset.gj}`); if(el) scrollTo(0, el.getBoundingClientRect().top+scrollY-barH()-14); }
-  else if((b=q('[data-gcv]'))){ S.gcover=!S.gcover; save(); b.setAttribute('aria-pressed',S.gcover); $('gl').classList.toggle('cover',S.gcover); main.querySelectorAll('.gc.rev').forEach(x=>x.classList.remove('rev')); }
   else if((b=q('.gl.cover .gc'))&&main.dataset.me&&(b.dataset.who===main.dataset.me||b.dataset.who==='BOTH')&&!e.target.closest('.ckl')) b.classList.toggle('rev');
   else if((b=q('[data-lsw]'))){ if(b.dataset.lsw!==S.tab){ show(b.dataset.lsw,true); const a=main.querySelector('.lsw [aria-pressed=true]'); if(a) a.focus({preventScroll:true}); } }
-  else if((b=q('[data-jph]'))){ const el=$(`${isGl()?'gl':'ph'}-${S.tab}-${b.dataset.jph}`); if(el){ if(S.step) stepExit(); scrollTo(0, el.getBoundingClientRect().top+scrollY-barH()-14); } }
+  else if((b=q('[data-jph]'))){ if(lvNow()==='fd') setLv('gl',null); const el=$(`${isGl()?'gl':'ph'}-${S.tab}-${b.dataset.jph}`); if(el){ if(S.step) stepExit(); scrollTo(0, el.getBoundingClientRect().top+scrollY-barH()-14); } }
   else if((b=q('[data-to]'))){ e.preventDefault(); $(b.dataset.to).scrollIntoView(); }
   else if((b=q('.hid .sp')||q('.hidv .hv'))) b.classList.toggle('rev');
   else if((b=q('.fg img'))){ const i=$('lb').querySelector('img'); i.src=b.src; i.alt=b.alt; openD($('lb')); }
@@ -2131,7 +2173,7 @@ main.addEventListener('click',e=>{
 $('lb').onclick=()=>closeD($('lb'));
 document.querySelectorAll('[data-report]').forEach(b=>b.onclick=()=>{ if(window.BMBReport) BMBReport.open(); });
 addEventListener('resize',setBarH);
-show(TABNAME[location.hash.slice(1)] ? location.hash.slice(1) : S.tab);
+{ const t=hashTab(); show(TABNAME[t] ? t : 'home'); }
 try{ history.replaceState(null,'','#'+S.tab); }catch(e){}
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}))</script>
