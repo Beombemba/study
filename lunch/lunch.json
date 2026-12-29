@@ -19,97 +19,72 @@
      "url": "https://pf.kakao.com/_xbSqDn/115770297"
     },
     {
-     "id": "115718507",
-     "title": "12/29 (화) 메뉴",
+     "id": "115718516",
+     "title": "12/30 (수) 메뉴",
      "text": "",
+     "date": "2026-12-23T20:09+09:00",
+     "images": [
+      "https://k.kakaocdn.net/dn/d3aSe0/dJMcaa2ekaE/r4X5Bac2nWfCy50ks5fVv1/img_xl.jpg",
+      "https://k.kakaocdn.net/dn/d3aSe0/dJMcaa2ekaE/r4X5Bac2nWfCy50ks5fVv1/img_s.jpg",
+      "https://k.kakaocdn.net/dn/d3aSe0/dJMcaa2ekaE/r4X5Bac2nWfCy50ks5fVv1/img_m.jpg",
+      "https://k.kakaocdn.net/dn/d3aSe0/dJMcaa2ekaE/r4X5Bac2nWfCy50ks5fVv1/img_l.jpg",
+      "https://k.kakaocdn.net/dn/X99te/dJMcabUnHrY/YRapuIZnMqlkCCMSQkUjg0/img_xl.jpg",
+      "https://k.kakaocdn.net/dn/X99te/dJMcabUnHrY/YRapuIZnMqlkCCMSQkUjg0/img_s.jpg",
+      "https://k.kakaocdn.net/dn/X99te/dJMcabUnHrY/YRapuIZnMqlkCCMSQkUjg0/img_m.jpg",
+      "https://k.kakaocdn.net/dn/X99te/dJMcabUnHrY/YRapuIZnMqlkCCMSQkUjg0/img_l.jpg"
+     ],
+     "url": "https://pf.kakao.com/_xbSqDn/115718516",
+     "today": true
+    },
+    {
+     "id": "115718510",
+     "title": "12/29 (화) 석식메뉴",
+     "text": "맛있게드세요☺️",
+     "date": "2026-12-23T20:08+09:00",
+     "images": [
+      "https://k.kakaocdn.net/dn/saCDU/dJMcagVJds4/ytI7ZcE28oqI9aqCQxuYdk/img_xl.jpg",
+      "https://k.kakaocdn.net/dn/saCDU/dJMcagVJds4/ytI7ZcE28oqI9aqCQxuYdk/img_s.jpg",
+      "https://k.kakaocdn.net/dn/saCDU/dJMcagVJds4/ytI7ZcE28oqI9aqCQxuYdk/img_m.jpg",
+      "https://k.kakaocdn.net/dn/saCDU/dJMcagVJds4/ytI7ZcE28oqI9aqCQxuYdk/img_l.jpg",
+      "https://k.kakaocdn.net/dn/9tcIT/dJMcag2ntVK/gVRSq0PY6RJM8XorFDE6lK/img_xl.jpg",
+      "https://k.kakaocdn.net/dn/9tcIT/dJMcag2ntVK/gVRSq0PY6RJM8XorFDE6lK/img_s.jpg",
+      "https://k.kakaocdn.net/dn/9tcIT/dJMcag2ntVK/gVRSq0PY6RJM8XorFDE6lK/img_m.jpg",
+      "https://k.kakaocdn.net/dn/9tcIT/dJMcag2ntVK/gVRSq0PY6RJM8XorFDE6lK/img_l.jpg",
+      "https://k.kakaocdn.net/dn/ovbK5/dJMcaceI8U5/73Vt4kCPZEVg4cdv7lEXd1/img_xl.jpg",
+      "https://k.kakaocdn.net/dn/ovbK5/dJMcaceI8U5/73Vt4kCPZEVg4cdv7lEXd1/img_s.jpg",
+      "https://k.kakaocdn.net/dn/ovbK5/dJMcaceI8U5/73Vt4kCPZEVg4cdv7lEXd1/img_m.jpg",
+      "https://k.kakaocdn.net/dn/ovbK5/dJMcaceI8U5/73Vt4kCPZEVg4cdv7lEXd1/img_l.jpg",
+      "https://k.kakaocdn.net/dn/gSy48/dJMcaclsqga/a7vQS9tr1v28wCZhC0ndx0/img_xl.jpg",
+      "https://k.kakaocdn.net/dn/gSy48/dJMcaclsqga/a7vQS9tr1v28wCZhC0ndx0/img_s.jpg",
+      "https://k.kakaocdn.net/dn/gSy48/dJMcaclsqga/a7vQS9tr1v28wCZhC0ndx0/img_m.jpg",
+      "https://k.kakaocdn.net/dn/gSy48/dJMcaclsqga/a7vQS9tr1v28wCZhC0ndx0/img_l.jpg"
+     ],
+     "url": "https://pf.kakao.com/_xbSqDn/115718510"
+    },
+    {
+     "id": "115718507",
+     "title": "12/29 (화) 중식메뉴",
+     "text": "맛있게드세요☺️",
      "date": "2026-12-23T20:08+09:00",
      "images": [
       "https://k.kakaocdn.net/dn/bVrD32/dJMcabGJcz5/Z06VE5rnPYVRTkmwYtowV0/img_xl.jpg",
       "https://k.kakaocdn.net/dn/bVrD32/dJMcabGJcz5/Z06VE5rnPYVRTkmwYtowV0/img_s.jpg",
       "https://k.kakaocdn.net/dn/bVrD32/dJMcabGJcz5/Z06VE5rnPYVRTkmwYtowV0/img_m.jpg",
       "https://k.kakaocdn.net/dn/bVrD32/dJMcabGJcz5/Z06VE5rnPYVRTkmwYtowV0/img_l.jpg",
-      "https://k.kakaocdn.net/dn/kLrsV/dJMcahtIgEs/1wop9geI6ww8owfkzkMf00/img_xl.jpg",
-      "https://k.kakaocdn.net/dn/kLrsV/dJMcahtIgEs/1wop9geI6ww8owfkzkMf00/img_s.jpg",
-      "https://k.kakaocdn.net/dn/kLrsV/dJMcahtIgEs/1wop9geI6ww8owfkzkMf00/img_m.jpg",
-      "https://k.kakaocdn.net/dn/kLrsV/dJMcahtIgEs/1wop9geI6ww8owfkzkMf00/img_l.jpg"
+      "https://k.kakaocdn.net/dn/bPRC8m/dJMcafigI2E/ttgYSS8nwi3LhvJigo4HFK/img_xl.jpg",
+      "https://k.kakaocdn.net/dn/bPRC8m/dJMcafigI2E/ttgYSS8nwi3LhvJigo4HFK/img_s.jpg",
+      "https://k.kakaocdn.net/dn/bPRC8m/dJMcafigI2E/ttgYSS8nwi3LhvJigo4HFK/img_m.jpg",
+      "https://k.kakaocdn.net/dn/bPRC8m/dJMcafigI2E/ttgYSS8nwi3LhvJigo4HFK/img_l.jpg",
+      "https://k.kakaocdn.net/dn/nalQg/dJMcadrbtrw/VYgIKV9WuYx1KOneYovXi0/img_xl.jpg",
+      "https://k.kakaocdn.net/dn/nalQg/dJMcadrbtrw/VYgIKV9WuYx1KOneYovXi0/img_s.jpg",
+      "https://k.kakaocdn.net/dn/nalQg/dJMcadrbtrw/VYgIKV9WuYx1KOneYovXi0/img_m.jpg",
+      "https://k.kakaocdn.net/dn/nalQg/dJMcadrbtrw/VYgIKV9WuYx1KOneYovXi0/img_l.jpg",
+      "https://k.kakaocdn.net/dn/olXcC/dJMcajkLBfD/bSpZkISMBCK9LD0oM01jQk/img_xl.jpg",
+      "https://k.kakaocdn.net/dn/olXcC/dJMcajkLBfD/bSpZkISMBCK9LD0oM01jQk/img_s.jpg",
+      "https://k.kakaocdn.net/dn/olXcC/dJMcajkLBfD/bSpZkISMBCK9LD0oM01jQk/img_m.jpg",
+      "https://k.kakaocdn.net/dn/olXcC/dJMcajkLBfD/bSpZkISMBCK9LD0oM01jQk/img_l.jpg"
      ],
-     "url": "https://pf.kakao.com/_xbSqDn/115718507",
-     "today": true
-    },
-    {
-     "id": "115718500",
-     "title": "12/28 (월) 중식메뉴",
-     "text": "맛있게드세요☺️",
-     "date": "2026-12-23T20:07+09:00",
-     "images": [
-      "https://k.kakaocdn.net/dn/IXmR5/dJMcabUnHn1/rFa4lAekjVxWv4YyRKlXvk/img_xl.jpg",
-      "https://k.kakaocdn.net/dn/IXmR5/dJMcabUnHn1/rFa4lAekjVxWv4YyRKlXvk/img_s.jpg",
-      "https://k.kakaocdn.net/dn/IXmR5/dJMcabUnHn1/rFa4lAekjVxWv4YyRKlXvk/img_m.jpg",
-      "https://k.kakaocdn.net/dn/IXmR5/dJMcabUnHn1/rFa4lAekjVxWv4YyRKlXvk/img_l.jpg",
-      "https://k.kakaocdn.net/dn/dw7fTv/dJMcafJtzSO/tVpG70xrE9MFgjqf1odhT0/img_xl.jpg",
-      "https://k.kakaocdn.net/dn/dw7fTv/dJMcafJtzSO/tVpG70xrE9MFgjqf1odhT0/img_s.jpg",
-      "https://k.kakaocdn.net/dn/dw7fTv/dJMcafJtzSO/tVpG70xrE9MFgjqf1odhT0/img_m.jpg",
-      "https://k.kakaocdn.net/dn/dw7fTv/dJMcafJtzSO/tVpG70xrE9MFgjqf1odhT0/img_l.jpg",
-      "https://k.kakaocdn.net/dn/HA3zQ/dJMcafJtzQj/MVBl6cSGZWlUiE21FkRT01/img_xl.jpg",
-      "https://k.kakaocdn.net/dn/HA3zQ/dJMcafJtzQj/MVBl6cSGZWlUiE21FkRT01/img_s.jpg",
-      "https://k.kakaocdn.net/dn/HA3zQ/dJMcafJtzQj/MVBl6cSGZWlUiE21FkRT01/img_m.jpg",
-      "https://k.kakaocdn.net/dn/HA3zQ/dJMcafJtzQj/MVBl6cSGZWlUiE21FkRT01/img_l.jpg",
-      "https://k.kakaocdn.net/dn/rKXub/dJMcabfC6IT/Mq0shkOPdFgFyDzAUJf9dK/img_xl.jpg",
-      "https://k.kakaocdn.net/dn/rKXub/dJMcabfC6IT/Mq0shkOPdFgFyDzAUJf9dK/img_s.jpg",
-      "https://k.kakaocdn.net/dn/rKXub/dJMcabfC6IT/Mq0shkOPdFgFyDzAUJf9dK/img_m.jpg",
-      "https://k.kakaocdn.net/dn/rKXub/dJMcabfC6IT/Mq0shkOPdFgFyDzAUJf9dK/img_l.jpg"
-     ],
-     "url": "https://pf.kakao.com/_xbSqDn/115718500"
-    },
-    {
-     "id": "115718496",
-     "title": "12/28 (월) 중식메뉴",
-     "text": "맛있게드세요☺️",
-     "date": "2026-12-23T20:07+09:00",
-     "images": [
-      "https://k.kakaocdn.net/dn/DmFP7/dJMcafvJWaF/KKyrBUNKCdmAVbiEMSnXm0/img_xl.jpg",
-      "https://k.kakaocdn.net/dn/DmFP7/dJMcafvJWaF/KKyrBUNKCdmAVbiEMSnXm0/img_s.jpg",
-      "https://k.kakaocdn.net/dn/DmFP7/dJMcafvJWaF/KKyrBUNKCdmAVbiEMSnXm0/img_m.jpg",
-      "https://k.kakaocdn.net/dn/DmFP7/dJMcafvJWaF/KKyrBUNKCdmAVbiEMSnXm0/img_l.jpg",
-      "https://k.kakaocdn.net/dn/coGOr2/dJMcagPaGEf/9A4dhfMLf01XVK2mTR7aYk/img_xl.jpg",
-      "https://k.kakaocdn.net/dn/coGOr2/dJMcagPaGEf/9A4dhfMLf01XVK2mTR7aYk/img_s.jpg",
-      "https://k.kakaocdn.net/dn/coGOr2/dJMcagPaGEf/9A4dhfMLf01XVK2mTR7aYk/img_m.jpg",
-      "https://k.kakaocdn.net/dn/coGOr2/dJMcagPaGEf/9A4dhfMLf01XVK2mTR7aYk/img_l.jpg",
-      "https://k.kakaocdn.net/dn/gF6yK/dJMcaguFcvG/rB4Q8M3iTto7TvJG6DDwFK/img_xl.jpg",
-      "https://k.kakaocdn.net/dn/gF6yK/dJMcaguFcvG/rB4Q8M3iTto7TvJG6DDwFK/img_s.jpg",
-      "https://k.kakaocdn.net/dn/gF6yK/dJMcaguFcvG/rB4Q8M3iTto7TvJG6DDwFK/img_m.jpg",
-      "https://k.kakaocdn.net/dn/gF6yK/dJMcaguFcvG/rB4Q8M3iTto7TvJG6DDwFK/img_l.jpg",
-      "https://k.kakaocdn.net/dn/lPzQH/dJMb9993Avw/ONxucHLOhNnhwoJzxsGpsK/img_xl.jpg",
-      "https://k.kakaocdn.net/dn/lPzQH/dJMb9993Avw/ONxucHLOhNnhwoJzxsGpsK/img_s.jpg",
-      "https://k.kakaocdn.net/dn/lPzQH/dJMb9993Avw/ONxucHLOhNnhwoJzxsGpsK/img_m.jpg",
-      "https://k.kakaocdn.net/dn/lPzQH/dJMb9993Avw/ONxucHLOhNnhwoJzxsGpsK/img_l.jpg"
-     ],
-     "url": "https://pf.kakao.com/_xbSqDn/115718496"
-    },
-    {
-     "id": "115680540",
-     "title": "12/24 (목) 중식메뉴",
-     "text": "맛있게 드세요 😄",
-     "date": "2026-12-21T15:05+09:00",
-     "images": [
-      "https://k.kakaocdn.net/dn/H3ci9/dJMcacS7Stz/ky4bJu0kveqUxFFC9d4bWK/img_xl.jpg",
-      "https://k.kakaocdn.net/dn/H3ci9/dJMcacS7Stz/ky4bJu0kveqUxFFC9d4bWK/img_s.jpg",
-      "https://k.kakaocdn.net/dn/H3ci9/dJMcacS7Stz/ky4bJu0kveqUxFFC9d4bWK/img_m.jpg",
-      "https://k.kakaocdn.net/dn/H3ci9/dJMcacS7Stz/ky4bJu0kveqUxFFC9d4bWK/img_l.jpg",
-      "https://k.kakaocdn.net/dn/bUk0bz/dJMcahmXoBo/L5jKknqxSAZOu8HTu2ZnA1/img_xl.jpg",
-      "https://k.kakaocdn.net/dn/bUk0bz/dJMcahmXoBo/L5jKknqxSAZOu8HTu2ZnA1/img_s.jpg",
-      "https://k.kakaocdn.net/dn/bUk0bz/dJMcahmXoBo/L5jKknqxSAZOu8HTu2ZnA1/img_m.jpg",
-      "https://k.kakaocdn.net/dn/bUk0bz/dJMcahmXoBo/L5jKknqxSAZOu8HTu2ZnA1/img_l.jpg",
-      "https://k.kakaocdn.net/dn/wSGQE/dJMcabz0IIV/deG1iGlo7UO2pCciDQcdwk/img_xl.jpg",
-      "https://k.kakaocdn.net/dn/wSGQE/dJMcabz0IIV/deG1iGlo7UO2pCciDQcdwk/img_s.jpg",
-      "https://k.kakaocdn.net/dn/wSGQE/dJMcabz0IIV/deG1iGlo7UO2pCciDQcdwk/img_m.jpg",
-      "https://k.kakaocdn.net/dn/wSGQE/dJMcabz0IIV/deG1iGlo7UO2pCciDQcdwk/img_l.jpg",
-      "https://k.kakaocdn.net/dn/bAFzcr/dJMcahG3zBH/P5heMokpXmie3UUHcqxIc1/img_xl.jpg",
-      "https://k.kakaocdn.net/dn/bAFzcr/dJMcahG3zBH/P5heMokpXmie3UUHcqxIc1/img_s.jpg",
-      "https://k.kakaocdn.net/dn/bAFzcr/dJMcahG3zBH/P5heMokpXmie3UUHcqxIc1/img_m.jpg",
-      "https://k.kakaocdn.net/dn/bAFzcr/dJMcahG3zBH/P5heMokpXmie3UUHcqxIc1/img_l.jpg"
-     ],
-     "url": "https://pf.kakao.com/_xbSqDn/115680540"
+     "url": "https://pf.kakao.com/_xbSqDn/115718507"
     },
     {
      "id": "110700580",
@@ -125,8 +100,8 @@
      "url": "https://pf.kakao.com/_xbSqDn/110700580"
     }
    ],
-   "got": "2026-12-29",
-   "fetched": "2026-12-29T07:57+09:00"
+   "got": "2026-12-30",
+   "fetched": "2026-12-30T05:28+09:00"
   },
   {
    "name": "쿡킹포유",
@@ -141,13 +116,12 @@
      "images": [
       "https://ldb-phinf.pstatic.net/20261229_143/1798504290420hvjDb_JPEG/IMG_0409.jpg"
      ],
-     "url": "https://m.place.naver.com/restaurant/2004631119/feed",
-     "today": true
+     "url": "https://m.place.naver.com/restaurant/2004631119/feed"
     }
    ],
    "got": "2026-12-29",
    "fetched": "2026-12-29T09:54+09:00"
   }
  ],
- "updated": "2026-12-29T09:54+09:00"
+ "updated": "2026-12-30T05:28+09:00"
 }
