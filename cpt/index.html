@@ -38,6 +38,11 @@ h2{font-size:17px;margin:28px 14px 8px;scroll-margin-top:76px}
 .sum{padding:12px 14px 12px}.sum h3{margin:0 0 4px;font-size:17px;line-height:1.35}.sum ul{margin:0;padding-left:18px}.sum li{margin:4px 0;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 .src{border-top:1px solid var(--line)}.src summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px;font-weight:600;color:var(--sub);cursor:pointer;list-style:none}.src summary::-webkit-details-marker{display:none}.src summary::after{content:'보기'}.src[open] summary::after{content:'접기'}
 .miss{padding-top:10px!important}
+.more{margin:0 12px 12px}.more>summary{min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--sub);cursor:pointer;text-decoration:underline;text-underline-offset:3px;list-style:none}.more>summary::-webkit-details-marker{display:none}.more>.refs{padding:0}
+.src .more>summary{padding:0;font-weight:400}.src .more>summary::after{content:none!important}
+.toc summary span{margin-left:auto;font-weight:400;color:var(--sub);padding-left:12px;flex:none}
+.toc.part{position:sticky;top:8px;left:14px;z-index:3;box-shadow:0 2px 8px #0002;max-height:70vh;overflow:auto}
+.next{display:block;width:calc(100% - 28px);max-width:732px;min-height:48px;margin:16px 14px 0;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit;font:inherit;font-size:16px;font-weight:600}
 @media(min-width:900px){main{max-width:1160px!important}.it{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-inline:14px}.cuts{background:#fff}}
 .cap{padding:10px 12px 0;font-size:14px;color:var(--sub)}
 .hd{color:var(--ink);font-size:16px;padding-bottom:6px}
@@ -129,8 +134,8 @@ function lesson(l){
     b+='<section class="it">'+(it.hd?`<div class="cap hd">${esc(it.t)}</div>`:'')+'<div class="cuts">'+it.p.map((p,j)=>`<div class="cut"><img data-s="${p.s}" data-k="${p.k}" width="${p.w}" height="${p.h}" alt="${j?'':esc(it.x)}">${it.o.filter(o=>o[0]===j).map(o=>`<button class="hot" data-r="${o[1]}" data-i="${k}" aria-label="${esc(D.R[o[1]].k)} 열기" style="left:${o[2]}%;top:${o[3]}%;width:${o[4]}%;height:${o[5]}%"></button>`).join('')}</div>`).join('');
     b+='</div><div class="side">';
     if(it.k)b+=`<div class="sum"><h3>${esc(it.k)}</h3><ul>${it.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
-    const n=it.m.length+it.r.length;
-    if(n)b+=`<details class="src"><summary>매뉴얼 원문 ${n}개</summary>`+(it.m.length?'<div class="refs">'+it.m.map(m=>refBtn(m[0],m[1],k)).join('')+'</div>':'')+(it.r.length?`<div class="cap">${it.m.length?'PIP에 번호는 없고, ':''}같이 볼 부분</div><div class="refs">`+it.r.map(r=>refBtn(r,'',k)).join('')+'</div>':'')+'</details>';
+    const rb=x=>refBtn(x,(it.m.find(m=>m[0]===x)||[])[1],k);
+    if(it.f.length)b+=`<details class="src"><summary>매뉴얼 원문 ${it.f.length}개</summary><div class="refs">${it.f.map(rb).join('')}</div>`+(it.g.length?`<details class="more"><summary>더 찾아볼 때 ${it.g.length}개</summary><div class="refs">${it.g.map(rb).join('')}</div></details>`:'')+'</details>';
     if(it.miss)b+=`<p class="miss">여기 없는 자료: ${esc(it.miss.join(', '))}</p>`;
     b+='</div>';
     b+='</section>'});
@@ -138,18 +143,21 @@ function lesson(l){
   h+='<p class="end">한글 설명은 이해하기 쉽게 줄인 거예요. 콜과 숫자는 매뉴얼 원문이 기준이에요. 원문은 모두 원본 쪽을 자른 그림이고, FOM과 FCOM은 ‘글로’를 누르면 큰 글씨로 볼 수 있어요. 실제 운항에는 회사 최신본을 쓰세요.</p>';
   $('main').innerHTML=h;fill($('main'));
 }
-let txt=false,now=0;
-function open(id,it,t){
-  const r=D.R[id];now=id;txt=!!r.h&&(!r.p||!!t);$('dw').hidden=!(r.h&&r.p);$('dw').textContent=txt?'원본':'글로';sib=it?[...it.m.map(m=>[m[0],m[1]]),...it.r.map(x=>[x,D.R[x].k])]:null;
+let txt=false,now=0,part=0;
+function open(id,it,t,q){
+  const r=D.R[id];now=id;txt=!!r.h&&(!r.p||!!t);$('dw').hidden=!(r.h&&r.p);$('dw').textContent=txt?'원본':'글로';sib=it?[...it.f,...it.g.filter(x=>x===id)].map(x=>[x,(it.m.find(m=>m[0]===x)||[0,D.R[x].k])[1]]):null;
+  part=q!=null?q:it&&it.q&&it.q[id]!=null?it.q[id]:r.d||0;const Q=!txt&&r.q,P=Q&&Q[part];
   $('dk').textContent=(sib&&sib.find(x=>x[0]===id)||[0,r.k])[1];$('dk').style.color=`var(--${r.b})`;$('dn').textContent=r.t;
   $('ds').innerHTML=sib&&sib.length>1?sib.map(x=>`<button data-r="${x[0]}"${x[0]===id?' aria-current="true"':''}>${esc(x[1])}</button>`).join(''):'';
   let h=r.n?`<div class="note">${esc(r.n)}</div>`:'';
-  if(r.toc&&!(txt&&r.p))h+=`<details class="toc"><summary>목차 ${r.toc.length}개</summary>${r.toc.map((t,k)=>`<button data-t="${k}">${esc((t[0]?t[0]+' ':'')+t[1])}</button>`).join('')}</details>`;
+  if(P)h+=`<details class="toc part"><summary><b>${esc(P[0])}</b><span>다른 부분 ${Q.length-1}개</span></summary>${Q.map((x,k)=>k===part?'':`<button data-q="${k}">${esc(x[0])}</button>`).join('')}</details>`;
+  else if(r.toc&&!(txt&&r.p))h+=`<details class="toc"><summary>목차 ${r.toc.length}개</summary>${r.toc.map((t,k)=>`<button data-t="${k}">${esc((t[0]?t[0]+' ':'')+t[1])}</button>`).join('')}</details>`;
   if(txt)h+=`<div class="txt">${r.h}</div>`;
-  else h+=r.p.map((p,j)=>`<div class="lab">${esc(r.b==='TIP'?p.l:r.b+' '+p.l)}</div><div class="pg-img" id="p${j}"><img data-s="${p.s}" data-k="${p.k}" width="${p.w}" height="${p.h}" alt="${esc(r.b+' '+p.l+' '+r.t)}">${(r.toc||[]).map((t,k)=>t[2]===j?`<i class="mk" id="m${k}" style="top:${t[3]*100}%"></i>`:'').join('')}</div>`).join('')+'<div style="height:48px"></div>';
+  else h+=r.p.map((p,j)=>P&&(j<P[1]||j>P[2])?'':`<div class="lab">${esc(r.b==='TIP'?p.l:r.b+' '+p.l)}</div><div class="pg-img" id="p${j}"><img data-s="${p.s}" data-k="${p.k}" width="${p.w}" height="${p.h}" alt="${esc(r.b+' '+p.l+' '+r.t)}">${(r.toc||[]).map((t,k)=>t[2]===j?`<i class="mk" id="m${k}" style="top:${t[3]*100}%"></i>`:'').join('')}</div>`).join('')+(P&&Q[part+1]?`<button class="next" data-q="${part+1}">다음: ${esc(Q[part+1][0])}</button>`:'')+'<div style="height:48px"></div>';
   $('di').innerHTML=h;fill($('di'));$('dz').hidden=txt;zoom(false);
   if(!$('dlg').open)$('dlg').showModal();
-  $('db').scrollTo(0,0);const c=$('ds').querySelector('[aria-current]');if(c)$('ds').scrollLeft=c.offsetLeft-60;$('db').focus({preventScroll:true});
+  $('db').scrollTo(0,0);if(P&&P[3]){const e=$('p'+P[1]),y=()=>e.getBoundingClientRect().top-$('db').getBoundingClientRect().top;$('db').scrollTop=y()+e.offsetHeight*P[3]-66}
+  const c=$('ds').querySelector('[aria-current]');if(c)$('ds').scrollLeft=c.offsetLeft-60;$('db').focus({preventScroll:true});
 }
 function zoom(on,fx=.5){const b=$('db'),i=$('di'),f=b.scrollTop/i.scrollHeight;i.classList.toggle('z',on);$('dz').setAttribute('aria-pressed',on);$('dz').textContent=on?'맞춤':'크게';b.scrollTop=f*i.scrollHeight;b.scrollLeft=on?(i.offsetWidth*fx-b.clientWidth/2):0}
 let from=null;
@@ -163,13 +171,14 @@ function route(){
 }
 function shut(){if(pushed){pushed=false;history.back();setTimeout(()=>{if($('dlg').open)location.hash=cur.id},400)}else location.hash=cur.id}
 document.addEventListener('click',e=>{
-  const r=e.target.closest('[data-r]'),j=e.target.closest('[data-j]'),t=e.target.closest('[data-t]');
+  const r=e.target.closest('[data-r]'),j=e.target.closest('[data-j]'),qq=e.target.closest('[data-q]'),t=e.target.closest('[data-t]');
   if(r){const inD=r.closest('dialog');if(inD){location.replace('#r'+r.dataset.r)}else go(r.dataset.r,+r.dataset.i)}
+  else if(qq)open(now,from,null,+qq.dataset.q);
   else if(j)$(j.dataset.j).scrollIntoView({block:'start'});
   else if(t){const R=D.R[+location.hash.slice(2)],x=R.toc[t.dataset.t];t.closest('details').open=false;const el=txt?$(x[2]):$('m'+t.dataset.t);if(el)$('db').scrollTop+=el.getBoundingClientRect().top-$('db').getBoundingClientRect().top-6}
 });
 $('dx').onclick=shut;$('dlg').addEventListener('cancel',e=>{e.preventDefault();shut()});
-$('dw').onclick=()=>open(now,from,!txt);
+$('dw').onclick=()=>open(now,from,!txt,part);
 $('dz').onclick=()=>zoom(!$('di').classList.contains('z'));
 $('di').addEventListener('dblclick',e=>{if(e.target.tagName==='IMG'){const b=e.target.getBoundingClientRect();zoom(!$('di').classList.contains('z'),(e.clientX-b.left)/b.width)}});
 function start([L,R]){
