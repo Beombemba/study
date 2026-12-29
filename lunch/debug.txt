@@ -1,8 +1,8 @@
-kakao 200 items=6
+밥플러스: 오늘 이미 받음
 naver 200 len=408935
 naver typenames {"Panorama": 1, "PlaceDetailBase": 1, "PlaceMenuItem": 1, "PlaceMenuCategory": 2, "FsasReview": 3, "VisitorReviewStatsResult": 1, "SubwayStationInfo": 1, "InnerRoute": 8, "BusStation": 6, "RestaurantSeatItems": 1, "InformationFacilities": 6, "PlaceDetailTopPhotoItem": 10, "PhotoViewerItemAuthor": 5, "Query": 1, "Feed": 1}
 naver rootq feeds({"blogCategoryNo":"","blogId":"","blogOffset":0,"businessId":"2004631119","feedOffset":0,"type":"all"})
-naver feed Feed:2004631119_23537979 {"title": "12월 28일 월요일 메뉴입니다🍱", "createdString": "20261228", "isPinned": true, "relativeCreated": "22시간 전", "period": null}
+naver feed Feed:2004631119_23554550 {"title": "12월 29일 화요일 메뉴입니다🍱", "createdString": "20261229", "isPinned": true, "relativeCreated": "22분 전", "period": null}
 naver url https://m.place.naver.com/restaurant/2004631119/feed
 naver url https://nmap.place.naver.com/launchApp/route?path=route&amp;type=place&amp;dlat=37.5637418&amp;dlng=126.8254841&amp;did=2004631119&amp;dname=%EC%BF%A1%ED%82%B9%ED%8F%AC%EC%9C%A0%20%EB%A7%88%EA%B3%A1%E
 naver url https://g-place.pstatic.net/assets/shared/images/icon_feed_default_profile.png
