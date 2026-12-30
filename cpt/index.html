@@ -36,6 +36,13 @@ h2{font-size:17px;margin:28px 14px 8px;scroll-margin-top:76px}
 .ref b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
 .ref span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;color:var(--sub);overflow-wrap:anywhere}
 .sum{padding:12px 14px 12px}.sum h3{margin:0 0 4px;font-size:17px;line-height:1.35}.sum ul{margin:0;padding-left:18px}.sum li{margin:4px 0;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.pnx{margin:4px 0 0}.pns{margin:0 0 0 4px}
+.pnr{padding:12px 0;border-top:1px solid var(--line)}.pnr h4{font-size:15px;margin:0;line-height:1.4}.pnr h4 span{display:block;font-weight:400;color:var(--sub);word-break:keep-all}
+.pr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline;margin-top:5px;font-size:14px;line-height:1.7}.pr b{font-size:13px;color:var(--sub)}.px{color:var(--sub);word-break:keep-all;overflow-wrap:anywhere}
+.lt{display:inline-block;background:#15171c;border:1px solid #3a3e47;border-radius:4px;padding:1px 6px;font-size:12px;font-weight:700;line-height:1.5}.lt.a{color:#ffb731}.lt.b{color:#7fc0ff}.lt.g{color:#5fe08a}.lt.r{color:#ff8278}.lt.w{color:#fff}.lw{white-space:nowrap}.ltn{font-size:13px;color:var(--sub);margin-left:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pn{margin:8px 0 12px}.pn>img{display:block;max-width:100%;height:auto;border-radius:6px;cursor:zoom-in}.pn figcaption{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:14px;color:var(--sub)}.pn .lo{max-width:72px;max-height:84px;border-radius:3px;flex:none}
+.pn.z{overflow-x:auto}.pn.z>img{max-width:none;width:auto!important;height:230px;cursor:zoom-out}
 .go{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600}
 .src{border-top:1px solid var(--line)}.src summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px;font-weight:600;color:var(--sub);cursor:pointer;list-style:none}.src summary::-webkit-details-marker{display:none}.src summary::after{content:'보기'}.src[open] summary::after{content:'접기'}
 .miss{padding-top:10px!important}
@@ -134,7 +141,7 @@ function lesson(l){
     if(it.s&&it.s!==s){s=it.s;const n=SEC[s]||'Extra';J.push([n,'s'+J.length]);b+=`<h2 id="s${J.length-1}">${esc(s)}</h2>`}
     b+='<section class="it">'+(it.hd?`<div class="cap hd">${esc(it.t)}</div>`:'')+'<div class="cuts">'+it.p.map((p,j)=>`<div class="cut"><img data-s="${p.s}" data-k="${p.k}" width="${p.w}" height="${p.h}" alt="${j?'':esc(it.x)}">${it.o.filter(o=>o[0]===j).map(o=>`<button class="hot" data-r="${o[1]}" data-i="${k}" aria-label="${esc(D.R[o[1]].k)} 열기" style="left:${o[2]}%;top:${o[3]}%;width:${o[4]}%;height:${o[5]}%"></button>`).join('')}</div>`).join('');
     b+='</div><div class="side">';
-    if(it.k)b+=`<div class="sum"><h3>${esc(it.k)}</h3><ul>${it.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${/^스위치 잘못된/.test(it.k)?'<a class="go" href="../normal/#prep">패널별 정상 상태 보기</a>':''}</div>`;
+    if(it.k)b+=`<div class="sum"><h3>${esc(it.k)}</h3><ul>${it.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${/^스위치 잘못된/.test(it.k)?'<details class="more pnx"><summary>패널별 정상 그림 보기</summary></details>':''}</div>`;
     const rb=x=>refBtn(x,(it.m.find(m=>m[0]===x)||[])[1],k);
     if(it.f.length)b+=`<details class="src"><summary>매뉴얼 원문 ${it.f.length}개</summary><div class="refs">${it.f.map(rb).join('')}</div>`+(it.g.length?`<details class="more"><summary>더 찾아볼 때 ${it.g.length}개</summary><div class="refs">${it.g.map(rb).join('')}</div></details>`:'')+'</details>';
     if(it.miss)b+=`<p class="miss">여기 없는 자료: ${esc(it.miss.join(', '))}</p>`;
@@ -144,6 +151,10 @@ function lesson(l){
   h+='<p class="end">한글 설명은 이해하기 쉽게 줄인 거예요. 콜과 숫자는 매뉴얼 원문이 기준이에요. 원문은 모두 원본 쪽을 자른 그림이고, FOM과 FCOM은 ‘글로’를 누르면 큰 글씨로 볼 수 있어요. 실제 운항에는 회사 최신본을 쓰세요.</p>';
   $('main').innerHTML=h;fill($('main'));
 }
+// 노말 화면과 같은 패널 그림을 그 자리에서 펼친다
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('.pnx')||!d.open||d.dataset.ok)return;d.dataset.ok=1;
+  fetch('../normal/img/pn/panels.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(G=>d.insertAdjacentHTML('beforeend',G.map(([t,x])=>`<details class="more pns"><summary>${esc(t)}</summary>${x.replaceAll('@@','../normal/img/pn/')}</details>`).join(''))).catch(()=>{delete d.dataset.ok;d.open=false})},true);
+document.addEventListener('click',e=>{const i=e.target.closest('.pn>img');if(i&&i.naturalWidth>i.naturalHeight*2.2)i.parentElement.classList.toggle('z')});
 let txt=false,now=0,part=0;
 function open(id,it,t,q){
   const r=D.R[id];now=id;txt=!!r.h&&(!r.p||!!t);$('dw').hidden=!(r.h&&r.p);$('dw').textContent=txt?'원본':'글로';sib=it?[...it.f,...it.g.filter(x=>x===id)].map(x=>[x,(it.m.find(m=>m[0]===x)||[0,D.R[x].k])[1]]):null;
