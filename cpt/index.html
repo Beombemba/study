@@ -36,6 +36,7 @@ h2{font-size:17px;margin:28px 14px 8px;scroll-margin-top:76px}
 .ref b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
 .ref span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;color:var(--sub);overflow-wrap:anywhere}
 .sum{padding:12px 14px 12px}.sum h3{margin:0 0 4px;font-size:17px;line-height:1.35}.sum ul{margin:0;padding-left:18px}.sum li{margin:4px 0;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.go{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600}
 .src{border-top:1px solid var(--line)}.src summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px;font-weight:600;color:var(--sub);cursor:pointer;list-style:none}.src summary::-webkit-details-marker{display:none}.src summary::after{content:'보기'}.src[open] summary::after{content:'접기'}
 .miss{padding-top:10px!important}
 .more{margin:0 12px 12px}.more>summary{min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--sub);cursor:pointer;text-decoration:underline;text-underline-offset:3px;list-style:none}.more>summary::-webkit-details-marker{display:none}.more>.refs{padding:0}
@@ -133,7 +134,7 @@ function lesson(l){
     if(it.s&&it.s!==s){s=it.s;const n=SEC[s]||'Extra';J.push([n,'s'+J.length]);b+=`<h2 id="s${J.length-1}">${esc(s)}</h2>`}
     b+='<section class="it">'+(it.hd?`<div class="cap hd">${esc(it.t)}</div>`:'')+'<div class="cuts">'+it.p.map((p,j)=>`<div class="cut"><img data-s="${p.s}" data-k="${p.k}" width="${p.w}" height="${p.h}" alt="${j?'':esc(it.x)}">${it.o.filter(o=>o[0]===j).map(o=>`<button class="hot" data-r="${o[1]}" data-i="${k}" aria-label="${esc(D.R[o[1]].k)} 열기" style="left:${o[2]}%;top:${o[3]}%;width:${o[4]}%;height:${o[5]}%"></button>`).join('')}</div>`).join('');
     b+='</div><div class="side">';
-    if(it.k)b+=`<div class="sum"><h3>${esc(it.k)}</h3><ul>${it.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+    if(it.k)b+=`<div class="sum"><h3>${esc(it.k)}</h3><ul>${it.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${/^스위치 잘못된/.test(it.k)?'<a class="go" href="../normal/#prep">패널별 정상 상태 보기</a>':''}</div>`;
     const rb=x=>refBtn(x,(it.m.find(m=>m[0]===x)||[])[1],k);
     if(it.f.length)b+=`<details class="src"><summary>매뉴얼 원문 ${it.f.length}개</summary><div class="refs">${it.f.map(rb).join('')}</div>`+(it.g.length?`<details class="more"><summary>더 찾아볼 때 ${it.g.length}개</summary><div class="refs">${it.g.map(rb).join('')}</div></details>`:'')+'</details>';
     if(it.miss)b+=`<p class="miss">여기 없는 자료: ${esc(it.miss.join(', '))}</p>`;
