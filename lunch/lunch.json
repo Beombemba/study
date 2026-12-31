@@ -20,21 +20,28 @@
     },
     {
      "id": "115718524",
-     "title": "12/31 (목) 메뉴",
-     "text": "",
+     "title": "12/31 (목) 중식메뉴",
+     "text": "맛있게 드세요 😄",
      "date": "2026-12-23T20:09+09:00",
      "images": [
       "https://k.kakaocdn.net/dn/RBOSP/dJMcaguCY0B/fGdeVXOa5HHY2tQDUC6S10/img_xl.jpg",
       "https://k.kakaocdn.net/dn/RBOSP/dJMcaguCY0B/fGdeVXOa5HHY2tQDUC6S10/img_s.jpg",
       "https://k.kakaocdn.net/dn/RBOSP/dJMcaguCY0B/fGdeVXOa5HHY2tQDUC6S10/img_m.jpg",
       "https://k.kakaocdn.net/dn/RBOSP/dJMcaguCY0B/fGdeVXOa5HHY2tQDUC6S10/img_l.jpg",
-      "https://k.kakaocdn.net/dn/o2vYX/dJMcaie91aP/kdTroLpuy6a6PvblDSdG9k/img_xl.jpg",
-      "https://k.kakaocdn.net/dn/o2vYX/dJMcaie91aP/kdTroLpuy6a6PvblDSdG9k/img_s.jpg",
-      "https://k.kakaocdn.net/dn/o2vYX/dJMcaie91aP/kdTroLpuy6a6PvblDSdG9k/img_m.jpg",
-      "https://k.kakaocdn.net/dn/o2vYX/dJMcaie91aP/kdTroLpuy6a6PvblDSdG9k/img_l.jpg"
+      "https://k.kakaocdn.net/dn/cvvHUW/dJMcacMJ4Kc/PG2oUXwEeqcCBrFXg7lUj0/img_xl.jpg",
+      "https://k.kakaocdn.net/dn/cvvHUW/dJMcacMJ4Kc/PG2oUXwEeqcCBrFXg7lUj0/img_s.jpg",
+      "https://k.kakaocdn.net/dn/cvvHUW/dJMcacMJ4Kc/PG2oUXwEeqcCBrFXg7lUj0/img_m.jpg",
+      "https://k.kakaocdn.net/dn/cvvHUW/dJMcacMJ4Kc/PG2oUXwEeqcCBrFXg7lUj0/img_l.jpg",
+      "https://k.kakaocdn.net/dn/bjWMQ5/dJMcacls9Qk/0P5CoYnLph5nCt379TFRXk/img_xl.jpg",
+      "https://k.kakaocdn.net/dn/bjWMQ5/dJMcacls9Qk/0P5CoYnLph5nCt379TFRXk/img_s.jpg",
+      "https://k.kakaocdn.net/dn/bjWMQ5/dJMcacls9Qk/0P5CoYnLph5nCt379TFRXk/img_m.jpg",
+      "https://k.kakaocdn.net/dn/bjWMQ5/dJMcacls9Qk/0P5CoYnLph5nCt379TFRXk/img_l.jpg",
+      "https://k.kakaocdn.net/dn/bubT3m/dJMcacls9Qn/3gi9HVkya2mfnKsBOKqkt0/img_xl.jpg",
+      "https://k.kakaocdn.net/dn/bubT3m/dJMcacls9Qn/3gi9HVkya2mfnKsBOKqkt0/img_s.jpg",
+      "https://k.kakaocdn.net/dn/bubT3m/dJMcacls9Qn/3gi9HVkya2mfnKsBOKqkt0/img_m.jpg",
+      "https://k.kakaocdn.net/dn/bubT3m/dJMcacls9Qn/3gi9HVkya2mfnKsBOKqkt0/img_l.jpg"
      ],
-     "url": "https://pf.kakao.com/_xbSqDn/115718524",
-     "today": true
+     "url": "https://pf.kakao.com/_xbSqDn/115718524"
     },
     {
      "id": "115718517",
@@ -100,7 +107,6 @@
      "url": "https://pf.kakao.com/_xbSqDn/110700580"
     }
    ],
-   "got": "2026-12-31",
    "fetched": "2026-12-31T04:53+09:00"
   },
   {
@@ -116,13 +122,12 @@
      "images": [
       "https://ldb-phinf.pstatic.net/20261231_108/1798678299480HUSrW_JPEG/IMG_0429.jpg"
      ],
-     "url": "https://m.place.naver.com/restaurant/2004631119/feed",
-     "today": true
+     "url": "https://m.place.naver.com/restaurant/2004631119/feed"
     }
    ],
    "got": "2026-12-31",
    "fetched": "2026-12-31T09:54+09:00"
   }
  ],
- "updated": "2026-12-31T09:54+09:00"
+ "updated": "2027-01-01T05:12+09:00"
 }
