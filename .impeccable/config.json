@@ -8,6 +8,60 @@
         "value": "ibm plex mono",
         "createdAt": "2026-12-02T05:43:36.452Z",
         "reason": "DESIGN.md prose sanctions IBM Plex Mono for numerals (Typography + Don'ts sections) and the main index.html loads it; only the frontmatter typography list omits it"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "b737/index.html"
+        ],
+        "createdAt": "2026-12-31T08:55:40.904Z",
+        "reason": "agent: flagged .sn a.on is the bottom underline of the current nav tab, not a side bar on a rounded box"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "lunch/index.html"
+        ],
+        "createdAt": "2026-12-31T08:55:41.086Z",
+        "reason": "agent: flagged .sn a.on is the bottom underline of the current nav tab, not a side bar on a rounded box"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "cpt/index.html"
+        ],
+        "createdAt": "2026-12-31T08:55:41.230Z",
+        "reason": "agent: flagged .sn a.on is the bottom underline of the current nav tab, not a side bar on a rounded box"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "carry/index.html"
+        ],
+        "createdAt": "2026-12-31T08:55:41.376Z",
+        "reason": "agent: flagged .sn a.on is the bottom underline of the current nav tab, not a side bar on a rounded box"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "b737/index.html"
+        ],
+        "createdAt": "2026-12-31T08:55:41.560Z",
+        "reason": "agent: ruled sections have only top/bottom rules and align to the page column, no box edge to inset from"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "lunch/index.html"
+        ],
+        "createdAt": "2026-12-31T08:55:41.710Z",
+        "reason": "agent: lightbox img gets its src from script when a photo is opened"
       }
     ]
   }

@@ -265,7 +265,7 @@
 [data-pg=b737] .card.hl{outline:0}
 [data-pg=b737] .card .n.when{background:var(--hl);color:#111;font-weight:700;padding:1px 7px;border-radius:2px}
 [data-pg=b737] .legend{border:0;border-top:2px solid var(--t);border-radius:0;padding:16px 0}
-[data-pg=b737] .legend h3{font-size:18px;font-weight:800}
+[data-pg=b737] .legend h2{font-size:18px;font-weight:800}
 [data-pg=b737] .chip{border-left:0;border-radius:var(--r);font-size:15px}
 [data-pg=b737] .chip[aria-current=true]{background:var(--hl);color:#111;font-weight:700}
 @media (max-width:860px){[data-pg=b737] .chip{border:1px solid var(--bd2);border-radius:var(--r)}[data-pg=b737] .chip[aria-current=true]{border-color:var(--hl);background:var(--hl);color:#111}[data-pg=b737] .toc{border-bottom:1px solid var(--bd)}}
