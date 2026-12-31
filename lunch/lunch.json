@@ -109,19 +109,20 @@
    "link": "https://m.place.naver.com/restaurant/2004631119/feed",
    "posts": [
     {
-     "id": "23573145",
-     "title": "12월 30일 수요일 메뉴입니다🍱",
-     "text": "12월 30일 수요일 메뉴입니다🍱",
-     "date": "20261230",
+     "id": "23596120",
+     "title": "12월 31일 목요일 메뉴입니다🍱",
+     "text": "12월 31일 목요일 메뉴입니다🍱",
+     "date": "20261231",
      "images": [
-      "https://ldb-phinf.pstatic.net/20261230_252/1798590109515C9jow_JPEG/IMG_0423.jpg"
+      "https://ldb-phinf.pstatic.net/20261231_108/1798678299480HUSrW_JPEG/IMG_0429.jpg"
      ],
-     "url": "https://m.place.naver.com/restaurant/2004631119/feed"
+     "url": "https://m.place.naver.com/restaurant/2004631119/feed",
+     "today": true
     }
    ],
-   "got": "2026-12-30",
-   "fetched": "2026-12-30T09:54+09:00"
+   "got": "2026-12-31",
+   "fetched": "2026-12-31T09:54+09:00"
   }
  ],
- "updated": "2026-12-31T04:53+09:00"
+ "updated": "2026-12-31T09:54+09:00"
 }
