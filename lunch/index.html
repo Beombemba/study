@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-pg="lunch">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#E7EBF1">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="오늘 점심">
@@ -12,6 +12,9 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <title>오늘 점심 · BEOMBEMBA</title>
 <script>(function(){var t=null;try{t=JSON.parse(localStorage.getItem('v4_theme'))}catch(e){}if(t!=='day'&&t!=='night'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'night':'day'}document.documentElement.setAttribute('data-theme',t)})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&display=swap">
 <style>
 :root{--fn:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;--r:18px;--rs:12px;--pill:999px;--ease:cubic-bezier(.2,.8,.2,1)}
 :root,[data-theme=day]{color-scheme:light;--bg:#E7EBF1;--card:#FFFFFF;--raised:rgba(17,19,34,.045);--sp:#B45309;--spm:rgba(180,83,9,.10);--a:#C2410C;--am:rgba(194,65,12,.10);--b:#0F7C6E;--bm:rgba(15,124,110,.10);--t:#11131F;--t2:#5A5E76;--t3:#646880;--bd:rgba(17,19,34,.07);--bd2:rgba(17,19,34,.12);--ok:#13804F;--okm:rgba(19,128,79,.10);--warn:#A86400;--warnm:rgba(214,138,0,.13)}
@@ -79,8 +82,10 @@ details[open] summary::before{transform:rotate(90deg)}
 #lb .x{top:calc(10px + env(safe-area-inset-top));right:12px}
 @media (hover:none){#lb .p,#lb .nx{display:none}}
 </style>
+<link rel="stylesheet" href="../study.css">
 </head>
 <body>
+<nav class="sn" aria-label="학습 화면"><a class="sn-b" href="../">BEOMBEMBA</a><a href="../">문제은행</a><a href="../normal/">노말 연습</a><a href="../b737/">기종교육</a><a href="../carry/">필기 이전</a><a href="../lunch/" class="on" aria-current="true">점심</a></nav>
 <div class="page">
   <div class="top">
     <a class="back" href="../"><svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>문제은행</a>

@@ -1,15 +1,18 @@
 <!DOCTYPE html>
-<html lang="ko" data-rpt-nofab>
+<html lang="ko" data-pg="normal" data-rpt-nofab>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#E8EBFA">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="../icon.png">
 <link rel="apple-touch-icon" href="../icon.png">
 <title>B737 노말 연습</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>(function(){var t=null;try{t=JSON.parse(localStorage.getItem('v4_theme'))}catch(e){}if(t!=='day'&&t!=='night'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'night':'day'}document.documentElement.setAttribute('data-theme',t)})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&display=swap">
 <style>
 :root,[data-theme=day]{color-scheme:light;--sp:#2F3FB5;--spf:#2F3FB5;--spf2:#2433A0;--bg:#E8EBFA;--spm:rgba(47,63,181,.09);--spl:rgba(47,63,181,.28);--card:#FFF;--raised:rgba(17,19,34,.045);--t:#11131F;--t2:#4F536A;--t3:#62667E;--bd:rgba(17,19,34,.08);--bd2:rgba(17,19,34,.15);--ok:#13804F;--bad:#C92F25;--mask:#D9DCEC}
 [data-theme=night]{color-scheme:dark;--sp:#A3ADFF;--spf:#3C4CD2;--spf2:#4A5AE0;--bg:#0E1024;--spm:rgba(141,153,255,.14);--spl:rgba(141,153,255,.38);--card:#191C36;--raised:rgba(255,255,255,.06);--t:#ECEDF4;--t2:#B4B7CB;--t3:#9498B2;--bd:rgba(255,255,255,.08);--bd2:rgba(255,255,255,.16);--ok:#3FCB8A;--bad:#FF7D72;--mask:#343859}
@@ -18,7 +21,7 @@
 html,body{margin:0}
 html{scrollbar-color:var(--bd2) transparent;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--t);font:500 16px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
-::selection{background:var(--spf);color:#fff}
+::selection{background:var(--spf);color:var(--on,#fff)}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit;touch-action:manipulation}
 a{color:var(--sp)}
@@ -41,7 +44,7 @@ b,strong{font-weight:700}
 .nav h3{font-size:13px;font-weight:700;color:var(--t3);padding:14px 10px 6px}
 .nav button{display:flex;align-items:center;width:100%;min-height:40px;padding:8px 10px;border-radius:var(--rs);font-size:15px;font-weight:600;color:var(--t2);transition:background-color .15s}
 .nav button:hover{background:var(--raised);color:var(--t)}
-.nav button[aria-current=page]{background:var(--spf);color:#fff;font-weight:700}
+.nav button[aria-current=page]{background:var(--spf);color:var(--on,#fff);font-weight:700}
 .top{display:none}
 .col{padding:0 clamp(14px,2.6vw,36px)}
 main{max-width:1120px;margin:0 auto;padding:22px 0 140px}
@@ -55,11 +58,11 @@ main{max-width:1120px;margin:0 auto;padding:22px 0 140px}
 #jump{flex:0 1 270px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 16px;border-radius:var(--rs);background:var(--card);font-size:15px;font-weight:700;color:var(--t);transition:background-color .15s,transform .12s var(--ease)}
 .btn:active{transform:scale(.98)}
-.btn.pri{background:var(--spf);color:#fff}
+.btn.pri{background:var(--spf);color:var(--on,#fff)}
 .btn.pri:hover{background:var(--spf2)}
 .btn[disabled]{opacity:.45;cursor:default}
 .btn[aria-pressed=true],.btn[aria-expanded=true]{background:var(--spm);color:var(--sp)}
-.btn.pri[aria-pressed=true]{background:var(--spf2);color:#fff}
+.btn.pri[aria-pressed=true]{background:var(--spf2);color:var(--on,#fff)}
 .more{display:none;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:15px;font-weight:600}
 .more.on{display:flex}
 .ck1{display:inline-flex;align-items:center;gap:8px;min-height:40px;cursor:pointer;font-weight:600}
@@ -84,7 +87,7 @@ main{max-width:1120px;margin:0 auto;padding:22px 0 140px}
 .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .pills button,.pills a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:var(--pill);background:var(--card);font-size:14px;font-weight:700;color:var(--t2);text-decoration:none;white-space:nowrap}
 .pills button:hover,.pills a:hover{color:var(--sp)}
-.pills button[aria-pressed=true]{background:var(--spf);color:#fff}
+.pills button[aria-pressed=true]{background:var(--spf);color:var(--on,#fff)}
 .pills .lb{align-self:center;font-size:14px;font-weight:800;color:var(--t2);min-width:34px}
 q.co{quotes:none;font-weight:750;color:var(--t)}
 
@@ -131,7 +134,7 @@ q.co{quotes:none;font-weight:750;color:var(--t)}
 .sb{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:auto auto minmax(150px,1fr) auto auto;gap:8px 10px;align-items:center}
 .stepbar .btn{background:var(--raised)}
 .stepbar .btn.pri{background:var(--spf);min-width:150px}
-.stepbar .btn[aria-pressed=true]{background:var(--spf);color:#fff}
+.stepbar .btn[aria-pressed=true]{background:var(--spf);color:var(--on,#fff)}
 .prog{font-size:14px;font-weight:600;color:var(--t2)}
 .trk{height:5px;border-radius:9px;background:var(--raised);margin-top:5px;overflow:hidden}
 .trk i{display:block;height:100%;background:var(--spf);width:100%;transform-origin:left;transform:scaleX(0);transition:transform .25s var(--ease)}
@@ -145,7 +148,7 @@ q.co{quotes:none;font-weight:750;color:var(--t)}
 .plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .plot path{fill:none;stroke:var(--spl);stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
 .plot .gd{stroke:var(--bd2);stroke-width:1.5}
-.nd{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--spf);color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center;transition:transform .15s var(--ease)}
+.nd{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--spf);color:var(--on,#fff);font-size:14px;font-weight:800;display:grid;place-items:center;transition:transform .15s var(--ease)}
 .nd::after{content:"";position:absolute;inset:-7px}
 .nd span{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:700;color:var(--t2)}
 .nd:hover,.nd.on{transform:scale(1.14)}
@@ -278,7 +281,7 @@ dialog::backdrop{background:rgba(10,12,32,.5)}
 .dt{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
 .dt h2{font-size:19px;font-weight:800;line-height:1.35}
 .dlg pre{font:500 13px/1.6 "D2Coding",Consolas,monospace;font-variant-numeric:normal;background:var(--raised);border-radius:var(--rs);padding:14px;overflow-x:auto;white-space:pre;margin:12px 0 8px;word-break:normal}
-.dlg pre mark{background:var(--spf);color:#fff;border-radius:3px}
+.dlg pre mark{background:var(--spf);color:var(--on,#fff);border-radius:3px}
 .dlg pre .hdr{color:var(--sp)}
 .dlg pre .gap{color:var(--t3)}
 .dlg .btn{background:var(--raised)}
@@ -556,7 +559,7 @@ main[data-lv=scr] .lfd,main[data-lv=gl] .lfd,main[data-lv=fd] .gl,main[data-lv=f
 .gl{margin-top:14px}
 .gph{background:var(--card);border-radius:var(--r);padding:12px 14px 10px;margin:0 0 12px;scroll-margin-top:calc(var(--topH) + 16px)}
 .gph>header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.gph .gn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sp);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.gph .gn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sp);color:var(--on,#fff);font-size:13px;font-weight:800;display:grid;place-items:center}
 .gph h2{flex:1;font-size:16px;font-weight:800;line-height:1.3;margin:0}
 .gsc{flex:none;font:inherit;font-size:13px;font-weight:700;color:var(--sp);background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:2px;padding:4px 0}
 .gt{font-size:14.5px;line-height:1.45}
@@ -793,7 +796,7 @@ a.pdf small{font-size:12px;font-weight:600;color:var(--t3)}
 .gh [data-who=FO],main[data-me=FO] .gh [data-who=FO]{color:var(--fo)}
 /* 가리기 버튼 */
 .hme{min-height:40px;font-size:14px}
-.hme[aria-pressed=true]{background:var(--spf);color:#fff}
+.hme[aria-pressed=true]{background:var(--spf);color:var(--on,#fff)}
 @media (max-width:760px){[data-me=CAPT] .scr.sheet .c2,[data-me=FO] .scr.sheet .c4{background:none}.scr.sheet .ln.capt .bb{background:var(--caT)!important}.scr.sheet .ln.fo .bb{background:var(--foT)!important}}
 /* 역할 버튼도 같은 색 */
 .pills button[data-me=CAPT][aria-pressed=true],.pills button[data-pf=CAPT][aria-pressed=true]{background:#C3313B;color:#fff}
@@ -801,8 +804,10 @@ a.pdf small{font-size:12px;font-weight:600;color:var(--t3)}
 
 </style>
 <script src="../report.js"></script>
+<link rel="stylesheet" href="../study.css">
 </head>
 <body>
+<nav class="sn" aria-label="학습 화면"><a class="sn-b" href="../">BEOMBEMBA</a><a href="../">문제은행</a><a href="../normal/" class="on" aria-current="true">노말 연습</a><a href="../b737/">기종교육</a><a href="../carry/">필기 이전</a><a href="../lunch/">점심</a></nav>
 <header class="top"><a class="tback" id="topBack" href="../"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>문제은행</span></a><button class="tabBtn" id="tabBtn"><span id="tabNow"></span></button><button class="ib" data-search aria-label="찾기"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.6-3.6"/></svg></button><button class="ib rpt" data-report aria-label="문제 신고" title="문제 신고"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM12 8v4M12 14.5v.01"/></svg></button><button class="ib" data-theme-btn></button></header>
 <div class="app">
 <aside class="side"><a class="home" href="../"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>문제은행</a><div class="brand"><b>B737 노말</b><span><button class="ib rpt" data-report aria-label="문제 신고" title="문제 신고"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM12 8v4M12 14.5v.01"/></svg></button><button class="ib" data-theme-btn></button></span></div><button class="sfind" data-search><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.6-3.6"/></svg><span>찾기</span><kbd>/</kbd></button><nav class="nav" aria-label="메뉴"></nav></aside>

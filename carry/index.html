@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko" data-space="carry">
+<html lang="ko" data-pg="carry" data-space="carry">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#E7EBF1">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -14,6 +14,9 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <title>필기 이전</title>
 <script>(function(){var t=null;try{t=JSON.parse(localStorage.getItem('v4_theme'))}catch(e){}if(t!=='day'&&t!=='night'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'night':'day'}document.documentElement.setAttribute('data-theme',t)})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&display=swap">
 <style>
 :root{--fn:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;--r:18px;--rs:12px;--pill:999px;--ease:cubic-bezier(.2,.8,.2,1)}
 :root,[data-theme=day]{color-scheme:light;--bg:#E7EBF1;--card:#FFFFFF;--raised:rgba(17,19,34,.045);--sp:#33415E;--spf:#36486B;--spf2:#2B3A58;--spm:rgba(54,72,107,.10);--t:#11131F;--t2:#5A5E76;--t3:#646880;--bd:rgba(17,19,34,.07);--bd2:rgba(17,19,34,.12);--hover:rgba(17,19,34,.035);--ok:#13804F;--okm:rgba(19,128,79,.10);--bad:#D2372C;--badm:rgba(210,55,44,.09);--warn:#A86400;--warnm:rgba(214,138,0,.13)}
@@ -23,7 +26,7 @@ html{background:var(--bg)}
 body{font-family:var(--fn);background:var(--bg);color:var(--t);min-height:100dvh;word-break:keep-all;overflow-wrap:break-word;font-variant-numeric:tabular-nums;letter-spacing:-.01em;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
 button{font-family:var(--fn);cursor:pointer;border:none;background:none;color:inherit;font-variant-numeric:tabular-nums;letter-spacing:inherit}
 a{color:inherit;text-decoration:none}
-::selection{background:var(--spf);color:#fff}
+::selection{background:var(--spf);color:var(--on,#fff)}
 :focus-visible{outline:2.5px solid var(--sp);outline-offset:2px}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:8px;border:2px solid transparent;background-clip:padding-box}::-webkit-scrollbar-track{background:transparent}
 .ico{width:18px;height:18px;flex-shrink:0;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -47,7 +50,7 @@ a{color:inherit;text-decoration:none}
 
 .step{margin-top:22px}
 .step-hd{display:flex;align-items:center;gap:10px;padding:0 4px 10px}
-.step-hd .n{width:24px;height:24px;border-radius:50%;background:var(--spf);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.step-hd .n{width:24px;height:24px;border-radius:50%;background:var(--spf);color:var(--on,#fff);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
 .step-hd h2{font-size:19px;font-weight:800;letter-spacing:-.025em}
 .step-hd .meta{margin-left:auto;font-size:13px;font-weight:600;color:var(--t3)}
 .group{background:var(--card);border-radius:var(--r);overflow:hidden}
@@ -55,7 +58,7 @@ a{color:inherit;text-decoration:none}
 .pick{display:flex;align-items:center;gap:14px;padding:16px;cursor:pointer;transition:background-color .15s}
 .pick+.pick{box-shadow:inset 0 1px 0 var(--bd)}
 .pick .tag{flex:none;width:44px;height:44px;border-radius:13px;background:var(--raised);color:var(--t2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
-.pick.has .tag{background:var(--spf);color:#fff}
+.pick.has .tag{background:var(--spf);color:var(--on,#fff)}
 .pick>div{flex:1;min-width:0}
 .pick .name{font-size:16px;font-weight:700;color:var(--t);word-break:break-all;line-height:1.35}
 .pick:not(.has) .name{color:var(--t2);font-weight:600}
@@ -80,7 +83,7 @@ a{color:inherit;text-decoration:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:var(--rs);font-size:15px;font-weight:700;line-height:1.2;transition:background-color .15s,transform .12s var(--ease),box-shadow .15s;touch-action:manipulation}
 .btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.38;pointer-events:none}
-.bp{background:var(--spf);color:#fff}
+.bp{background:var(--spf);color:var(--on,#fff)}
 .bgh{background:var(--card);color:var(--t);box-shadow:inset 0 0 0 1px var(--bd2)}
 button.primary{width:100%;padding:17px 18px;font-size:16.5px;border-radius:16px}
 @media (hover:hover){.bp:hover{background:var(--spf2)}.bgh:hover{box-shadow:inset 0 0 0 1px var(--sp)}}
@@ -106,8 +109,10 @@ iframe{display:block;width:100%;height:70vh;border:0;border-radius:var(--r);back
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 <script src="../report.js"></script>
+<link rel="stylesheet" href="../study.css">
 </head>
 <body>
+<nav class="sn" aria-label="학습 화면"><a class="sn-b" href="../">BEOMBEMBA</a><a href="../">문제은행</a><a href="../normal/">노말 연습</a><a href="../b737/">기종교육</a><a href="../carry/" class="on" aria-current="true">필기 이전</a><a href="../lunch/">점심</a></nav>
 <div class="page">
   <div class="top">
     <a class="back" href="../"><svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>문제은행</a>

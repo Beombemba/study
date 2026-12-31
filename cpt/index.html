@@ -1,10 +1,16 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-pg="cpt">
 <head>
 <meta charset="utf-8">
 <title>CPT 레슨 자료</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>(function(){var t=null;try{t=JSON.parse(localStorage.getItem('v4_theme'))}catch(e){}if(t!=='day'&&t!=='night'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'night':'day'}document.documentElement.setAttribute('data-theme',t)})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&display=swap">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#E8EBFA,#0E1024);--card:light-dark(#fff,#191C36);--ink:light-dark(#11131F,#ECEDF4);--sub:light-dark(#4F536A,#B4B7CB);--line:light-dark(#d3d7ea,#30345a);--bar:var(--bg);--sp:light-dark(#2F3FB5,#A3ADFF);
@@ -106,9 +112,10 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
 .jump{padding-top:14px}
 @media(max-width:480px){.ltab a{font-size:15px;padding:0 3px}}
 </style>
-<script>(function(){var t=null;try{t=JSON.parse(localStorage.getItem('v4_theme'))}catch(e){}if(t)document.documentElement.dataset.theme=t==='night'?'dark':'light'})()</script>
+<link rel="stylesheet" href="../study.css">
 </head>
 <body>
+<nav class="sn" aria-label="학습 화면"><a class="sn-b" href="../">BEOMBEMBA</a><a href="../">문제은행</a><a href="../normal/" class="on" aria-current="true">노말 연습</a><a href="../b737/">기종교육</a><a href="../carry/">필기 이전</a><a href="../lunch/">점심</a><button class="sn-t" type="button" id="snT"></button></nav><script>(function(){var b=document.getElementById('snT'),d=document.documentElement;function p(){var y=d.getAttribute('data-theme')==='day';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(y?'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>')+'</svg>';b.setAttribute('aria-label',y?'밤 모드로 전환':'낮 모드로 전환')}b.onclick=function(){var n=d.getAttribute('data-theme')==='day'?'night':'day';d.setAttribute('data-theme',n);try{localStorage.setItem('v4_theme',JSON.stringify(n))}catch(e){}p()};p()})()</script>
 <header class="bar"><div class="hb"><a href="../normal/#home">‹ 목차</a><b id="now"></b></div></header>
 <main id="main"><div class="top"><h1>CPT 레슨 자료</h1><p>불러오는 중</p></div></main>
 <dialog id="dlg" aria-labelledby="dk">

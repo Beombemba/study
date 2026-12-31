@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-pg="home">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#E8EBFA">
+<meta name="theme-color" content="#FFFFFF">
 <title>BEOMBEMBA</title>
 <meta name="apple-mobile-web-app-title" content="BEOMBEMBA">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,6 +14,9 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>(function(){var d=document.documentElement,t=null,s=null;try{t=JSON.parse(localStorage.getItem('v4_theme'));s=JSON.parse(localStorage.getItem('v4_space'))}catch(e){}if(t!=='day'&&t!=='night'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'night':'day'}d.setAttribute('data-theme',t);d.setAttribute('data-space',s||'737')})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&display=swap">
 <style>
 /* ── ATP CBT · Spaces: every subject owns a colour; switching subject re-tints the shell ── */
 :root{--fn:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;--mono:var(--fn);--r:18px;--rs:12px;--pill:999px;--ease:cubic-bezier(.2,.8,.2,1)}
@@ -40,7 +43,7 @@ html{background:var(--bg);transition:background-color .45s var(--ease)}
 body{font-family:var(--fn);background:var(--bg);color:var(--t);min-height:100dvh;overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word;font-variant-numeric:tabular-nums;font-feature-settings:"tnum","ss06";letter-spacing:-.01em;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;transition:background-color .45s var(--ease),color .2s}
 button{font-family:var(--fn);cursor:pointer;border:none;background:none;color:inherit;font-variant-numeric:tabular-nums;letter-spacing:inherit}input,textarea,select{font-family:var(--fn);color:inherit}
 a{color:inherit;text-decoration:none}
-::selection{background:var(--spf);color:#fff}
+::selection{background:var(--spf);color:var(--on,#fff)}
 input,textarea{caret-color:var(--sp)}
 :focus-visible{outline:2.5px solid var(--sp);outline-offset:2px}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:8px;border:2px solid transparent;background-clip:padding-box}::-webkit-scrollbar-track{background:transparent}
@@ -60,7 +63,7 @@ input,textarea{caret-color:var(--sp)}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 18px;border-radius:var(--rs);border:0;font-size:15px;font-weight:700;line-height:1.2;transition:background-color .15s,color .15s,transform .12s var(--ease),box-shadow .15s;touch-action:manipulation}
 .btn:active{transform:scale(.97)}
-.bp,.bg{background:var(--spf);color:#fff}
+.bp,.bg{background:var(--spf);color:var(--on,#fff)}
 .bgh{background:var(--card);color:var(--t);box-shadow:inset 0 0 0 1px var(--bd2)}
 .btn-warn{background:var(--card);color:var(--warn);box-shadow:inset 0 0 0 1px var(--bd2)}
 .btn:disabled{opacity:.38;pointer-events:none}
@@ -160,7 +163,7 @@ input,textarea{caret-color:var(--sp)}
 .opt-n{min-width:28px;height:28px;margin-top:-1px;border-radius:var(--pill);background:var(--raised);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--t2);flex-shrink:0;transition:background-color .15s,color .15s}
 .opt-t{flex:1}
 @media (hover:hover){.opt:not([aria-disabled]):hover{box-shadow:inset 0 0 0 1.5px var(--sp)}}
-.opt.is-sel{box-shadow:inset 0 0 0 2px var(--sp);background:var(--spm);font-weight:600}.opt.is-sel .opt-n{background:var(--spf);color:#fff}
+.opt.is-sel{box-shadow:inset 0 0 0 2px var(--sp);background:var(--spm);font-weight:600}.opt.is-sel .opt-n{background:var(--spf);color:var(--on,#fff)}
 .opt.is-ok{box-shadow:inset 0 0 0 2px var(--ok);background:var(--okm);font-weight:600}.opt.is-ok .opt-n{background:var(--ok);color:#fff}
 .opt.is-bad{box-shadow:inset 0 0 0 2px var(--bad);background:var(--badm)}.opt.is-bad .opt-n{background:var(--bad);color:#fff}
 [data-theme=night] .opt.is-ok .opt-n,[data-theme=night] .opt.is-bad .opt-n{color:#111}
@@ -191,7 +194,7 @@ input,textarea{caret-color:var(--sp)}
 @media (hover:hover){.li:hover{background:var(--hover)}}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{padding:8px 14px;border-radius:var(--pill);background:var(--card);font-size:13.5px;font-weight:600;color:var(--t2)}
-.seg button[aria-pressed=true]{background:var(--spf);color:#fff}
+.seg button[aria-pressed=true]{background:var(--spf);color:var(--on,#fff)}
 .tbl{width:100%;border-collapse:collapse;font-size:14px}
 .tbl th{font-size:12.5px;font-weight:600;color:var(--t3);text-align:left;padding:8px 6px;border-bottom:1px solid var(--bd2)}
 .tbl td{padding:10px 6px;border-bottom:1px solid var(--bd)}.tbl td:last-child,.tbl th:last-child{text-align:right}
@@ -200,7 +203,7 @@ input,textarea{caret-color:var(--sp)}
 .card-obj{position:relative;width:100%;transform-style:preserve-3d;transition:transform .5s var(--ease);cursor:pointer;min-height:300px}
 .card-obj.flipped{transform:rotateY(180deg)}
 .card-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:26px 24px;display:flex;flex-direction:column;justify-content:center;background:var(--card)}
-.card-back{background:var(--spf);color:#fff;transform:rotateY(180deg)}
+.card-back{background:var(--spf);color:var(--on,#fff);transform:rotateY(180deg)}
 .card-back .meta,.card-back .face-l{color:rgba(255,255,255,.78)}
 .face-l{font-size:13px;font-weight:700;color:var(--sp);padding-bottom:12px;margin-bottom:12px}
 /* auth cover */
@@ -229,7 +232,7 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-
 .spaces::-webkit-scrollbar{display:none}
 .spc{flex:none;display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:var(--pill);font-size:14.5px;font-weight:700;color:var(--t2);background:var(--card);transition:background-color .2s,color .2s,transform .12s var(--ease)}
 .spc:active{transform:scale(.95)}
-.spc.on{background:var(--spf);color:#fff}
+.spc.on{background:var(--spf);color:var(--on,#fff)}
 .spc i{display:block;width:8px;height:8px;border-radius:50%;background:var(--dot)}
 .spc.on i{background:#fff}
 .spc.ext{color:var(--t2)}
@@ -249,7 +252,7 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-
 .qk{flex:none;display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:var(--pill);background:var(--card);font-size:14.5px;font-weight:600;color:var(--t);transition:transform .12s var(--ease),background-color .15s}.qk:active{transform:scale(.96)}.qk b{font-weight:800;color:var(--sp)}
 @media (hover:hover){.qk:hover{background:color-mix(in srgb,var(--card) 90%,var(--sp))}}
 .chaps.grp{background:var(--card)}
-.hero{display:block;width:100%;padding:20px 20px 18px;border-radius:22px;background:var(--spf);color:#fff;text-align:left;transition:background-color .2s,transform .14s var(--ease)}
+.hero{display:block;width:100%;padding:20px 20px 18px;border-radius:22px;background:var(--spf);color:var(--on,#fff);text-align:left;transition:background-color .2s,transform .14s var(--ease)}
 .hero:active{transform:scale(.985)}
 @media (hover:hover){.hero:hover{background:var(--spf2)}}
 .hero-t{display:flex;flex-direction:column;gap:4px;min-width:0}
@@ -277,6 +280,7 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-
 @media (min-width:1100px){.manual.solo>.page{padding:0 32px 56px}.spread{grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr)}.side{position:sticky;top:76px}.greet h1{font-size:38px}}
 </style>
 <script src="report.js"></script>
+<link rel="stylesheet" href="study.css">
 </head>
 <body>
 <div id="app"></div>
@@ -354,7 +358,7 @@ async function mutateMembers(fn){
   return list;
 }
 async function saveMembers(m){LC.set('members',m);await db.collection('app').doc('members').set({list:m,updatedAt:Date.now()})}
-function syncFail(e){const m=(e&&e.message||String(e));alert('❌ 서버 저장 실패 — 아무것도 바뀌지 않았습니다.\n'+(/응답 없음|exhausted|quota/i.test(m)?'서버가 응답하지 않습니다. 오늘 무료 사용량을 넘었을 수 있어요(매일 오후 5시쯤 초기화). 그 뒤에 다시 시도하세요.':'인터넷 연결을 확인하고 다시 시도하세요.')+'\n('+m+')')}
+function syncFail(e){const m=(e&&e.message||String(e));alert('서버 저장 실패 — 아무것도 바뀌지 않았습니다.\n'+(/응답 없음|exhausted|quota/i.test(m)?'서버가 응답하지 않습니다. 오늘 무료 사용량을 넘었을 수 있어요(매일 오후 5시쯤 초기화). 그 뒤에 다시 시도하세요.':'인터넷 연결을 확인하고 다시 시도하세요.')+'\n('+m+')')}
 function membersLocal(){return LC.get('members')||[]}
 // ═══ 문제집 권한 ═══
 // access 배열이 있으면 그 문제집만, 없으면(기존 멤버) RESTRICTED를 뺀 전부
@@ -548,6 +552,10 @@ food:'<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
   moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
   check:'<path d="M20 6 9 17l-5-5"/>',x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  vol:'<path d="M11 5 6 9H2v6h4l5 4Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
+  say:'<path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/>',
+  mix:'<path d="M2 18h2c4 0 6-12 10-12h8"/><path d="m18 2 4 4-4 4"/><path d="M2 6h2c1.5 0 2.7 1.2 3.7 3"/><path d="M11.5 15c1 1.8 2 3 3.5 3h7"/><path d="m18 14 4 4-4 4"/>',
+  table:'<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M10 4v16"/>',
   search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
   wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>'
 };
@@ -617,12 +625,12 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 // ═══ AUTH (아이디 + 비번 직접 입력) ═══
 // 이 사이트에 있는 다른 학습 페이지 (로그인 없이 열림)
 const HUB=[['normal/','plane','B737 노말 연습','CPT · FFS 대본, 콜아웃, Limitations, 음성 연습'],['b737/','book','B737 기종교육','교안 과목별 정리'],['carry/','folder','필기 이전','개정판 매뉴얼에 기존 필기 옮기기'],['lunch/','food','오늘 점심','밥플러스 · 쿡킹포유 메뉴 사진']];
-function launchHTML(){
-  let lim='';
-  if(canAccess('__lim')){const sk=limSkip(),all=LIM.map(c=>({...c,_k:limKey(c)})).filter(c=>!sk[c._k]),st=limStats(all),due=st.due+Math.min(st.nw,20);
-    lim=`<button id="lt-lim" class="lt">${I('book','ico-s')}<span><b>Limitations 암기</b><small>${due?'오늘 복습 '+due+'장':'POM 4장 구술'}</small></span></button>`}
-  const tile=([h,ic,t])=>`<a class="lt" href="${h}">${I(ic,'ico-s')}<span><b>${t.replace('B737 ','')}</b><small>${{'normal/':'대본 · 콜 · 기준','b737/':'교안 정리','carry/':'매뉴얼 개정','lunch/':'밥플러스 · 쿡킹포유'}[h]}</small></span></a>`;
-  return`<nav class="launch" aria-label="바로가기">${lim}${HUB.map(tile).join('')}</nav>`;
+const NAV=[['./','문제은행'],...HUB.map(h=>[h[0],{'normal/':'노말 연습','b737/':'기종교육','carry/':'필기 이전','lunch/':'점심'}[h[0]]])];
+function navHTML(){return`<nav class="sn" aria-label="학습 화면">${NAV.map(([h,t],i)=>`<a href="${h}"${i?'':' class="on" aria-current="true"'}>${t}</a>`).join('')}</nav>`}
+function limTile(){
+  if(!canAccess('__lim'))return'';
+  const sk=limSkip(),all=LIM.map(c=>({...c,_k:limKey(c)})).filter(c=>!sk[c._k]),st=limStats(all),due=st.due+Math.min(st.nw,20);
+  return`<button id="lt-lim" class="qk"><span>Limitations</span>${due?`<small class="num">오늘 ${due}장</small>`:I('cr','ico-s')}</button>`;
 }
 const hubLinks=()=>HUB.map(([h,ic,t,d])=>`<a class="tool" href="${h}" style="text-decoration:none">${I(ic,'ico-s')}<span class="tool-t">${t}<span class="meta" style="font-weight:500">${d}</span></span>${I('cr','ico-s')}</a>`).join('');
 function authHTML(){
@@ -642,7 +650,7 @@ function authHTML(){
       <div id="login-err" class="err"></div>
       <button id="login-btn" class="btn bp" style="width:100%;padding:14px;font-size:15px;margin-top:8px">로그인</button></div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px">
-      <button id="btn-admin" class="btn" style="padding:6px 0;font-size:12.5px;color:var(--t3);font-weight:600">${I('wrench','ico-s')} 관리자</button>${themeBtn()}</div>
+      <button id="btn-admin" class="btn" style="padding:6px 0;font-size:13px;color:var(--t3);font-weight:600">${I('wrench','ico-s')} 관리자</button>${themeBtn()}</div>
     <div id="admin-modal" style="display:none;border-top:1px solid var(--bd2);padding-top:16px;margin-top:12px">
       <label class="meta" for="admin-pw" style="font-weight:600">관리자 비밀번호</label>
       <input id="admin-pw" class="inp" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" style="margin-top:8px">
@@ -684,37 +692,37 @@ function adminHTML(){
   const members=membersLocal(),quizzes=quizListLocal();
   const mHTML=members.length?members.map((m,i)=>{
     const mid=m.id||m.name||'?';
-    return`<div class="fu" style="animation-delay:${i*.03}s;display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card);border:1px solid var(--bd);border-radius:12px">
+    return`<div class="fu" style="animation-delay:${i*.03}s;display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card);border:1px solid var(--bd);border-radius:var(--rs)">
       <div style="width:36px;height:36px;border-radius:50%;background:var(--prim);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--pri)">${mid[0].toUpperCase()}</div>
-      <div style="flex:1"><div style="font-weight:600;font-size:14px">${mid}</div><div style="color:var(--t3);font-size:11px">PW: ${m.pw||'미설정'}</div></div>
-      <button class="perm-m" data-idx="${i}" style="padding:6px 10px;border-radius:7px;background:var(--prim);color:var(--pri);font-size:11px;font-weight:600">권한 (${[...quizzes.map(q=>q.id),'__lim'].filter(id=>canAccess(id,mid)).length}/${quizzes.length+1})</button>
-      <button class="del-m" data-idx="${i}" style="padding:6px 10px;border-radius:7px;background:var(--badm);color:var(--bad);font-size:11px;font-weight:600">삭제</button></div>
-    <div id="perm-${i}" style="display:none;margin:-4px 0 4px;padding:12px 14px;background:var(--raised);border:1px solid var(--bd);border-radius:12px">
-      <div style="font-size:12px;color:var(--t2);margin-bottom:8px">${mid}님이 쓸 수 있는 것</div>
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--bd)"><input type="checkbox" class="perm-cb-${i}" value="__lim" ${canAccess('__lim',mid)?'checked':''} style="width:16px;height:16px;accent-color:var(--pri)"> 📕 POM 4장 Limitations 암기</label>
-      <div style="font-size:11px;color:var(--t3);margin-bottom:6px">문제집</div>
+      <div style="flex:1"><div style="font-weight:600;font-size:14px">${mid}</div><div style="color:var(--t3);font-size:13px">PW: ${m.pw||'미설정'}</div></div>
+      <button class="perm-m" data-idx="${i}" style="padding:6px 10px;border-radius:7px;background:var(--prim);color:var(--pri);font-size:13px;font-weight:600">권한 (${[...quizzes.map(q=>q.id),'__lim'].filter(id=>canAccess(id,mid)).length}/${quizzes.length+1})</button>
+      <button class="del-m" data-idx="${i}" style="padding:6px 10px;border-radius:7px;background:var(--badm);color:var(--bad);font-size:13px;font-weight:600">삭제</button></div>
+    <div id="perm-${i}" style="display:none;margin:-4px 0 4px;padding:12px 14px;background:var(--raised);border:1px solid var(--bd);border-radius:var(--rs)">
+      <div style="font-size:13px;color:var(--t2);margin-bottom:8px">${mid}님이 쓸 수 있는 것</div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--bd)"><input type="checkbox" class="perm-cb-${i}" value="__lim" ${canAccess('__lim',mid)?'checked':''} style="width:16px;height:16px;accent-color:var(--pri)"> POM 4장 Limitations 암기</label>
+      <div style="font-size:13px;color:var(--t3);margin-bottom:6px">문제집</div>
       <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px">${quizzes.map(q=>`<label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" class="perm-cb-${i}" value="${q.id}" ${canAccess(q.id,mid)?'checked':''} style="width:16px;height:16px;accent-color:var(--pri)"> ${q.title}</label>`).join('')}</div>
-      <div style="display:flex;gap:6px"><button class="perm-all btn bgh" data-idx="${i}" data-v="1" style="flex:1;padding:7px;font-size:11px">전체 선택</button><button class="perm-all btn bgh" data-idx="${i}" data-v="0" style="flex:1;padding:7px;font-size:11px">전체 해제</button><button class="perm-save btn bp" data-idx="${i}" style="flex:1.4;padding:7px;font-size:11px">권한 저장</button></div>
+      <div style="display:flex;gap:6px"><button class="perm-all btn bgh" data-idx="${i}" data-v="1" style="flex:1;padding:7px;font-size:13px">전체 선택</button><button class="perm-all btn bgh" data-idx="${i}" data-v="0" style="flex:1;padding:7px;font-size:13px">전체 해제</button><button class="perm-save btn bp" data-idx="${i}" style="flex:1.4;padding:7px;font-size:13px">권한 저장</button></div>
     </div>`}
   ).join(''):'<div style="text-align:center;padding:30px;color:var(--t3)">멤버 없음</div>';
   const qHTML=quizzes.length?quizzes.map((q,i)=>
-    `<div class="fu" style="animation-delay:${i*.03}s;display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--raised);border:1px solid var(--bd);border-radius:10px;margin-bottom:6px">
-      <div style="flex:1;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${q.title} <span style="color:var(--t3);font-size:11px">(${q.count}문제)</span></div>
-      <button class="ren-quiz" data-id="${q.id}" data-title="${q.title.replace(/"/g,'&quot;')}" style="padding:5px 10px;border-radius:7px;background:var(--prim);color:var(--pri);font-size:11px;font-weight:600">이름변경</button>
-      <button class="del-quiz" data-id="${q.id}" style="padding:5px 10px;border-radius:7px;background:var(--badm);color:var(--bad);font-size:11px;font-weight:600">삭제</button></div>`
-  ).join(''):'<div style="text-align:center;padding:20px;color:var(--t3);font-size:12px">문제집 없음</div>';
+    `<div class="fu" style="animation-delay:${i*.03}s;display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--raised);border:1px solid var(--bd);border-radius:var(--rs);margin-bottom:6px">
+      <div style="flex:1;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${q.title} <span style="color:var(--t3);font-size:13px">(${q.count}문제)</span></div>
+      <button class="ren-quiz" data-id="${q.id}" data-title="${q.title.replace(/"/g,'&quot;')}" style="padding:5px 10px;border-radius:7px;background:var(--prim);color:var(--pri);font-size:13px;font-weight:600">이름변경</button>
+      <button class="del-quiz" data-id="${q.id}" style="padding:5px 10px;border-radius:7px;background:var(--badm);color:var(--bad);font-size:13px;font-weight:600">삭제</button></div>`
+  ).join(''):'<div style="text-align:center;padding:20px;color:var(--t3);font-size:13px">문제집 없음</div>';
 
   return`<div style="min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px"><div style="width:100%;max-width:500px">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
       <h2 style="font-size:20px;font-weight:700">관리자</h2>
-      <button id="adm-back" class="btn bgh" style="padding:8px 14px;font-size:12px">← 돌아가기</button></div>
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:10px 12px;border-radius:12px;font-size:12px;font-weight:600;${MEMBERS_SYNC.ok?'background:var(--okm);color:var(--ok)':'background:var(--badm);color:var(--bad)'}">
-      <span style="flex:1">${MEMBERS_SYNC.ok?'서버와 동기화됨 · '+new Date(MEMBERS_SYNC.at).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):'서버 연결 실패 — 아래는 이 기기에 저장된 예전 목록일 수 있어요. 수정하지 말고 새로고침하세요.<div style="margin-top:6px;font-weight:500;font-size:11px;opacity:.85;word-break:break-all">오류 내용: '+(MEMBERS_SYNC.err||'알 수 없음').replace(/</g,'&lt;')+'</div>'}</span>
-      <button id="adm-refresh" class="btn bgh" style="padding:6px 10px;font-size:11px">새로고침</button></div>
-    ${(LC.get('members_unsynced')||[]).length?`<div style="margin-bottom:14px;padding:12px;border-radius:12px;background:var(--warnm);border:1px solid var(--warn);font-size:12px">
+      <button id="adm-back" class="btn bgh" style="padding:8px 14px;font-size:13px">← 돌아가기</button></div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:10px 12px;border-radius:var(--rs);font-size:13px;font-weight:600;${MEMBERS_SYNC.ok?'background:var(--okm);color:var(--ok)':'background:var(--badm);color:var(--bad)'}">
+      <span style="flex:1">${MEMBERS_SYNC.ok?'서버와 동기화됨 · '+new Date(MEMBERS_SYNC.at).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):'서버 연결 실패 — 아래는 이 기기에 저장된 예전 목록일 수 있어요. 수정하지 말고 새로고침하세요.<div style="margin-top:6px;font-weight:500;font-size:13px;opacity:.85;word-break:break-all">오류 내용: '+(MEMBERS_SYNC.err||'알 수 없음').replace(/</g,'&lt;')+'</div>'}</span>
+      <button id="adm-refresh" class="btn bgh" style="padding:6px 10px;font-size:13px">새로고침</button></div>
+    ${(LC.get('members_unsynced')||[]).length?`<div style="margin-bottom:14px;padding:12px;border-radius:var(--rs);background:var(--warnm);border:1px solid var(--warn);font-size:13px">
       <div style="font-weight:700;color:var(--warn);margin-bottom:6px">이 기기에만 있고 서버에는 없는 멤버 ${(LC.get('members_unsynced')||[]).length}명</div>
       <div style="color:var(--t2);margin-bottom:8px">${(LC.get('members_unsynced')||[]).map(m=>midOf(m)).join(', ')}</div>
-      <div style="display:flex;gap:6px"><button id="uns-merge" class="btn bp" style="flex:1;padding:8px;font-size:12px">서버에 합치기</button><button id="uns-drop" class="btn bgh" style="flex:1;padding:8px;font-size:12px">버리기</button></div></div>`:''}
+      <div style="display:flex;gap:6px"><button id="uns-merge" class="btn bp" style="flex:1;padding:8px;font-size:13px">서버에 합치기</button><button id="uns-drop" class="btn bgh" style="flex:1;padding:8px;font-size:13px">버리기</button></div></div>`:''}
     <div style="margin-bottom:20px">
       <div style="font-weight:600;font-size:14px;margin-bottom:10px">멤버 관리 (${members.length}명)</div>
       <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">${mHTML}</div>
@@ -728,7 +736,7 @@ function adminHTML(){
     <div style="background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:12px">
       <div style="font-weight:600;font-size:14px;margin-bottom:8px">문제집 관리</div>
       <div style="margin-bottom:10px">
-        <select id="quiz-select" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid var(--bd);background:var(--raised);color:var(--t);font-size:13px;outline:none;margin-bottom:8px">
+        <select id="quiz-select" style="width:100%;padding:10px 14px;border-radius:var(--rs);border:1.5px solid var(--bd);background:var(--raised);color:var(--t);font-size:13px;outline:none;margin-bottom:8px">
           <option value="__new">새 문제집 추가</option>
           ${quizzes.map(q=>'<option value="'+q.id+'">'+q.title+' ('+q.count+'문제)</option>').join('')}
         </select>
@@ -736,9 +744,9 @@ function adminHTML(){
       <div style="margin-bottom:8px">
         <label id="adm-file-label" class="btn bgh" style="width:100%;padding:10px;font-size:13px;cursor:pointer;justify-content:center;display:flex">파일에서 불러오기</label>
         <input id="adm-file" type="file" accept=".json" style="display:none">
-        <div id="adm-file-name" style="color:var(--t3);font-size:11px;text-align:center;margin-top:4px;display:none"></div>
+        <div id="adm-file-name" style="color:var(--t3);font-size:13px;text-align:center;margin-top:4px;display:none"></div>
       </div>
-      <textarea id="adm-json" placeholder="JSON 붙여넣기...&#10;&#10;새 문제집: 그대로 붙여넣기&#10;기존 문제집: 선택 후 붙여넣으면 교체" style="width:100%;min-height:120px;padding:12px;border-radius:10px;border:1.5px solid var(--bd);background:var(--raised);color:var(--t);font-size:12px;resize:vertical;outline:none;margin-bottom:8px"></textarea>
+      <textarea id="adm-json" placeholder="JSON 붙여넣기...&#10;&#10;새 문제집: 그대로 붙여넣기&#10;기존 문제집: 선택 후 붙여넣으면 교체" style="width:100%;min-height:120px;padding:12px;border-radius:var(--rs);border:1.5px solid var(--bd);background:var(--raised);color:var(--t);font-size:13px;resize:vertical;outline:none;margin-bottom:8px"></textarea>
       <div id="adm-jerr" class="err"></div>
       <button id="adm-save-quiz" class="btn bp" style="width:100%;padding:10px;font-size:13px">저장</button></div>
     ${udSectionHTML(members)}
@@ -754,12 +762,12 @@ function udText(html){const d=document.createElement('div');d.innerHTML=html||''
 function udSectionHTML(members){
   return`<div style="background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:12px">
     <div style="font-weight:600;font-size:14px;margin-bottom:4px">별표·틀린 문제 지우기</div>
-    <div style="color:var(--t3);font-size:11px;margin-bottom:10px">멤버를 고르고 불러온 뒤, 지울 기록을 골라 삭제하세요. 그 멤버가 새로고침하거나 앱을 다시 열면 반영됩니다.</div>
-    <div style="display:flex;gap:6px;margin-bottom:10px"><select id="ud-user" style="flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1.5px solid var(--bd);background:var(--raised);color:var(--t);font-size:13px;outline:none">${members.map(m=>{const id=midOf(m);return`<option value="${udEsc(id)}" ${id===ADM_UD.uid?'selected':''}>${udEsc(id)}</option>`}).join('')}</select><button id="ud-load" class="btn bgh" style="padding:8px 12px;font-size:12px">불러오기</button></div>
+    <div style="color:var(--t3);font-size:13px;margin-bottom:10px">멤버를 고르고 불러온 뒤, 지울 기록을 골라 삭제하세요. 그 멤버가 새로고침하거나 앱을 다시 열면 반영됩니다.</div>
+    <div style="display:flex;gap:6px;margin-bottom:10px"><select id="ud-user" style="flex:1;min-width:0;padding:9px 12px;border-radius:var(--rs);border:1.5px solid var(--bd);background:var(--raised);color:var(--t);font-size:13px;outline:none">${members.map(m=>{const id=midOf(m);return`<option value="${udEsc(id)}" ${id===ADM_UD.uid?'selected':''}>${udEsc(id)}</option>`}).join('')}</select><button id="ud-load" class="btn bgh" style="padding:8px 12px;font-size:13px">불러오기</button></div>
     <div id="ud-body"></div></div>`;
 }
 async function udLoad(uid){
-  const b=$('#ud-body');if(b)b.innerHTML='<div style="color:var(--t3);font-size:12px;padding:10px">불러오는 중...</div>';
+  const b=$('#ud-body');if(b)b.innerHTML='<div style="color:var(--t3);font-size:13px;padding:10px">불러오는 중...</div>';
   try{const s=await db.collection('users').doc(uid).get();const d=s.exists?s.data():{};
     ADM_UD.uid=uid;ADM_UD.data={stars:d.stars||{},wrongs:d.wrongs||{},qstat:d.qstat||{}};await udRender()}
   catch(e){if(b)b.innerHTML='<div class="err" style="display:block">불러오기 실패: '+udEsc(e.message)+'</div>'}
@@ -781,12 +789,12 @@ async function udRows(f){
 async function udRender(){
   const b=$('#ud-body');if(!b||!ADM_UD.data)return;
   const f=ADM_UD.tab,rows=await udRows(f),fname=UD_TABS.find(x=>x[0]===f)[1];
-  b.innerHTML=`<div style="font-size:12px;color:var(--t2);margin-bottom:6px"><b>${udEsc(ADM_UD.uid)}</b>님의 기록</div>
-    <div style="display:flex;gap:6px;margin-bottom:8px">${UD_TABS.map(([t,n])=>`<button class="btn ${t===f?'bp':'bgh'} ud-tab" data-t="${t}" style="flex:1;padding:7px 4px;font-size:11px">${n} (${udKeys(t).length})</button>`).join('')}</div>
-    ${rows.length?`<label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t2);padding:4px 2px;cursor:pointer"><input type="checkbox" id="ud-all"> 전체 선택</label>
-    <div style="max-height:340px;overflow:auto;border:1px solid var(--bd);border-radius:10px">${rows.map(r=>`<label style="display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-bottom:1px solid var(--bd);font-size:12px;cursor:pointer"><input type="checkbox" class="ud-cb" value="${udEsc(r.k)}" style="margin-top:2px"><div style="flex:1;min-width:0"><div style="color:var(--t3);font-size:10px">${udEsc(r.title)} · ${r.no}번${r.extra}</div><div>${udEsc(r.text.length>90?r.text.slice(0,90)+'…':r.text)}</div></div></label>`).join('')}</div>
-    <div style="display:flex;gap:6px;margin-top:8px"><button id="ud-del" class="btn bp" style="flex:1;padding:9px;font-size:12px">선택 삭제</button><button id="ud-clear" class="btn bgh" style="flex:1;padding:9px;font-size:12px;color:var(--bad)">${fname} 전체 삭제</button></div>`
-    :`<div style="text-align:center;color:var(--t3);font-size:12px;padding:16px">${fname} 기록 없음</div>`}`;
+  b.innerHTML=`<div style="font-size:13px;color:var(--t2);margin-bottom:6px"><b>${udEsc(ADM_UD.uid)}</b>님의 기록</div>
+    <div style="display:flex;gap:6px;margin-bottom:8px">${UD_TABS.map(([t,n])=>`<button class="btn ${t===f?'bp':'bgh'} ud-tab" data-t="${t}" style="flex:1;padding:7px 4px;font-size:13px">${n} (${udKeys(t).length})</button>`).join('')}</div>
+    ${rows.length?`<label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);padding:4px 2px;cursor:pointer"><input type="checkbox" id="ud-all"> 전체 선택</label>
+    <div style="max-height:340px;overflow:auto;border:1px solid var(--bd);border-radius:var(--rs)">${rows.map(r=>`<label style="display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-bottom:1px solid var(--bd);font-size:13px;cursor:pointer"><input type="checkbox" class="ud-cb" value="${udEsc(r.k)}" style="margin-top:2px"><div style="flex:1;min-width:0"><div style="color:var(--t3);font-size:13px">${udEsc(r.title)} · ${r.no}번${r.extra}</div><div>${udEsc(r.text.length>90?r.text.slice(0,90)+'…':r.text)}</div></div></label>`).join('')}</div>
+    <div style="display:flex;gap:6px;margin-top:8px"><button id="ud-del" class="btn bp" style="flex:1;padding:9px;font-size:13px">선택 삭제</button><button id="ud-clear" class="btn bgh" style="flex:1;padding:9px;font-size:13px;color:var(--bad)">${fname} 전체 삭제</button></div>`
+    :`<div style="text-align:center;color:var(--t3);font-size:13px;padding:16px">${fname} 기록 없음</div>`}`;
   $$('.ud-tab').forEach(x=>{x.onclick=()=>{ADM_UD.tab=x.dataset.t;udRender()}});
   const all=$('#ud-all');if(all)all.onchange=()=>$$('.ud-cb').forEach(c=>{c.checked=all.checked});
   const del=$('#ud-del');if(del)del.onclick=async()=>{
@@ -912,19 +920,29 @@ function chStats(){const st=uQStat(),wr=uWrongs(),o={};
   return o}
 function pctOf(c,w){return c+w?Math.round(c/(c+w)*100):null}
 function toneOf(p){return p==null?'':p>=80?'ok':p<60?'bad':'warn'}
+const nmShort=t=>t.replace(/\s*\(.*?\)\s*$/,'');
+// 점수 칸: 막대 + 숫자. 아직 안 푼 곳은 글자만
+function scoreHTML(p,tip){return p==null?`<span class="cp no">아직</span>`:`<span class="cp num ${toneOf(p)}" title="${tip}"><span class="pb"><i style="width:${p}%"></i></span>${p}%</span>`}
+function chSort(){return LC.get('chSort')==='weak'?'weak':'seq'}
+// 답을 3번 넘게 고른 챕터 중 정답률이 낮은 세 곳
+function weakChaps(cs){return C737.map((c,k)=>{const x=cs[c[0]];return x&&x.c+x.w>=3&&sub737Q('__737_'+c[0]).length?{id:'__737_'+c[0],n:c[1],k,p:pctOf(x.c,x.w)}:null}).filter(x=>x&&x.p<90).sort((a,b)=>a.p-b.p).slice(0,3)}
+function weakChapHTML(cs,sessions){const l=weakChaps(cs);if(!l.length)return'';
+  return`<div class="blk"><div class="blk-hd"><h2 class="h3">약한 챕터</h2></div><div class="wkc">${l.map(x=>`<button ${sessions[x.id]?`data-resume="${x.id}"`:`data-start="${x.id}"`} aria-label="${x.n} ${x.p}% 풀기"><span>${nmShort(x.n)}</span><b class="num ${toneOf(x.p)}-t">${x.p}%</b></button>`).join('')}</div></div>`}
 function ch737HTML(sessions,history,cs){
   cs=cs||chStats();
   const row=(id,lead,name,x)=>{const n=sub737Q(id).length;if(!n)return'';
     const ss=sessions[id],prog=ss?Math.round((ss.checked||[]).length/n*100):0;
-    const p=x?pctOf(x.c,x.w):null,tn=toneOf(p);
+    const p=x?pctOf(x.c,x.w):null;
     return`<div class="chap">
       <button class="chap-go" ${ss?`data-resume="${id}"`:`data-start="${id}"`} aria-label="${name} ${ss?'이어서 풀기':'풀기'}">
         <span class="cn">${lead}</span>
         <span class="cm"><span class="cnm">${name}</span><span class="meta num">${n}문제${x&&x.wr?` · 틀린 ${x.wr}`:''}${ss?` · <span class="pri-t">이어서 ${prog}%</span>`:''}</span></span>
-        <span class="cp num ${tn}" title="내 정답률">${p==null?'—':p+'%'}</span></button>
+        ${scoreHTML(p,'내 정답률')}</button>
       <button class="ib ib-q" data-cards="${id}" title="카드로 보기" aria-label="${name} 카드로 보기">${I('cards','ico-s')}</button></div>`};
-  const chapters=C737.map((c,k)=>row('__737_'+c[0],String(k+1),c[1],cs[c[0]])).join('');
-  const extra=[['__737_CAU','주의','주의 표시 문제'],['__737_HID','보관','보관 (보기 임의 구성)']].map(([id,l,t])=>row(id,`<span class="cn-s">${l}</span>`,t,null)).join('');
+  const ord=C737.map((c,k)=>{const x=cs[c[0]],p=x?pctOf(x.c,x.w):null;return{c,k,p:p==null?101:p}});
+  if(chSort()==='weak')ord.sort((a,b)=>a.p-b.p||a.k-b.k);
+  const chapters=ord.map(({c,k})=>row('__737_'+c[0],String(k+1),c[1],cs[c[0]])).join('');
+  const extra=[['__737_CAU','','주의 표시 문제'],['__737_HID','','보관 (보기 임의 구성)']].map(([id,l,t])=>row(id,l,t,null)).join('');
   return`<div class="chaps">${chapters}<details class="more"><summary>기타 세트 ${I('cr','ico-s')}</summary>${extra}</details></div>`;
 }
 // ═══ 737 모의고사 (실제 시험: 40문제·4지선다, 70점 이상 합격) ═══
@@ -949,14 +967,14 @@ async function startMock(resume,mode){
   if(!m||!ss){m={idx:makeMock737(),mode:mode==='exam'?'exam':'mock'};LC.set(mockKey(),m);await clearSess('__737_MOCK');ss=null}
   const idx=m.idx;
   S.quizId='__737_MOCK';S.mode=m.mode;S.cur=ss?(ss.cur||0):0;S.answers=ss?(ss.answers||{}):{};S.marks=new Set();S.checked=new Set(m.mode==='mock'&&ss?(ss.checked||[]):[]);S.timer=ss?(ss.timer||0):0;S.shuffleOrder=null;
-  S.quiz={title:'📝 737 모의고사',questions:idx.map(i=>({_qid:'__737',_oidx:i,...QD_737[i]}))};
+  S.quiz={title:'737 모의고사',questions:idx.map(i=>({_qid:'__737',_oidx:i,...QD_737[i]}))};
   S.screen='quiz';R();startTimer();
 }
 function mockHomeHTML(sessions,history){
   const ss=sessions['__737_MOCK'];const past=history.filter(h=>h.quizId==='__737_MOCK').slice(0,3);
   const last=past.length?past.map(h=>Math.round(h.correct/h.total*100)).join(' · '):'';
   return`<div class="blk">
-    <div class="blk-hd"><span class="h3">모의고사</span><span class="meta num">${MOCK_N}문제 · ${MOCK_PASS}점 합격</span></div>
+    <div class="blk-hd"><h2 class="h3">모의고사</h2><span class="meta num">${MOCK_N}문제 · ${MOCK_PASS}점 합격</span></div>
     ${last?`<div class="meta num">최근 ${last}</div>`:''}
     ${ss?`<button class="btn bp" id="mock-resume" style="width:100%;margin-top:12px">${I('play','ico-s',1)} 이어서 <span class="num" style="opacity:.8">${Object.keys(ss.answers||{}).length}/${MOCK_N}</span></button>`:''}
     <div style="display:flex;gap:6px;margin-top:${ss?6:12}px">
@@ -1016,9 +1034,9 @@ async function submitMock(){
   qs.forEach((q,i)=>{const k=q._qid+'_'+q._oidx,ok=S.answers[i]===q.answer;if(isExam)recStat(q,ok);if(ok){correct++;delete wr[k]}else wr[k]=true;
     const c=q.ch||'?';by[c]=by[c]||{c:0,t:0};by[c].t++;if(ok)by[c].c++;S.checked.add(i)});
   await saveU('wrongs',wr);
-  const h=uHist();h.unshift({quizId:'__737_MOCK',quizTitle:'📝 737 모의고사',correct,total:qs.length,time:S.timer,date:Date.now(),mode:'exam'});if(h.length>100)h.length=100;await saveU('hist',h);
+  const h=uHist();h.unshift({quizId:'__737_MOCK',quizTitle:'737 모의고사',correct,total:qs.length,time:S.timer,date:Date.now(),mode:'exam'});if(h.length>100)h.length=100;await saveU('hist',h);
   await clearSess('__737_MOCK');LC.del(mockKey());
-  S.mockRes={correct,total:qs.length,time:S.timer,by};S.mode='examReview';S.quiz.title='📝 모의고사 해설';S.screen='mockres';R();
+  S.mockRes={correct,total:qs.length,time:S.timer,by};S.mode='examReview';S.quiz.title='모의고사 해설';S.screen='mockres';R();
 }
 function mockResHTML(){
   const r=S.mockRes,p=Math.round(r.correct/r.total*100),pass=p>=MOCK_PASS,wrongN=r.total-r.correct;
@@ -1043,7 +1061,7 @@ function bindMockRes(){
   const rv=onlyWrong=>{let qs=S.quiz.questions.map((q,i)=>({q,i}));
     if(onlyWrong)qs=qs.filter(x=>S.answers[x.i]!==x.q.answer);
     const ans={};qs.forEach((x,j)=>{if(S.answers[x.i]!==undefined)ans[j]=S.answers[x.i]});
-    S.quiz={title:onlyWrong?'❌ 모의고사 오답 해설':'📖 모의고사 전체 해설',questions:qs.map(x=>x.q)};
+    S.quiz={title:onlyWrong?'모의고사 오답 해설':'모의고사 전체 해설',questions:qs.map(x=>x.q)};
     S.answers=ans;S.checked=new Set(qs.map((_,j)=>j));S.cur=0;S.mode='examReview';S.screen='quiz';R()};
   const w=$('#mr-wrong');if(w)w.onclick=()=>rv(true);
   $('#mr-all').onclick=()=>rv(false);
@@ -1084,7 +1102,7 @@ async function weakHTML(){
 function startWeak(list,startAt,mix){
   if(!list.length)return;let qs=list.map(it=>it.q);if(mix)qs=shuffle(qs);
   S.quizId='__weak';S.mode='weak';S.cur=startAt||0;S.answers={};S.marks=new Set();S.checked=new Set();S.timer=0;S.shuffleOrder=null;
-  S.quiz={title:'📉 자주 틀리는 문제 ('+qs.length+')',questions:qs};S.screen='quiz';R();startTimer();
+  S.quiz={title:'자주 틀리는 문제 ('+qs.length+')',questions:qs};S.screen='quiz';R();startTimer();
 }
 function bindWeak(){
   $('#wk-back').onclick=()=>{S.screen='home';R()};
@@ -1109,9 +1127,10 @@ function homeHTML(){
   const recentIn=Object.keys(sessions).filter(id=>id!=='__737_MOCK'&&!id.startsWith('__w')&&!id.startsWith('__s')&&canAccess(id)&&titleOf(id)&&spaceOf(id)===space).sort((a,b)=>(sessions[b].date||0)-(sessions[a].date||0))[0];
   const spaceQuizzes=avaQuizzes.filter(q=>spaceOf(q.id)===space);
   let hero='';
+  const heroBtn=(attr,t,sub,pr,go)=>`<button class="hero" ${attr}><span class="hero-t"><b>${t}</b><span class="num">${sub}</span></span><span class="hero-go">${I('play','ico-s',1)} ${go}</span>${pr==null?'':`<span class="hero-bar"><i style="width:${pr}%"></i></span>`}</button>`;
   if(recentIn){const ss=sessions[recentIn],n=is737Sub(recentIn)?sub737Q(recentIn).length:((userQuizMeta(recentIn)||{}).count||1),done=(ss.checked||[]).length,pr=Math.min(100,Math.round(done/n*100));
-    hero=`<button class="hero" data-resume="${recentIn}"><span class="hero-t"><span class="hero-k">이어서 풀기</span><b>${titleOf(recentIn).replace(/^737 · /,'').replace(/\s*\(.*?\)\s*$/,'')}</b></span><span class="hero-bar"><i style="width:${pr}%"></i></span><span class="hero-f"><span class="num">${done} / ${n}문제 · ${pr}%</span>${I('play','',1)}</span></button>`}
-  else if(spaceQuizzes.length)hero=`<button class="hero" data-start="${spaceQuizzes[0].id}"><span class="hero-t"><span class="hero-k">시작하기</span><b>${spaceQuizzes[0].title.replace(/\s*\(.*?\)\s*$/,'')}</b></span><span class="hero-f"><span class="num">${spaceQuizzes[0].count}문제</span>${I('play','',1)}</span></button>`;
+    hero=heroBtn(`data-resume="${recentIn}"`,nmShort(titleOf(recentIn).replace(/^737 · /,'')),`${n}문제 중 ${done}문제 풀었어요`,pr,'이어서 풀기')}
+  else if(spaceQuizzes.length)hero=heroBtn(`data-start="${spaceQuizzes[0].id}"`,nmShort(spaceQuizzes[0].title),`${spaceQuizzes[0].count}문제`,null,'시작하기');
 
   const vocabHTML=vocabQuizzes.map(q=>{const sN=Object.keys(uToeicStars()).length,tcSess=uToeicCardSess();
     return`<div class="volb"><div class="vt">${q.title}</div><div class="meta num">${q.count}단어${sN?` · 별표 ${sN}`:''}${tcSess?` · 진행 ${tcSess.cur}/${tcSess.deckOrder.length}`:''}</div>
@@ -1119,41 +1138,39 @@ function homeHTML(){
         <button class="btn ${tcSess?'bgh':'bp'}" data-toeic-cards="all">${tcSess?I('redo','ico-s')+' 처음부터':I('cards','ico-s')+' 전체 카드'}</button>
         ${sN?`<button class="btn bgh" data-toeic-stars="1">${I('star','ico-s',1)} 별표 ${sN}</button>`:''}</div></div>`}).join('');
 
-  const toolsHTML=()=>`<div class="blk tools"><button id="btn-search" class="tool">${I('search','ico-s')}<span class="tool-t">족보 검색</span>${I('cr','ico-s')}</button></div>`;
-  const volHTML=q=>{const sess=sessions[q.id],prog=sess?Math.round((sess.checked||[]).length/q.count*100):0;
-    const past=history.filter(h=>h.quizId===q.id);const best=past.length?Math.max(...past.map(h=>Math.round(h.correct/h.total*100))):null;
-    return`<section class="volb"><div class="vhd"><div style="min-width:0"><div class="vt">${q.id==='__737'?'챕터':q.title.replace(/\s*\(.*?\)\s*$/,'')}</div>
-      <div class="meta num">${q.count}문제${best!==null?` · 최고 ${best}%`:''}${sess?` · 진행 ${prog}%`:''}</div></div>
-      <div class="act">
+  const bestOf=id=>{const l=history.filter(h=>h.quizId===id);return l.length?Math.max(...l.map(h=>Math.round(h.correct/h.total*100))):null};
+  const srt=chSort();
+  const volHTML=q=>{const sess=sessions[q.id],is7=q.id==='__737';
+    return`<section class="volb">${is7?'':`<div class="vt">${nmShort(q.title)}</div>`}<div class="lbar"><div>
         ${sess&&recent!==q.id?`<button class="btn bgh" data-resume="${q.id}">${I('play','ico-s',1)} 이어서</button>`:''}
         <button class="btn bgh" data-start="${q.id}">${sess?I('redo','ico-s')+' 처음부터':I('play','ico-s',1)+' 전체 풀기'}</button>
-        <button class="ib" data-cards="${q.id}" title="카드로 보기" aria-label="카드로 보기">${I('cards','ico-s')}</button></div></div>
-      ${q.id==='__737'?`<div class="spread"><div>${ch737HTML(sessions,history,cs)}</div><div class="side">${mockHomeHTML(sessions,history)}${toolsHTML()}</div></div>`:''}</section>`};
-  const rowHTML=(q,k)=>{const sess=sessions[q.id],prog=sess?Math.round((sess.checked||[]).length/q.count*100):0;
-    const past=history.filter(h=>h.quizId===q.id);const best=past.length?Math.max(...past.map(h=>Math.round(h.correct/h.total*100))):null;const nm=q.title.replace(/\s*\(.*?\)\s*$/,'');
+        <button class="ib" data-cards="${q.id}" title="전체 카드로 보기" aria-label="전체 카드로 보기">${I('cards','ico-s')}</button></div>
+        ${is7?`<div class="srt" role="group" aria-label="챕터 정렬"><button data-cs="seq" aria-pressed="${srt==='seq'}">순서대로</button><button data-cs="weak" aria-pressed="${srt==='weak'}">약한 순</button></div>`:''}</div>
+      ${is7?ch737HTML(sessions,history,cs):''}</section>`};
+  const rowHTML=(q,k)=>{const sess=sessions[q.id],prog=sess?Math.round((sess.checked||[]).length/q.count*100):0,nm=nmShort(q.title);
     return`<div class="chap"><button class="chap-go" ${sess?`data-resume="${q.id}"`:`data-start="${q.id}"`} aria-label="${nm} ${sess?'이어서 풀기':'풀기'}">
       <span class="cn">${k+1}</span><span class="cm"><span class="cnm">${nm}</span><span class="meta num">${q.count}문제${sess?` · <span class="pri-t">이어서 ${prog}%</span>`:''}</span></span>
-      <span class="cp num ${toneOf(best)}" title="최고 점수">${best==null?'—':best+'%'}</span></button>
+      ${scoreHTML(bestOf(q.id),'최고 점수')}</button>
       ${sess?`<button class="ib ib-q" data-start="${q.id}" title="처음부터" aria-label="${nm} 처음부터">${I('redo','ico-s')}</button>`:''}
       <button class="ib ib-q" data-cards="${q.id}" title="카드로 보기" aria-label="${nm} 카드로 보기">${I('cards','ico-s')}</button></div>`};
   const listHTML=space==='toeic'?vocabHTML:space==='737'?spaceQuizzes.map(volHTML).join(''):spaceQuizzes.length?`<div class="sub-h"><span>과목</span><span>최고 점수</span></div><div class="chaps grp">${spaceQuizzes.map(rowHTML).join('')}</div>`:'<div class="callout" style="margin-top:14px">아직 열린 문제집이 없어요. 관리자에게 권한을 요청하세요.</div>';
-  const toolsLoose=(space==='737'&&spaceQuizzes.length)?'':`<div class="sec">${toolsHTML()}</div>`;
-
   const histHTML=history.length?`<div>${history.slice(0,30).map(h=>{
     const dt=new Date(h.date),ds=`${dt.getMonth()+1}/${dt.getDate()} ${dt.getHours()}:${String(dt.getMinutes()).padStart(2,'0')}`,p=Math.round(h.correct/h.total*100);
-    return`<div class="hrow"><span class="pct num ${toneOf(p)}">${p}%</span><div style="min-width:0"><div style="font-weight:600;font-size:14px">${h.quizTitle||''}</div>
+    return`<div class="hrow"><span class="pct num ${toneOf(p)}">${p}%</span><div style="min-width:0"><div style="font-weight:600;font-size:15px">${(h.quizTitle||'').replace(/^[^\w가-힣]+/,'')}</div>
       <div class="meta num">${h.correct}/${h.total} · ${fmt(h.time)} · ${ds}</div></div></div>`}).join('')}</div>`
     :'<div class="meta" style="padding:36px 0;text-align:center">아직 기록이 없어요. 문제집을 끝까지 풀면 여기에 쌓여요.</div>';
 
   const st=(id,n,label)=>`<button id="${id}" class="qk"><span>${label}</span><b class="num">${n}</b></button>`;
 
+  const has7=space==='737'&&spaceQuizzes.some(q=>q.id==='__737'),q7=has7?spaceQuizzes.find(q=>q.id==='__737'):null,b7=has7?bestOf('__737'):null;
+  const side=has7?`<div class="side">${weakChapHTML(cs,sessions)}${mockHomeHTML(sessions,history)}</div>`:'';
   return`<div class="manual solo"><div class="page fu">
     <header class="top">
-      <div class="brand">BEOMBEMBA</div>
-      <div style="display:flex;gap:6px;flex-shrink:0">${themeBtn()}
+      <a class="sn-b" href="./">BEOMBEMBA</a>${navHTML()}
+      <div class="top-r"><span class="who">${srEsc(currentUser)}</span>${themeBtn()}
         <button id="btn-chpw" class="ib" title="비밀번호 변경" aria-label="비밀번호 변경">${I('lock')}</button>
         <button id="logout" class="ib" title="로그아웃" aria-label="로그아웃">${I('out')}</button></div></header>
-    <div id="pw-change" style="display:none;border:1px solid var(--bd2);border-radius:var(--rs);padding:16px;margin-bottom:16px">
+    <div id="pw-change" style="display:none;border:1px solid var(--bd2);border-radius:var(--rs);padding:16px;margin:16px 0">
       <div style="font-weight:600;font-size:14px;margin-bottom:12px;display:flex;align-items:center;gap:6px">${I('lock','ico-s')} 비밀번호 변경</div>
       <div style="display:flex;flex-direction:column;gap:8px">
         <input id="pw-cur" class="inp" type="password" placeholder="현재 비밀번호" autocomplete="current-password">
@@ -1161,21 +1178,23 @@ function homeHTML(){
         <input id="pw-confirm" class="inp" type="password" placeholder="새 비밀번호 확인" autocomplete="new-password">
         <div id="pw-err" class="err"></div>
         <div style="display:flex;gap:8px"><button id="pw-cancel" class="btn bgh" style="flex:1">취소</button><button id="pw-save" class="btn bp" style="flex:1">변경</button></div></div></div>
-    <nav class="spaces" aria-label="과목">${spaceIds.map(id=>{const x=SPACES.find(y=>y[0]===id);return`<button class="spc${id===space?' on':''}" data-space-go="${id}" aria-pressed="${id===space}" style="--dot:${x[3]}"><i></i>${x[1]}</button>`}).join('')}</nav>
-    ${launchHTML()}
-    <div class="greet"><h1>${currentUser}님,<br>${recentIn?`오늘도 ${titleOf(recentIn).replace(/^737 · \d+\. /,'').replace(/\s*\(.*?\)\s*$/,'').split('(')[0]}부터`:(spaceQuizzes.length?`${SP[2]} 시작해요`:canAccess('__lim')?'POM 4장 Limitations<br>외워 봐요':'아직 열린<br>문제집이 없어요')}</h1><p class="num">${spaceQuizzes.length||!canAccess('__lim')?SP[2]:'B737 POM Rev.30'}${allPct!=null?` · 전체 정답률 ${allPct}%`:''}</p></div>
-    ${hero}
-    <div class="quick">${st('btn-wrongs',wrongCount,'오답 노트')}${st('btn-weak',weakCount,'자주 틀림')}${st('btn-stars',starCount,'별표')}</div>
-    <div class="sec"><div class="sec-hd"><span class="h2">${space==='toeic'?'단어장':'문제집'}</span>
+    <nav class="spaces" aria-label="과목">${spaceIds.map(id=>{const x=SPACES.find(y=>y[0]===id);return`<button class="spc${id===space?' on':''}" data-space-go="${id}" aria-pressed="${id===space}">${x[1]}</button>`}).join('')}</nav>
+    <div class="hm${side?' two':''}">
+    <div class="hm-main"><div class="hm-h"><h1>${spaceQuizzes.length||!canAccess('__lim')?SP[2]:'B737 Limitations'}</h1>${allPct!=null?`<span class="num">전체 정답률 <b>${allPct}%</b></span>`:''}</div>
+    ${hero}</div>
+    <div class="quick">${st('btn-wrongs',wrongCount,'오답')}${st('btn-weak',weakCount,'자주 틀림')}${st('btn-stars',starCount,'별표')}<button id="btn-search" class="qk"><span>족보 검색</span>${I('search','ico-s')}</button>${limTile()}</div>
+    ${side}
+    <div class="sec"><div class="sec-hd"><h2 class="h2">${space==='toeic'?'단어장':has7?'챕터':'문제집'}${q7?`<span class="meta num">${q7.count}문제${b7!=null?` · 최고 ${b7}%`:''}</span>`:''}</h2>
       <div class="tabs" role="tablist"><button role="tab" aria-selected="${S.homeTab==='list'}" class="tab ${S.homeTab==='list'?'on':''}" data-ht="list">목록</button><button role="tab" aria-selected="${S.homeTab==='history'}" class="tab ${S.homeTab==='history'?'on':''}" data-ht="history">기록</button></div></div>
       <div id="hl" style="display:${S.homeTab==='list'?'block':'none'}">${listHTML}</div>
       <div id="hh" style="display:${S.homeTab==='history'?'block':'none'}">${histHTML}
         ${history.length?`<button id="clrh" class="btn bgh danger-zone" style="width:100%;color:var(--bad)">${I('trash','ico-s')} 기록 삭제</button>`:''}</div></div>
-    ${toolsLoose}
+    </div>
   </div></div>`;
 }
 function bindHome(){
   $$('[data-space-go]').forEach(b=>{b.onclick=()=>{if(b.dataset.spaceGo!==curSpace())setSpace(b.dataset.spaceGo)}});
+  $$('[data-cs]').forEach(b=>{b.onclick=()=>{LC.set('chSort',b.dataset.cs);R()}});
   $$('[data-ht]').forEach(t=>{t.onclick=()=>{S.homeTab=t.dataset.ht;R()}});
   $('#logout').onclick=()=>{flushU();currentUser=null;LC.del('currentUser');resetS();S.screen='auth';R()};
   $('#btn-chpw').onclick=()=>{$('#pw-change').style.display='block';$('#pw-cur').value='';$('#pw-new').value='';$('#pw-confirm').value='';$('#pw-err').style.display='none'};
@@ -1242,19 +1261,19 @@ function srRun(){
   const box=$('#sr-res');if(!box)return;
   const raw=($('#sr-q')||{}).value||'';S.srQ=raw;
   const terms=raw.split(/\s+/).map(t=>srNorm(t).n).filter(Boolean);
-  if(!terms.length){box.innerHTML=`<div style="text-align:center;padding:36px 10px;color:var(--t3);font-size:13px;line-height:1.8">문제나 보기에 있는 단어를 입력하세요.<br><span style="font-size:11px">띄어쓰기·대소문자·기호는 무시해요 · 여러 단어는 띄워서 (예: <b>laser not correct</b>, <b>holdover 80kt</b>)</span></div>`;return}
+  if(!terms.length){box.innerHTML=`<div style="text-align:center;padding:36px 10px;color:var(--t3);font-size:13px;line-height:1.8">문제나 보기에 있는 단어를 입력하세요.<br><span style="font-size:13px">띄어쓰기·대소문자·기호는 무시해요 · 여러 단어는 띄워서 (예: <b>laser not correct</b>, <b>holdover 80kt</b>)</span></div>`;return}
   const hits=[];srIds().forEach(id=>(S.srIdx[id]||[]).forEach(e=>{if(terms.every(t=>e.hay.includes(t)))hits.push(e)}));
   const lim=S.srLim||40,onlyAns=!!S.srOnlyAns,multi=S.srScope==='all'&&srIds().length>1;
   const card=e=>{
     const opts=e.o.length?e.o.map((o,k)=>{const ok=k===e.a;if(onlyAns&&!ok&&!terms.some(t=>srNorm(o).n.includes(t)))return'';
-      return`<div style="display:flex;gap:8px;align-items:flex-start;padding:6px 9px;border-radius:9px;font-size:13px;line-height:1.55;${ok?'background:var(--okm);color:var(--ok);font-weight:600;border:1px solid var(--ok)':'color:var(--t2)'}"><span style="min-width:16px">${ok?'✓':String.fromCharCode(9312+k)}</span><span style="flex:1">${srHL(o,terms)}</span></div>`}).join('')
-      :`<div style="padding:6px 9px;border-radius:9px;font-size:13px;background:var(--okm);color:var(--ok);font-weight:600;border:1px solid var(--ok)">정답: ${srHL(e.at||'',terms)}</div>`;
-    const ex=e.ex?`<details style="margin-top:6px"><summary style="font-size:11px;color:var(--t3);cursor:pointer">해설·출처</summary><div style="font-size:12px;color:var(--t2);line-height:1.7;white-space:pre-wrap;margin-top:4px">${srEsc(e.ex)}</div></details>`:'';
-    return`<div style="background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 13px">
-      ${multi?`<div style="font-size:10px;color:var(--pri);font-weight:700;margin-bottom:4px">${srEsc(e.from)}</div>`:''}
+      return`<div style="display:flex;gap:8px;align-items:flex-start;padding:6px 9px;border-radius:var(--rs);font-size:13px;line-height:1.55;${ok?'background:var(--okm);color:var(--ok);font-weight:600;border:1px solid var(--ok)':'color:var(--t2)'}"><span style="min-width:16px">${ok?'✓':String.fromCharCode(9312+k)}</span><span style="flex:1">${srHL(o,terms)}</span></div>`}).join('')
+      :`<div style="padding:6px 9px;border-radius:var(--rs);font-size:13px;background:var(--okm);color:var(--ok);font-weight:600;border:1px solid var(--ok)">정답: ${srHL(e.at||'',terms)}</div>`;
+    const ex=e.ex?`<details style="margin-top:6px"><summary style="font-size:13px;color:var(--t3);cursor:pointer">해설·출처</summary><div style="font-size:13px;color:var(--t2);line-height:1.7;white-space:pre-wrap;margin-top:4px">${srEsc(e.ex)}</div></details>`:'';
+    return`<div style="background:var(--card);border:1px solid var(--bd);border-radius:var(--rs);padding:12px 13px">
+      ${multi?`<div style="font-size:13px;color:var(--pri);font-weight:700;margin-bottom:4px">${srEsc(e.from)}</div>`:''}
       <div style="font-size:14px;font-weight:600;line-height:1.65;white-space:pre-wrap;word-break:keep-all;margin-bottom:8px">${srHL(e.q,terms)}</div>
       <div style="display:flex;flex-direction:column;gap:4px">${opts}</div>${ex}</div>`};
-  box.innerHTML=`<div style="font-size:12px;color:var(--t2);margin:2px 2px 10px">${hits.length?`<b style="color:var(--pri)">${hits.length}</b>개 문제`:'일치하는 문제가 없어요'}</div>
+  box.innerHTML=`<div style="font-size:13px;color:var(--t2);margin:2px 2px 10px">${hits.length?`<b style="color:var(--pri)">${hits.length}</b>개 문제`:'일치하는 문제가 없어요'}</div>
     <div style="display:flex;flex-direction:column;gap:10px">${hits.slice(0,lim).map(card).join('')}</div>
     ${hits.length>lim?`<button id="sr-more" class="btn bgh" style="width:100%;margin-top:12px;padding:11px;font-size:13px">더 보기 (${hits.length-lim}개 남음)</button>`:''}`;
   const mo=$('#sr-more');if(mo)mo.onclick=()=>{S.srLim=lim+40;srRun()};
@@ -1262,16 +1281,16 @@ function srRun(){
 function searchHTML(){
   const sc=srScopes();
   if(!S.srScope||(S.srScope!=='all'&&!sc.some(q=>q.id===S.srScope)))S.srScope=srDefault();
-  const chip=(v,l)=>`<button class="sr-sc" data-v="${v}" style="white-space:nowrap;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600;border:1.5px solid ${S.srScope===v?'var(--pri)':'var(--bd)'};background:${S.srScope===v?'var(--prim)':'var(--card)'};color:${S.srScope===v?'var(--pri)':'var(--t2)'}">${srEsc(l)}</button>`;
+  const chip=(v,l)=>`<button class="sr-sc" data-v="${v}" style="white-space:nowrap;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:600;border:1.5px solid ${S.srScope===v?'var(--pri)':'var(--bd)'};background:${S.srScope===v?'var(--prim)':'var(--card)'};color:${S.srScope===v?'var(--pri)':'var(--t2)'}">${srEsc(l)}</button>`;
   return`<style>.srm{background:rgba(245,183,49,.45);color:inherit;border-radius:3px;padding:0 1px}</style>
   <div style="min-height:100dvh;max-width:760px;margin:0 auto">
     <div style="position:sticky;top:env(safe-area-inset-top);z-index:10;background:var(--sf);border-bottom:1px solid var(--bd);padding:10px 14px">
       <div style="display:flex;align-items:center;gap:8px">
         <button id="sr-back" style="width:34px;height:34px;flex:none;border-radius:8px;background:var(--raised);border:1px solid var(--bd)">←</button>
-        <div style="flex:1;position:relative"><input id="sr-q" class="inp" type="text" enterkeyhint="search" autocomplete="off" placeholder="🔍 단어나 구문으로 문제 찾기" value="${srEsc(S.srQ||'')}" style="width:100%;padding-right:34px">
+        <div style="flex:1;position:relative"><input id="sr-q" class="inp" type="text" enterkeyhint="search" autocomplete="off" placeholder="단어나 구문으로 문제 찾기" value="${srEsc(S.srQ||'')}" style="width:100%;padding-right:34px">
           <button id="sr-x" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--raised);color:var(--t2);font-size:13px;display:${S.srQ?'block':'none'}">✕</button></div></div>
       <div style="display:flex;gap:6px;overflow-x:auto;margin-top:9px;padding-bottom:2px">${chip('all','전체')}${sc.map(q=>chip(q.id,q.title.replace(/\s*\(.*?문제\)\s*$/,''))).join('')}</div>
-      <label style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:var(--t2)"><input id="sr-oa" type="checkbox" ${S.srOnlyAns?'checked':''}> 정답 보기만 표시</label></div>
+      <label style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--t2)"><input id="sr-oa" type="checkbox" ${S.srOnlyAns?'checked':''}> 정답 보기만 표시</label></div>
     <div id="sr-res" style="padding:12px 14px 40px"><div style="text-align:center;padding:30px;color:var(--t3)"><span class="loader"></span></div></div></div>`;
 }
 function bindSearch(){
@@ -1306,7 +1325,7 @@ async function startSpecial(type){
   const data=type==='wrongs'?uWrongs():uStars();
   // 토익 단어장 키 제외 (항공 문제 전용)
   const keys=Object.keys(data);
-  if(!keys.length){alert(type==='wrongs'?'오답이 없습니다! 🎉':'별표 문제가 없습니다');return}
+  if(!keys.length){alert(type==='wrongs'?'오답이 없습니다':'별표 문제가 없습니다');return}
   // Group by quizId — lastIndexOf('_')로 파싱해야 ID에 _ 포함된 경우도 정확히 처리
   const byQuiz={};keys.forEach(k=>{const sep=k.lastIndexOf('_');const qid=k.slice(0,sep);const idx=parseInt(k.slice(sep+1));if(!byQuiz[qid])byQuiz[qid]=[];byQuiz[qid].push(idx)});
   // Load all needed quizzes
@@ -1319,7 +1338,7 @@ async function startSpecial(type){
   if(!allQs.length){alert('문제를 불러올 수 없습니다');return}
   allQs=shuffle(allQs);
   S.quizId='__'+type;S.mode=type;S.cur=0;S.answers={};S.marks=new Set();S.checked=new Set();S.timer=0;S.shuffleOrder=null;
-  S.quiz={title:type==='wrongs'?'❌ 오답 노트 ('+allQs.length+'문제)':'⭐ 별표 모음 ('+allQs.length+'문제)',questions:allQs};
+  S.quiz={title:type==='wrongs'?'오답 노트 ('+allQs.length+'문제)':'별표 모음 ('+allQs.length+'문제)',questions:allQs};
   S.screen='quiz';R();startTimer();
 }
 
@@ -1350,7 +1369,7 @@ async function startToeicStarCards(){
   if(!starredIdx.length){alert('별표한 단어가 없습니다');return}
   const allQs=await loadQuizQ('__toeic');
   const deck=shuffle(starredIdx.filter(i=>allQs[i]).map(i=>({...allQs[i],_qid:'__toeic',_oidx:i})));
-  S.cardsQuizId='__toeic_star';S.cardsTitle=`⭐ 별표 단어 (${deck.length}개)`;
+  S.cardsQuizId='__toeic_star';S.cardsTitle=`별표 단어 (${deck.length}개)`;
   S.cardsDeck=deck;S.cardsCur=0;S.cardsFlipped=false;S.cardsKnow=new Set();S.cardsDontKnow=new Set();
   S.screen='cards';R();
 }
@@ -1804,7 +1823,7 @@ function startLim(kind){
     const due=list.filter(c=>st[c._k]&&st[c._k][1]<=now).sort((a,b)=>st[a._k][0]-st[b._k][0]);
     const nw=list.filter(c=>!st[c._k]).sort((a,b)=>(b.m?1:0)-(a.m?1:0)).slice(0,20);
     deck=[...due,...nw];
-    if(!deck.length){alert('오늘 복습할 카드가 없어요 👍\n"순서대로"나 "무작위"로 더 연습할 수 있어요.');return}
+    if(!deck.length){alert('오늘 복습할 카드가 없어요\n"순서대로"나 "무작위"로 더 연습할 수 있어요.');return}
   }else if(kind==='weak')deck=shuffle(list.filter(c=>st[c._k]&&st[c._k][0]<=1));
   else if(kind==='rnd')deck=shuffle(list);
   else deck=list;
@@ -1813,7 +1832,7 @@ function startLim(kind){
 }
 function limTopHTML(title){
   return`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px">
-    <button id="lim-back" class="btn bgh" style="padding:8px 14px;font-size:12px">← ${S.limMode==='menu'?'홈':'목록'}</button>
+    <button id="lim-back" class="btn bgh" style="padding:8px 14px;font-size:13px">← ${S.limMode==='menu'?'홈':'목록'}</button>
     <div style="font-weight:700;font-size:15px;text-align:center;flex:1">${title}</div><div style="width:64px"></div></div>`;
 }
 function limHTML(){
@@ -1828,73 +1847,73 @@ function limHTML(){
   const list=limScope(),s=limStats(list),f=S.limScope||'all';
   const opt=[['all','전체 ('+LIM.length+')'],['mem','# 암기 필수만 ('+LIM.filter(c=>c.m).length+')'],...LIM_SEC.map(([k,n])=>[k,n+' ('+LIM.filter(c=>c.s===k).length+')'])];
   const weakN=list.filter(c=>{const v=limSRS()[c._k];return v&&v[0]<=1}).length,skN=Object.keys(limSkip()).length;
-  const box=(n,l,c)=>`<div style="flex:1;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 8px;text-align:center"><div style="font-size:22px;font-weight:700;color:${c}">${n}</div><div style="font-size:11px;color:var(--t2);margin-top:2px">${l}</div></div>`;
-  const b=(id,icon,t,sub,st)=>`<button id="${id}" class="btn bgh" style="width:100%;justify-content:flex-start;padding:13px 16px;font-size:14px;${st||''}"><span style="font-size:18px">${icon}</span><span style="flex:1;text-align:left">${t}${sub?`<span style="display:block;font-size:11px;font-weight:500;color:var(--t2);margin-top:2px">${sub}</span>`:''}</span></button>`;
+  const box=(n,l,c)=>`<div style="flex:1;background:var(--card);border:1px solid var(--bd);border-radius:var(--rs);padding:12px 8px;text-align:center"><div style="font-size:22px;font-weight:700;color:${c}">${n}</div><div style="font-size:13px;color:var(--t2);margin-top:2px">${l}</div></div>`;
+  const b=(id,icon,t,sub,st)=>`<button id="${id}" class="btn bgh" style="width:100%;justify-content:flex-start;padding:13px 16px;font-size:14px;${st||''}"><span class="lic">${I(icon)}</span><span style="flex:1;text-align:left">${t}${sub?`<span style="display:block;font-size:13px;font-weight:500;color:var(--t2);margin-top:2px">${sub}</span>`:''}</span></button>`;
   const mc=limMemCards(),ms=limStats(mc),mpct=Math.round(ms.known/mc.length*100);
-  return wrap(`${limTopHTML('📕 POM 4장 Limitations 구술')}
-    <div style="background:var(--card);border:1.5px solid var(--warn);border-radius:16px;padding:16px;margin-bottom:22px">
-      <div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:17px;font-weight:800;color:var(--warn)">#</span><span style="font-size:16px;font-weight:800;flex:1">암기 필수</span><span style="font-size:12px;color:var(--t2)">POM 19항목 · 카드 ${mc.length}장</span></div>
-      <div style="display:flex;align-items:center;gap:10px;margin:12px 0 4px"><div style="flex:1;height:6px;background:var(--raised);border-radius:999px;overflow:hidden"><div style="height:100%;width:${mpct}%;background:var(--ok);border-radius:999px"></div></div><span style="font-size:12px;font-weight:700;color:var(--ok)">외움 ${ms.known}/${mc.length}</span></div>
-      <div style="font-size:11.5px;color:var(--t3);line-height:1.6;margin-bottom:12px">"알았음"을 두 번 받으면 외운 카드로 쳐요. POM 4.1.1 NOTE: # 항목은 지킬 수 있을 만큼 알면 되고, 문구까지 똑같이 외울 필요는 없어요.</div>
+  return wrap(`${limTopHTML('POM 4장 Limitations 구술')}
+    <div style="background:var(--card);border:1.5px solid var(--warn);border-radius:var(--rs);padding:16px;margin-bottom:22px">
+      <div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:17px;font-weight:800;color:var(--warn)">#</span><span style="font-size:16px;font-weight:800;flex:1">암기 필수</span><span style="font-size:13px;color:var(--t2)">POM 19항목 · 카드 ${mc.length}장</span></div>
+      <div style="display:flex;align-items:center;gap:10px;margin:12px 0 4px"><div style="flex:1;height:6px;background:var(--raised);border-radius:var(--pill);overflow:hidden"><div style="height:100%;width:${mpct}%;background:var(--ok);border-radius:var(--pill)"></div></div><span style="font-size:13px;font-weight:700;color:var(--ok)">외움 ${ms.known}/${mc.length}</span></div>
+      <div style="font-size:13px;color:var(--t3);line-height:1.6;margin-bottom:12px">"알았음"을 두 번 받으면 외운 카드로 쳐요. POM 4.1.1 NOTE: # 항목은 지킬 수 있을 만큼 알면 되고, 문구까지 똑같이 외울 필요는 없어요.</div>
       <div style="display:flex;flex-direction:column;gap:8px">
-        ${b('lim-mem','🗣','# 카드 연습',`${mc.length}장 · 아직 못 외운 카드부터`,'border:1.5px solid var(--warn);color:var(--t)')}
-        ${b('lim-memg','🧩','# 단원별로 전부 말하기','예: "4.1.4 Autopilot의 # 항목 7개" 한 번에 말하기')}
-        ${b('lim-memlist','📄','# 한 장 정리','# 항목만 POM 순서대로, POM 원문과 함께')}
+        ${b('lim-mem','say','# 카드 연습',`${mc.length}장 · 아직 못 외운 카드부터`,'border:1.5px solid var(--warn);color:var(--t)')}
+        ${b('lim-memg','list','# 단원별로 전부 말하기','예: "4.1.4 Autopilot의 # 항목 7개" 한 번에 말하기')}
+        ${b('lim-memlist','book','# 한 장 정리','# 항목만 POM 순서대로, POM 원문과 함께')}
       </div></div>
     <div style="font-size:13px;font-weight:800;color:var(--t2);margin:0 2px 10px">전체 Limitations · ${LIM.length}장</div>
-    <div style="font-size:12px;color:var(--t2);line-height:1.6;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:14px">
-      <b style="color:var(--t)">이렇게 외우세요</b> — 질문을 보고 <b style="color:var(--warn)">소리 내어 답한 다음</b> 정답을 확인하고 스스로 채점해요. 몰랐던 카드는 이번 연습 끝에 한 번 더 나오고, 아는 카드는 1·3·7·14·30일 간격으로 다시 나와요. 안 나올 것 같은 카드(기번별 무게 등)는 카드 위 <b style="color:var(--t)">🚫 빼기</b>로 빼 두면 연습에 안 나와요. 매일 "오늘 복습"만 하면 돼요.<br><span style="color:var(--t3)">출처: B-737 POM Rev.30-1 4장. <b>#</b> = POM이 암기 필수로 표시한 항목.</span></div>
+    <div style="font-size:13px;color:var(--t2);line-height:1.6;background:var(--card);border:1px solid var(--bd);border-radius:var(--rs);padding:12px 14px;margin-bottom:14px">
+      <b style="color:var(--t)">이렇게 외우세요</b> — 질문을 보고 <b style="color:var(--warn)">소리 내어 답한 다음</b> 정답을 확인하고 스스로 채점해요. 몰랐던 카드는 이번 연습 끝에 한 번 더 나오고, 아는 카드는 1·3·7·14·30일 간격으로 다시 나와요. 안 나올 것 같은 카드(기번별 무게 등)는 카드 위 <b style="color:var(--t)">빼기</b>로 빼 두면 연습에 안 나와요. 매일 "오늘 복습"만 하면 돼요.<br><span style="color:var(--t3)">출처: B-737 POM Rev.30-1 4장. <b>#</b> = POM이 암기 필수로 표시한 항목.</span></div>
     <select id="lim-scope" class="inp" style="margin-bottom:12px;padding:11px 14px;font-size:14px">${opt.map(([k,n])=>`<option value="${k}" ${k===f?'selected':''}>${n}</option>`).join('')}</select>
     <div style="display:flex;gap:8px;margin-bottom:14px">${box(s.due+Math.min(s.nw,20),'오늘 복습','var(--pri)')}${box(s.nw,'새 카드','var(--t2)')}${box(s.known,'외운 카드','var(--ok)')}${box(s.total,'전체','var(--t)')}</div>
-    ${skN?`<button id="lim-skipped" class="btn bgh" style="width:100%;justify-content:space-between;padding:10px 14px;font-size:12.5px;margin:-4px 0 12px;color:var(--t2)"><span>🚫 안 나올 것 같아서 뺀 카드 ${skN}장</span><span>관리 ›</span></button>`:''}
+    ${skN?`<button id="lim-skipped" class="btn bgh" style="width:100%;justify-content:space-between;padding:10px 14px;font-size:13px;margin:-4px 0 12px;color:var(--t2)"><span>안 나올 것 같아서 뺀 카드 ${skN}장</span><span>관리 ›</span></button>`:''}
     <div style="display:flex;flex-direction:column;gap:8px">
-      ${b('lim-due','🗣','오늘 복습 시작',`복습할 카드 ${s.due}장 + 새 카드 ${Math.min(s.nw,20)}장`,'border:1.5px solid var(--pri);color:var(--t)')}
-      ${b('lim-seq','📚','순서대로 전부','POM 순서대로 한 장씩')}
-      ${b('lim-rnd','🔀','무작위로 전부','순서를 섞어서 실전처럼')}
-      ${weakN?b('lim-weak','🔁','모르는 카드만 ('+weakN+')','"몰랐음"으로 채점한 카드'):''}
-      ${b('lim-listen','🎧','듣기 모드','질문을 읽어주고, 답할 시간 뒤에 정답을 읽어줌 — 이동 중에')}
-      ${b('lim-table','📋','표로 외우기','바람·Flap 속도·무게 같은 표를 칸 가리고 맞히기')}
-      ${b('lim-list','📄','전체 한눈에 보기','질문과 답을 쭉 읽어보기')}
+      ${b('lim-due','say','오늘 복습 시작',`복습할 카드 ${s.due}장 + 새 카드 ${Math.min(s.nw,20)}장`,'border:1.5px solid var(--pri);color:var(--t)')}
+      ${b('lim-seq','cards','순서대로 전부','POM 순서대로 한 장씩')}
+      ${b('lim-rnd','mix','무작위로 전부','순서를 섞어서 실전처럼')}
+      ${weakN?b('lim-weak','redo','모르는 카드만 ('+weakN+')','"몰랐음"으로 채점한 카드'):''}
+      ${b('lim-listen','vol','듣기 모드','질문을 읽어주고, 답할 시간 뒤에 정답을 읽어줌 — 이동 중에')}
+      ${b('lim-table','table','표로 외우기','바람·Flap 속도·무게 같은 표를 칸 가리고 맞히기')}
+      ${b('lim-list','book','전체 한눈에 보기','질문과 답을 쭉 읽어보기')}
     </div>`);
 }
 function limCardHTML(){
   const L=S.lim,c=L.deck[L.cur];
   if(!c){
     const [w,m,k]=L.res;
-    return`${limTopHTML('연습 끝')}<div style="text-align:center;padding:20px 0"><div style="font-size:56px">🎯</div>
+    return`${limTopHTML('연습 끝')}<div style="text-align:center;padding:20px 0">
       <div style="font-size:20px;font-weight:700;margin:10px 0">${L.deck.length}장 끝!</div>
       <div style="display:flex;gap:10px;justify-content:center;margin:16px 0">
-        <div style="flex:1;max-width:110px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px"><div style="font-size:22px;font-weight:700;color:var(--ok)">${k}</div><div style="font-size:11px;color:var(--t2)">알았음</div></div>
-        <div style="flex:1;max-width:110px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px"><div style="font-size:22px;font-weight:700;color:var(--warn)">${m}</div><div style="font-size:11px;color:var(--t2)">애매</div></div>
-        <div style="flex:1;max-width:110px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px"><div style="font-size:22px;font-weight:700;color:var(--bad)">${w}</div><div style="font-size:11px;color:var(--t2)">몰랐음</div></div></div>
+        <div style="flex:1;max-width:110px;background:var(--card);border:1px solid var(--bd);border-radius:var(--rs);padding:12px"><div style="font-size:22px;font-weight:700;color:var(--ok)">${k}</div><div style="font-size:13px;color:var(--t2)">알았음</div></div>
+        <div style="flex:1;max-width:110px;background:var(--card);border:1px solid var(--bd);border-radius:var(--rs);padding:12px"><div style="font-size:22px;font-weight:700;color:var(--warn)">${m}</div><div style="font-size:13px;color:var(--t2)">애매</div></div>
+        <div style="flex:1;max-width:110px;background:var(--card);border:1px solid var(--bd);border-radius:var(--rs);padding:12px"><div style="font-size:22px;font-weight:700;color:var(--bad)">${w}</div><div style="font-size:13px;color:var(--t2)">몰랐음</div></div></div>
       <button id="lim-menu" class="btn bp" style="width:100%;padding:14px">목록으로</button></div>`;
   }
-  const note=S.limSkipNote?(S.limSkipNote=0,'<div style="font-size:12px;color:var(--t2);background:var(--raised);border-radius:10px;padding:8px 12px;margin-bottom:10px">🚫 뺐어요. 메뉴의 "뺀 카드"에서 되살릴 수 있어요.</div>'):'';
+  const note=S.limSkipNote?(S.limSkipNote=0,'<div style="font-size:13px;color:var(--t2);background:var(--raised);border-radius:var(--rs);padding:8px 12px;margin-bottom:10px">뺐어요. 메뉴의 "뺀 카드"에서 되살릴 수 있어요.</div>'):'';
   const sec=c.g?'단원 전체':(LIM_SEC.find(x=>x[0]===c.s)||['',''])[1];
   const prog=Math.round(L.cur/L.deck.length*100);
   return`${limTopHTML(`${L.cur+1} / ${L.deck.length}`)}
     ${note}
     <div style="height:4px;background:var(--raised);border-radius:2px;overflow:hidden;margin:-6px 0 16px"><div style="height:100%;width:${prog}%;background:var(--pri)"></div></div>
-    <div style="background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:22px 20px;min-height:220px;display:flex;flex-direction:column;gap:14px">
-      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11px;font-weight:600">
-        <span style="background:var(--prim);color:var(--pri);padding:2px 8px;border-radius:6px">${sec}</span>
-        ${c.m?'<span style="background:var(--warnm);color:var(--warn);padding:2px 8px;border-radius:6px"># 암기 필수</span>':''}
-        ${c.g?'':'<button id="lim-skip" title="안 나올 것 같은 카드 빼기" style="font-size:11px;font-weight:600;color:var(--t3);border:1px solid var(--bd);border-radius:6px;padding:1px 7px">🚫 빼기</button>'}
+    <div style="background:var(--card);border:1px solid var(--bd);border-radius:var(--rs);padding:22px 20px;min-height:220px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;font-weight:600">
+        <span style="background:var(--prim);color:var(--pri);padding:2px 8px;border-radius:var(--rs)">${sec}</span>
+        ${c.m?'<span style="background:var(--warnm);color:var(--warn);padding:2px 8px;border-radius:var(--rs)"># 암기 필수</span>':''}
+        ${c.g?'':'<button id="lim-skip" title="안 나올 것 같은 카드 빼기" style="font-size:13px;font-weight:600;color:var(--t3);border:1px solid var(--bd);border-radius:var(--rs);padding:1px 7px">빼기</button>'}
         <span style="color:var(--t3);margin-left:auto">POM ${c.p}</span>
-        <button id="lim-say" style="font-size:16px;padding:0 4px" aria-label="질문 읽어주기">🔊</button></div>
+        <button id="lim-say" style="font-size:16px;padding:0 4px" aria-label="질문 읽어주기">${I('vol','ico-s')}</button></div>
       <div style="font-size:19px;font-weight:700;line-height:1.5;white-space:pre-line">${limEsc(c.q)}</div>
       ${L.shown?`<div style="border-top:1px dashed var(--bd);padding-top:14px">
         <div style="font-size:17px;font-weight:600;color:var(--ok);white-space:pre-line;line-height:1.6">${limEsc(c.a)}</div>
-        ${c.o?`<div style="margin-top:12px;font-size:12.5px;color:var(--t2);line-height:1.55"><span style="font-weight:700;color:var(--t3)">POM 원문</span> · ${limEsc(c.o)}</div>`:''}
-        ${c.t?`<div style="margin-top:12px;font-size:13px;color:var(--warn);background:var(--warnm);border-radius:10px;padding:8px 12px">💡 ${limEsc(c.t)}</div>`:''}</div>`
+        ${c.o?`<div style="margin-top:12px;font-size:13px;color:var(--t2);line-height:1.55"><span style="font-weight:700;color:var(--t3)">POM 원문</span> · ${limEsc(c.o)}</div>`:''}
+        ${c.t?`<div style="margin-top:12px;font-size:13px;color:var(--warn);background:var(--warnm);border-radius:var(--rs);padding:8px 12px">${limEsc(c.t)}</div>`:''}</div>`
       :`<div style="flex:1;display:flex;align-items:flex-end;justify-content:center;color:var(--t3);font-size:13px">소리 내어 답해 보고 ↓</div>`}
     </div>
     ${L.shown?`<div style="display:flex;gap:8px;margin-top:14px">
-      <button class="btn" data-g="0" style="flex:1;padding:14px 6px;background:var(--badm);color:var(--bad);border:1.5px solid var(--bad)">몰랐음<span style="font-size:10px;opacity:.7">1</span></button>
-      <button class="btn" data-g="1" style="flex:1;padding:14px 6px;background:var(--warnm);color:var(--warn);border:1.5px solid var(--warn)">애매<span style="font-size:10px;opacity:.7">2</span></button>
-      <button class="btn" data-g="2" style="flex:1;padding:14px 6px;background:var(--okm);color:var(--ok);border:1.5px solid var(--ok)">알았음<span style="font-size:10px;opacity:.7">3</span></button></div>
-      <div style="text-align:center;font-size:11px;color:var(--t3);margin-top:8px">몰랐음 → 이번 연습 끝에 다시 · 애매 → 내일 · 알았음 → 더 길게</div>`
-    :`<button id="lim-show" class="btn bp" style="width:100%;padding:15px;margin-top:14px;font-size:16px">정답 보기 <span style="font-size:11px;opacity:.7">Space</span></button>`}`;
+      <button class="btn" data-g="0" style="flex:1;padding:14px 6px;background:var(--badm);color:var(--bad);border:1.5px solid var(--bad)">몰랐음<span style="font-size:13px;opacity:.7">1</span></button>
+      <button class="btn" data-g="1" style="flex:1;padding:14px 6px;background:var(--warnm);color:var(--warn);border:1.5px solid var(--warn)">애매<span style="font-size:13px;opacity:.7">2</span></button>
+      <button class="btn" data-g="2" style="flex:1;padding:14px 6px;background:var(--okm);color:var(--ok);border:1.5px solid var(--ok)">알았음<span style="font-size:13px;opacity:.7">3</span></button></div>
+      <div style="text-align:center;font-size:13px;color:var(--t3);margin-top:8px">몰랐음 → 이번 연습 끝에 다시 · 애매 → 내일 · 알았음 → 더 길게</div>`
+    :`<button id="lim-show" class="btn bp" style="width:100%;padding:15px;margin-top:14px;font-size:16px">정답 보기 <span style="font-size:13px;opacity:.7">Space</span></button>`}`;
 }
 // ── 듣기 모드 (기기 음성 합성) ──
 function limSpeakText(s){return String(s).replace(/\n/g,'. ').replace(/±/g,'플러스 마이너스 ').replace(/(\d)\s*KIAS/g,'$1 노트').replace(/(\d)\s*kt\b/g,'$1 노트').replace(/\bkt\b/g,'노트').replace(/(\d)\s*ft\b/g,'$1 피트').replace(/(\d)\s*psi/g,'$1 피에스아이').replace(/(\d)\s*kg/g,'$1 킬로그램').replace(/(\d)\s*NM/g,'$1 마일').replace(/(\d)\s*MPH/g,'$1 마일 퍼 아워').replace(/(\d)\s*MHz/g,'$1 메가헤르츠').replace(/M\.(\d)(\d)/g,'마하 점 $1 $2').replace(/℃/g,'도').replace(/°/g,'도 ').replace(/′/g,'분').replace(/→/g,', ').replace(/[①②③④]/g,m=>({'①':'하나, ','②':'둘, ','③':'셋, ','④':'넷, '})[m]).replace(/\//g,', ').replace(/[\[\]#()]/g,' ')}
@@ -1907,23 +1926,23 @@ function limSay(text,done){
 }
 function limListenHTML(){
   const L=S.limL,c=L.deck[L.cur];
-  if(!c)return`${limTopHTML('듣기 모드')}<div style="text-align:center;padding:30px 0"><div style="font-size:48px">🎧</div><div style="font-weight:700;margin:10px 0">${L.deck.length}장 다 들었어요</div><button id="lim-l-again" class="btn bp" style="width:100%;padding:14px">처음부터 다시</button></div>`;
-  return`${limTopHTML('🎧 듣기 모드 · '+(L.cur+1)+' / '+L.deck.length)}
-    <div style="background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:22px 20px;min-height:200px">
-      <div style="font-size:11px;color:var(--t3);margin-bottom:10px">POM ${c.p} ${c.m?'· <span style="color:var(--warn)"># 암기 필수</span>':''}</div>
+  if(!c)return`${limTopHTML('듣기 모드')}<div style="text-align:center;padding:30px 0"><div style="font-weight:700;margin:10px 0">${L.deck.length}장 다 들었어요</div><button id="lim-l-again" class="btn bp" style="width:100%;padding:14px">처음부터 다시</button></div>`;
+  return`${limTopHTML('듣기 모드 · '+(L.cur+1)+' / '+L.deck.length)}
+    <div style="background:var(--card);border:1px solid var(--bd);border-radius:var(--rs);padding:22px 20px;min-height:200px">
+      <div style="font-size:13px;color:var(--t3);margin-bottom:10px">POM ${c.p} ${c.m?'· <span style="color:var(--warn)"># 암기 필수</span>':''}</div>
       <div style="font-size:19px;font-weight:700;line-height:1.5">${limEsc(c.q)}</div>
       <div id="lim-l-ans" style="margin-top:14px;font-size:17px;font-weight:600;color:var(--ok);white-space:pre-line;line-height:1.6;visibility:${L.phase>=2?'visible':'hidden'}">${limEsc(c.a)}</div>
-      <div id="lim-l-st" style="margin-top:14px;font-size:12px;color:var(--warn)">${L.on?(L.phase===1?'답해 보세요…':L.phase===0?'질문 읽는 중':'정답'):'일시정지'}</div>
+      <div id="lim-l-st" style="margin-top:14px;font-size:13px;color:var(--warn)">${L.on?(L.phase===1?'답해 보세요…':L.phase===0?'질문 읽는 중':'정답'):'일시정지'}</div>
     </div>
     <div style="display:flex;gap:8px;margin-top:14px">
-      <button id="lim-l-prev" class="btn bgh" style="flex:1;padding:13px">◀</button>
-      <button id="lim-l-play" class="btn bp" style="flex:2;padding:13px">${L.on?'⏸ 일시정지':'▶ 재생'}</button>
-      <button id="lim-l-next" class="btn bgh" style="flex:1;padding:13px">▶▶</button></div>
-    <div style="display:flex;gap:8px;margin-top:10px;font-size:12px;color:var(--t2);align-items:center;flex-wrap:wrap">
+      <button id="lim-l-prev" class="btn bgh" style="flex:1;padding:13px" aria-label="이전 카드">${I('cl','ico-s')}</button>
+      <button id="lim-l-play" class="btn bp" style="flex:2;padding:13px">${L.on?'일시정지':'재생'}</button>
+      <button id="lim-l-next" class="btn bgh" style="flex:1;padding:13px" aria-label="다음 카드">${I('cr','ico-s')}</button></div>
+    <div style="display:flex;gap:8px;margin-top:10px;font-size:13px;color:var(--t2);align-items:center;flex-wrap:wrap">
       답할 시간 <select id="lim-l-wait" class="inp" style="width:auto;padding:6px 10px;font-size:13px">${[3,5,8,12].map(n=>`<option value="${n}" ${n===(S.limWait||5)?'selected':''}>${n}초</option>`).join('')}</select>
       속도 <select id="lim-l-rate" class="inp" style="width:auto;padding:6px 10px;font-size:13px">${[0.8,1,1.2,1.4].map(n=>`<option value="${n}" ${n===(S.limRate||1)?'selected':''}>${n}배</option>`).join('')}</select>
       <label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="lim-l-shuf" ${L.shuf?'checked':''}> 섞기</label></div>
-    <div style="font-size:11px;color:var(--t3);margin-top:10px;line-height:1.6">화면이 꺼지면 읽기가 멈출 수 있어요. 소리는 휴대폰 무음 모드를 끄고 들으세요.</div>`;
+    <div style="font-size:13px;color:var(--t3);margin-top:10px;line-height:1.6">화면이 꺼지면 읽기가 멈출 수 있어요. 소리는 휴대폰 무음 모드를 끄고 들으세요.</div>`;
 }
 function limListenStep(){
   const L=S.limL;if(!L||!L.on||S.limMode!=='listen')return;
@@ -1938,34 +1957,34 @@ function limListenStop(){const L=S.limL;if(!L)return;L.on=false;L.tok=(L.tok||0)
 // ── 표 ──
 function limTableHTML(){
   const all=!!S.limTblAll;
-  return`${limTopHTML('📋 표로 외우기')}
-    <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><div style="flex:1;font-size:12px;color:var(--t2)">값 칸을 눌러서 확인. 머릿속으로 먼저 채워 보세요.</div>
-    <button id="lim-t-all" class="btn bgh" style="padding:8px 12px;font-size:12px">${all?'다시 가리기':'모두 보기'}</button></div>
-    ${LIM_TBL.map(T=>`<div style="background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px">
-      <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:8px"><b style="font-size:14px">${limEsc(T.t)}</b><span style="font-size:11px;color:var(--t3)">POM ${T.p}</span></div>
+  return`${limTopHTML('표로 외우기')}
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><div style="flex:1;font-size:13px;color:var(--t2)">값 칸을 눌러서 확인. 머릿속으로 먼저 채워 보세요.</div>
+    <button id="lim-t-all" class="btn bgh" style="padding:8px 12px;font-size:13px">${all?'다시 가리기':'모두 보기'}</button></div>
+    ${LIM_TBL.map(T=>`<div style="background:var(--card);border:1px solid var(--bd);border-radius:var(--rs);padding:14px;margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:8px"><b style="font-size:14px">${limEsc(T.t)}</b><span style="font-size:13px;color:var(--t3)">POM ${T.p}</span></div>
       <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr>${T.h.map(h=>`<th style="text-align:left;color:var(--t2);font-weight:600;padding:6px;border-bottom:1px solid var(--bd)">${limEsc(h)}</th>`).join('')}</tr>
-      ${T.r.map(r=>`<tr>${r.map((v,j)=>j===0?`<td style="padding:7px 6px;border-bottom:1px solid var(--bd);font-weight:600">${limEsc(v)}</td>`:`<td style="padding:5px 4px;border-bottom:1px solid var(--bd)"><span class="lim-cell" style="display:inline-block;min-width:54px;padding:3px 8px;border-radius:6px;cursor:pointer;font-weight:600;${all?'color:var(--ok);background:var(--okm)':'color:transparent;background:var(--raised)'}">${limEsc(v)}</span></td>`).join('')}</tr>`).join('')}
+      ${T.r.map(r=>`<tr>${r.map((v,j)=>j===0?`<td style="padding:7px 6px;border-bottom:1px solid var(--bd);font-weight:600">${limEsc(v)}</td>`:`<td style="padding:5px 4px;border-bottom:1px solid var(--bd)"><span class="lim-cell" style="display:inline-block;min-width:54px;padding:3px 8px;border-radius:var(--rs);cursor:pointer;font-weight:600;${all?'color:var(--ok);background:var(--okm)':'color:transparent;background:var(--raised)'}">${limEsc(v)}</span></td>`).join('')}</tr>`).join('')}
       </table></div></div>`).join('')}`;
 }
 function limListHTML(mem){
   if(mem)return limMemListHTML();
   const hide=!!S.limListHide,sk=limSkip(),all=limScopeAll(),skN=all.filter(c=>sk[c._k]).length,list=S.limShowSkip?all:all.filter(c=>!sk[c._k]);
-  let h=`${limTopHTML('📄 전체 보기')}<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap"><div style="flex:1;font-size:12px;color:var(--t2)">${list.length}장${S.limScope&&S.limScope!=='all'?' (선택한 범위)':''}</div>${skN?`<button id="lim-li-sk" class="btn bgh" style="padding:8px 12px;font-size:12px">${S.limShowSkip?'뺀 카드 숨기기':'뺀 카드 '+skN+'장 보기'}</button>`:''}<button id="lim-li-hide" class="btn bgh" style="padding:8px 12px;font-size:12px">${hide?'답 보이기':'답 가리기'}</button></div>
-    <div style="font-size:11.5px;color:var(--t3);margin-bottom:4px">카드마다 🚫 빼기 / ↩ 되살리기를 누를 수 있어요. 뺀 카드는 나에게만 적용돼요.</div>`;
+  let h=`${limTopHTML('전체 보기')}<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap"><div style="flex:1;font-size:13px;color:var(--t2)">${list.length}장${S.limScope&&S.limScope!=='all'?' (선택한 범위)':''}</div>${skN?`<button id="lim-li-sk" class="btn bgh" style="padding:8px 12px;font-size:13px">${S.limShowSkip?'뺀 카드 숨기기':'뺀 카드 '+skN+'장 보기'}</button>`:''}<button id="lim-li-hide" class="btn bgh" style="padding:8px 12px;font-size:13px">${hide?'답 보이기':'답 가리기'}</button></div>
+    <div style="font-size:13px;color:var(--t3);margin-bottom:4px">카드마다 빼기 / 되살리기를 누를 수 있어요. 뺀 카드는 나에게만 적용돼요.</div>`;
   LIM_SEC.forEach(([k,n])=>{const cs=list.filter(c=>c.s===k);if(!cs.length)return;
-    h+=`<div style="font-size:12px;font-weight:700;color:var(--pri);margin:16px 0 6px">${n}</div>`+cs.map(c=>`<div style="background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:11px 14px;margin-bottom:6px;${sk[c._k]?'opacity:.5':''}">
-      <div style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1;font-weight:600;font-size:14px">${sk[c._k]?'<span style="font-size:11px;color:var(--bad)">뺀 카드</span> ':''}${c.m?'<span style="color:var(--warn)">#</span> ':''}${limEsc(c.q)}</div><span style="font-size:10px;color:var(--t3);white-space:nowrap;padding-top:3px">${c.p}</span><button class="lim-li-sk" data-k="${c._k}" style="font-size:11px;color:var(--t2);border:1px solid var(--bd);border-radius:6px;padding:1px 7px;white-space:nowrap">${sk[c._k]?'↩ 되살리기':'🚫 빼기'}</button></div>
-      <div class="lim-li-a" style="margin-top:6px;font-size:13px;white-space:pre-line;font-weight:600;${hide?'color:transparent;background:var(--raised);border-radius:6px;cursor:pointer':'color:var(--ok)'}">${limEsc(c.a)}</div></div>`).join('')});
+    h+=`<div style="font-size:13px;font-weight:700;color:var(--pri);margin:16px 0 6px">${n}</div>`+cs.map(c=>`<div style="background:var(--card);border:1px solid var(--bd);border-radius:var(--rs);padding:11px 14px;margin-bottom:6px;${sk[c._k]?'opacity:.5':''}">
+      <div style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1;font-weight:600;font-size:14px">${sk[c._k]?'<span style="font-size:13px;color:var(--bad)">뺀 카드</span> ':''}${c.m?'<span style="color:var(--warn)">#</span> ':''}${limEsc(c.q)}</div><span style="font-size:13px;color:var(--t3);white-space:nowrap;padding-top:3px">${c.p}</span><button class="lim-li-sk" data-k="${c._k}" style="font-size:13px;color:var(--t2);border:1px solid var(--bd);border-radius:var(--rs);padding:1px 7px;white-space:nowrap">${sk[c._k]?'되살리기':'빼기'}</button></div>
+      <div class="lim-li-a" style="margin-top:6px;font-size:13px;white-space:pre-line;font-weight:600;${hide?'color:transparent;background:var(--raised);border-radius:var(--rs);cursor:pointer':'color:var(--ok)'}">${limEsc(c.a)}</div></div>`).join('')});
   return h;
 }
 function limMemListHTML(){
   const hide=!!S.limListHide,gs=limMemGroups();
-  let h=`${limTopHTML('# 한 장 정리')}<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><div style="flex:1;font-size:12px;color:var(--t2)">POM 4장 # 19항목 · 카드 ${limMemCards().length}장</div><button id="lim-li-hide" class="btn bgh" style="padding:8px 12px;font-size:12px">${hide?'답 보이기':'답 가리기'}</button></div>
-    <div style="font-size:11.5px;color:var(--t3);margin-bottom:4px">답을 가리면 칸을 눌러 하나씩 확인할 수 있어요.</div>`;
+  let h=`${limTopHTML('# 한 장 정리')}<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><div style="flex:1;font-size:13px;color:var(--t2)">POM 4장 # 19항목 · 카드 ${limMemCards().length}장</div><button id="lim-li-hide" class="btn bgh" style="padding:8px 12px;font-size:13px">${hide?'답 보이기':'답 가리기'}</button></div>
+    <div style="font-size:13px;color:var(--t3);margin-bottom:4px">답을 가리면 칸을 눌러 하나씩 확인할 수 있어요.</div>`;
   gs.forEach(g=>{
-    h+=`<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--pri);margin:18px 2px 6px"><span>${limEsc(g.q.split('\n')[0])}</span><span style="color:var(--t3);font-weight:500">${g.n}개 · POM ${g.p}</span></div>`+g.items.map(c=>`<div style="background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:11px 14px;margin-bottom:6px">
+    h+=`<div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:var(--pri);margin:18px 2px 6px"><span>${limEsc(g.q.split('\n')[0])}</span><span style="color:var(--t3);font-weight:500">${g.n}개 · POM ${g.p}</span></div>`+g.items.map(c=>`<div style="background:var(--card);border:1px solid var(--bd);border-radius:var(--rs);padding:11px 14px;margin-bottom:6px">
       <div style="font-weight:600;font-size:14px"><span style="color:var(--warn)">#</span> ${limEsc(c.q)}</div>
-      <div class="lim-li-a" style="margin-top:6px;font-size:13.5px;font-weight:700;${hide?'color:transparent;background:var(--raised);border-radius:6px;cursor:pointer':'color:var(--ok)'}">${limEsc(c.k)}<div style="font-size:12px;font-weight:500;opacity:.8;margin-top:4px;line-height:1.5">POM · ${limEsc(c.o)}</div></div></div>`).join('')});
+      <div class="lim-li-a" style="margin-top:6px;font-size:13.5px;font-weight:700;${hide?'color:transparent;background:var(--raised);border-radius:var(--rs);cursor:pointer':'color:var(--ok)'}">${limEsc(c.k)}<div style="font-size:13px;font-weight:500;opacity:.8;margin-top:4px;line-height:1.5">POM · ${limEsc(c.o)}</div></div></div>`).join('')});
   return h;
 }
 function bindLim(){

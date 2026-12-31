@@ -81,20 +81,21 @@
   addEventListener("online", flush);
 
   // ---- 화면
-  var CSS = "body::after{content:\"\";display:block;height:calc(64px + env(safe-area-inset-bottom))}html[data-rpt-nofab] body::after{display:none}@media print{body::after{display:none}}.bmbr-fab{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom) + var(--bmbr-lift,0px));z-index:9000;width:40px;height:40px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--card,#fff);color:var(--t2,#5A5E76);box-shadow:0 1px 3px rgba(10,12,40,.18),0 6px 18px rgba(10,12,40,.12);opacity:.88;-webkit-tap-highlight-color:transparent}" +
-    ".bmbr-fab:hover{opacity:1}.bmbr-fab svg{width:20px;height:20px}" +
+  // 버튼은 화면 맨 아래 제자리에 둔다 (떠 있으면 숫자를 가리고, 빈 띠가 홈 화면 위쪽 버튼을 덮었음)
+  var CSS = ".bmbr-fab{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;margin:28px auto calc(20px + env(safe-area-inset-bottom));padding:0 14px;border:0;background:none;color:var(--t2,#50504C);font:500 14.5px/1.2 var(--fn,sans-serif);text-decoration:underline;text-decoration-color:var(--bd2,#C9C9C2);text-underline-offset:4px;cursor:pointer;-webkit-tap-highlight-color:transparent}" +
+    ".bmbr-fab:hover{color:var(--t,#111)}.bmbr-fab svg{width:18px;height:18px}" +
     ".bmbr-ov{position:fixed;inset:0;z-index:9001;background:rgba(10,12,24,.42);display:flex;align-items:flex-end;justify-content:center;padding:12px}" +
     "@media (min-width:600px){.bmbr-ov{align-items:center}}" +
-    ".bmbr-card{width:100%;max-width:440px;max-height:calc(100dvh - 24px);overflow:auto;background:var(--card,#fff);color:var(--t,#11131F);border-radius:22px;padding:20px 18px calc(16px + env(safe-area-inset-bottom));font-family:inherit;box-shadow:0 20px 60px rgba(0,0,0,.25)}" +
+    ".bmbr-card{width:100%;max-width:440px;max-height:calc(100dvh - 24px);overflow:auto;background:var(--card,#fff);color:var(--t,#11131F);border-radius:4px;padding:20px 18px calc(16px + env(safe-area-inset-bottom));font-family:inherit;box-shadow:0 20px 60px rgba(0,0,0,.25)}" +
     ".bmbr-card h3{margin:0 0 4px;font-size:20px;font-weight:800;letter-spacing:-.02em}.bmbr-card p{margin:0 0 14px;font-size:14px;color:var(--t2,#5A5E76);line-height:1.5}" +
     ".bmbr-lb{display:block;font-size:13px;font-weight:700;color:var(--t2,#5A5E76);margin:14px 0 6px}" +
-    ".bmbr-chips{display:flex;flex-wrap:wrap;gap:6px}.bmbr-chip{font:inherit;font-size:14.5px;font-weight:600;border:0;border-radius:999px;padding:9px 13px;background:var(--raised,rgba(17,19,34,.06));color:var(--t,#11131F);cursor:pointer}" +
-    ".bmbr-chip[aria-pressed=true]{background:var(--sp,#33415E);color:#fff}" +
-    ".bmbr-card textarea,.bmbr-card input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:var(--t,#11131F);background:var(--raised,rgba(17,19,34,.05));border:0;border-radius:12px;padding:11px 12px;outline:none}" +
-    ".bmbr-card textarea{min-height:96px;resize:vertical}.bmbr-card textarea:focus,.bmbr-card input[type=text]:focus{box-shadow:0 0 0 2px var(--sp,#33415E)}" +
+    ".bmbr-chips{display:flex;flex-wrap:wrap;gap:6px}.bmbr-chip{font:inherit;font-size:14.5px;font-weight:600;border:0;border-radius:3px;padding:9px 13px;background:var(--raised,rgba(17,19,34,.06));color:var(--t,#11131F);cursor:pointer}" +
+    ".bmbr-chip[aria-pressed=true]{background:var(--spf,#111);color:var(--on,#fff)}" +
+    ".bmbr-card textarea,.bmbr-card input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:var(--t,#11131F);background:var(--raised,rgba(17,19,34,.05));border:0;border-radius:3px;padding:11px 12px;outline:none}" +
+    ".bmbr-card textarea{min-height:96px;resize:vertical}.bmbr-card textarea:focus,.bmbr-card input[type=text]:focus{box-shadow:0 0 0 2px var(--t,#111)}" +
     ".bmbr-ck{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--t2,#5A5E76);margin-top:12px;line-height:1.45}.bmbr-ck input{margin-top:2px}" +
-    ".bmbr-row{display:flex;gap:8px;margin-top:16px}.bmbr-btn{flex:1;text-align:center;font:inherit;font-size:16px;font-weight:700;border:0;border-radius:14px;padding:13px;cursor:pointer;background:var(--raised,rgba(17,19,34,.06));color:var(--t,#11131F)}" +
-    ".bmbr-btn.pri{background:var(--sp,#33415E);color:#fff}.bmbr-btn:disabled{opacity:.45}" +
+    ".bmbr-row{display:flex;gap:8px;margin-top:16px}.bmbr-btn{flex:1;text-align:center;font:inherit;font-size:16px;font-weight:700;border:0;border-radius:3px;padding:13px;cursor:pointer;background:var(--raised,rgba(17,19,34,.06));color:var(--t,#11131F)}" +
+    ".bmbr-btn.pri{background:var(--spf,#111);color:var(--on,#fff)}.bmbr-btn:disabled{opacity:.45}" +
     ".bmbr-msg{margin-top:10px;font-size:14px;font-weight:600;min-height:1.2em}" +
     "@media print{.bmbr-fab,.bmbr-ov{display:none!important}}";
   var SYM = ["화면이 이상하게 보여요", "버튼 · 링크가 안 돼요", "느리거나 멈춰요", "내용이 틀렸어요", "저장 · 기록이 안 돼요", "로그인 · 동기화 문제", "오프라인에서 안 열려요", "기타"];
@@ -145,37 +146,13 @@
     setTimeout(function () { (card.querySelector(".bmbr-chip") || ta).focus(); }, 30);
   }
 
-  // 화면 아래에 붙은 막대(퀴즈 하단 버튼, 연습 단계 막대 등)가 있으면 그 위로 버튼을 올린다
-  function lift() {
-    if (!fab) return;
-    var h = 0, x = innerWidth - 34, y = innerHeight - 34;
-    var seen = [];
-    var check = function (e) {
-      for (; e && e !== document.body && e !== document.documentElement; e = e.parentElement) {
-        if (e === fab || seen.indexOf(e) >= 0) return;
-        seen.push(e);
-        var cs = getComputedStyle(e);
-        if (cs.position === "fixed" || cs.position === "sticky") {
-          var r = e.getBoundingClientRect();
-          if (cs.visibility !== "hidden" && cs.display !== "none" && r.height > 0 && r.bottom >= innerHeight - 4 && r.height < innerHeight * 0.5) h = Math.max(h, innerHeight - r.top);
-          return;
-        }
-      }
-    };
-    var cur = fab.style.pointerEvents; fab.style.pointerEvents = "none";
-    (document.elementsFromPoint ? document.elementsFromPoint(x, y) : []).forEach(check);
-    fab.style.pointerEvents = cur;
-    document.querySelectorAll(".stepbar, [data-rpt-avoid]").forEach(check);
-    fab.style.setProperty("--bmbr-lift", h ? Math.round(h) + "px" : "0px");
-  }
   function mount() {
     var st = el("style"); st.textContent = CSS; document.head.appendChild(st);
     if (!document.documentElement.hasAttribute("data-rpt-nofab")) {
-      fab = el("button", "bmbr-fab", ICON);
+      fab = el("button", "bmbr-fab", ICON + "<span>문제 신고</span>");
       fab.type = "button"; fab.title = "문제 신고"; fab.setAttribute("aria-label", "문제 신고");
       fab.onclick = function () { open(); };
       document.body.appendChild(fab);
-      lift(); setInterval(lift, 800); addEventListener("resize", lift); addEventListener("scroll", lift, { passive: true });
     }
     flush();
   }
