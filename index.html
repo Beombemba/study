@@ -301,12 +301,12 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-
  ║  stars:  {quizId_qIdx: true} → 토글               ║
  ╚═══════════════════════════════════════════════════╝
 */
+if(!window.firebase){document.getElementById('app').innerHTML='<div style="min-height:100dvh;display:grid;place-items:center;padding:24px;text-align:center;font:15px/1.7 system-ui;color:#555">인터넷에 연결되어 있지 않아요.<br>인터넷이 될 때 한 번 열어 두면, 그다음부터는 인터넷 없이도 열려요.</div>';throw new Error('firebase not loaded')}
 firebase.initializeApp({
   apiKey:"AIzaSyARciB7XP6ubjHdQkwBEKXI0-wsvbUeY-s",authDomain:"study-11efd.firebaseapp.com",
   projectId:"study-11efd",storageBucket:"study-11efd.firebasestorage.app",
   messagingSenderId:"967371236328",appId:"1:967371236328:web:d8ea1c12335b35928bfa5d"
 });
-if(!window.firebase){document.getElementById('app').innerHTML='<div style="min-height:100dvh;display:grid;place-items:center;padding:24px;text-align:center;font:15px/1.7 system-ui;color:#555">인터넷에 연결되어 있지 않아요.<br>인터넷이 될 때 한 번 열어 두면, 그다음부터는 인터넷 없이도 열려요.</div>';throw new Error('firebase not loaded')}
 const db=firebase.firestore(), CHUNK=200;
 // 관리자 비밀번호는 원문 대신 SHA-256 값만 둔다 (페이지 소스에 비밀번호가 그대로 보이지 않게)
 const ADMIN_HASH="617a314afb1a73b19f97efa354983020030c7b59b461a20be8f8a3c4af4d5524";
@@ -320,6 +320,8 @@ const LC={
   set(k,v){try{localStorage.setItem('v4_'+k,JSON.stringify(v))}catch{}},
   del(k){try{localStorage.removeItem('v4_'+k)}catch{}}
 };
+// 예전에 복사해 둔 내장 문제를 지워 풀이 기록이 들어갈 자리를 비운다
+try{Object.keys(localStorage).filter(k=>k.startsWith('v4_qz___')).forEach(k=>localStorage.removeItem(k))}catch(e){}
 let currentUser=LC.get('currentUser')||null;
 
 // ═══ DATA LAYER ═══
@@ -398,14 +400,7 @@ function quizListLocal(){return quizListWithBuiltin()}
 async function loadQuizQ(qid){
   if(qid==='__toeic'||qid==='__toeic_star')return [];
   if(is737Sub(qid))return sub737Q(qid);
-  if(qid==='__737'){const c=LC.get('qz___737');if(!c||c.length!==QD_737.length)LC.set('qz___737',QD_737);return QD_737;}
-   if(qid==='__gj'){if(!LC.get('qz___gj'))LC.set('qz___gj',QD_GJ);return QD_GJ;}
-  if(qid==='__bt'){if(!LC.get('qz___bt'))LC.set('qz___bt',QD_BT);return QD_BT;}
-  if(qid==='__at'){if(!LC.get('qz___at'))LC.set('qz___at',QD_AT);return QD_AT;}
-  if(qid==='__am'){if(!LC.get('qz___am'))LC.set('qz___am',QD_AM);return QD_AM;}
-  if(qid==='__al'){if(!LC.get('qz___al'))LC.set('qz___al',QD_AL);return QD_AL;}
-  if(qid==='__tw'){const c=LC.get('qz___tw');if(!c||c.length!==QD_TW.length)LC.set('qz___tw',QD_TW);return QD_TW;}
-  if(qid==='__kj'){const c=LC.get('qz___kj');if(!c||c.length!==QD_KJ.length)LC.set('qz___kj',QD_KJ);return QD_KJ;}
+  const own={__737:QD_737,__gj:QD_GJ,__bt:QD_BT,__at:QD_AT,__am:QD_AM,__al:QD_AL,__tw:QD_TW,__kj:QD_KJ}[qid];if(own)return own;
   const c=LC.get('qz_'+qid);if(c)return c;
   try{const s=await db.collection('quizzes').doc(qid).collection('chunks').orderBy(firebase.firestore.FieldPath.documentId()).get();let qs=[];s.docs.forEach(d=>{if(d.data().questions)qs=qs.concat(d.data().questions)});LC.set('qz_'+qid,qs);return qs}catch(e){console.warn(e)}
   return[];
@@ -438,7 +433,9 @@ async function loadUserData(){
   if(!currentUser)return;
   try{const s=await db.collection('users').doc(currentUser).get();if(s.exists){const d=s.data();
   // 아직 서버로 안 보낸 내 기록(4초 묶음 대기 중)은 서버 값으로 덮어쓰지 않는다
-  const pend=PEND.uid===currentUser?PEND.data:{};
+  const pend=PEND.uid===currentUser?{...PEND.data}:{};
+  // 지난번에 올리지 못하고 닫힌 기록: 서버 값과 합쳐서 다시 올린다
+  for(const k of Object.keys(LC.get('dirty_'+currentUser)||{})){if(k in pend)continue;const mine=LC.get('u_'+currentUser+'_'+(UKEY[k]||k));if(mine==null&&k!=='toeicCardSess')continue;pend[k]=mergeU(k,mine,d[k]);saveU(UKEY[k]||k,pend[k])}
   if(d.history&&!('history' in pend))LC.set('u_'+currentUser+'_hist',d.history);
   if(d.sessions&&!('sessions' in pend))LC.set('u_'+currentUser+'_sess',d.sessions);
   if(d.wrongs&&!('wrongs' in pend))LC.set('u_'+currentUser+'_wrongs',d.wrongs);
@@ -481,23 +478,35 @@ async function migrateToeicStars(){
 // 화면은 서버 응답을 기다리지 않는다. 바뀐 필드를 모아 4초에 한 번 문서 1회 쓰기로 보낸다
 // (문제 하나 풀 때마다 3~4번 쓰던 것을 줄여 무료 사용량 초과를 막는다).
 const PEND={uid:null,data:{},timer:null,busy:false};
+const UKEY={history:'hist',sessions:'sess'}; // 서버 이름 → 기기 이름이 다른 것
+// dirty_아이디: 서버가 받았다고 답하기 전까지 남겨 두는 표시 {필드:바꾼 시각}
+function dirtyU(uid,fn){const d=LC.get('dirty_'+uid)||{};fn(d);if(Object.keys(d).length)LC.set('dirty_'+uid,d);else LC.del('dirty_'+uid)}
+function mergeU(k,mine,srv){
+  if(!mine||!srv)return mine;
+  const newer=f=>{const o={...srv};for(const i in mine)if(!o[i]||f(mine[i])>=f(o[i]))o[i]=mine[i];return o};
+  if(k==='history'){const m=new Map();[...srv,...mine].forEach(h=>m.set(h.date+'|'+h.quizId,h));return [...m.values()].sort((a,b)=>b.date-a.date).slice(0,100)}
+  if(k==='sessions')return newer(v=>v.date||0);
+  if(k==='qstat'||k==='limSRS')return newer(v=>v[2]||0);
+  return mine;
+}
 async function saveU(field,val){
   LC.set('u_'+currentUser+'_'+field,val);
   const key={hist:'history',sess:'sessions',wrongs:'wrongs',stars:'stars'}[field]||field;
-  if(PEND.uid&&PEND.uid!==currentUser)flushU();
-  PEND.uid=currentUser;PEND.data[key]=val;
+  if(PEND.uid&&PEND.uid!==currentUser)flushU(true);
+  PEND.uid=currentUser;PEND.data[key]=val;dirtyU(currentUser,d=>{d[key]=Date.now()});
   if(!PEND.timer)PEND.timer=setTimeout(flushU,4000);
 }
-function flushU(){
+// now=true: 화면을 닫거나 사람이 바뀔 때. 앞서 보낸 것의 답을 기다리지 않는다(인터넷이 없으면 답이 오지 않는다)
+function flushU(now){
   clearTimeout(PEND.timer);PEND.timer=null;
-  if(PEND.busy||!PEND.uid||!Object.keys(PEND.data).length)return;
-  const uid=PEND.uid,data=PEND.data;PEND.data={};PEND.busy=true;
+  if((PEND.busy&&now!==true)||!PEND.uid||!Object.keys(PEND.data).length)return;
+  const uid=PEND.uid,data=PEND.data,at={...(LC.get('dirty_'+uid)||{})};PEND.data={};PEND.busy=true;
   const ref=db.collection('users').doc(uid);
-  ref.update(data).catch(()=>ref.set(data,{merge:true})).catch(e=>console.warn('save failed',e&&e.code))
+  ref.update(data).catch(()=>ref.set(data,{merge:true})).then(()=>dirtyU(uid,d=>{for(const k in data)if(d[k]===at[k])delete d[k]})).catch(e=>console.warn('save failed',e&&e.code))
     .finally(()=>{PEND.busy=false;if(Object.keys(PEND.data).length&&!PEND.timer)PEND.timer=setTimeout(flushU,4000)});
 }
-addEventListener('pagehide',()=>flushU());
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushU()});
+addEventListener('pagehide',()=>flushU(true));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushU(true)});
 // 필드 전체를 교체한다. set(merge)는 map 안의 키를 합치기만 해서, 별표 해제·오답 삭제가 서버에 반영되지 않았다.
 async function saveUserField(uid,key,val){
   const ref=db.collection('users').doc(uid);
@@ -514,15 +523,18 @@ function stopTimer(){S.timerOn=false;clearInterval(S.timerRef)}
 function fmt(s){return`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
 function shuffle(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
 
-async function saveSess(){
-  if(!S.quiz||S.mode==='examReview')return;const ss=uSess();
+async function saveSess(here){
+  if(!S.quiz||['examReview','wrongs','stars','weak'].includes(S.mode))return;const ss=uSess();
   ss[S.quizId]={cur:S.cur,answers:{...S.answers},marks:[...S.marks],checked:[...S.checked],timer:S.timer,shuffleOrder:S.shuffleOrder,date:Date.now()};
-  await saveU('sess',ss);
+  if(here===true)LC.set('u_'+currentUser+'_sess',ss);else await saveU('sess',ss);
 }
-function loadSess(qid){return uSess()[qid]||null}
+function fullSess(ss){const n=ss&&ss.shuffleOrder?ss.shuffleOrder.length:0;return n>0&&(ss.checked||[]).length>=n}
+function openSess(){const ss=uSess();for(const k in ss)if(fullSess(ss[k]))delete ss[k];return ss}
+function loadSess(qid){return openSess()[qid]||null}
 async function clearSess(qid){const ss=uSess();delete ss[qid];await saveU('sess',ss)}
 
-setInterval(()=>{if(S.screen==='quiz')saveSess();if(S.screen==='cards')saveToeicCardSess()},15000);
+let cardAt=-1;
+setInterval(()=>{if(S.screen==='quiz')saveSess(true);if(S.screen==='cards'&&S.cardsCur!==cardAt){cardAt=S.cardsCur;saveToeicCardSess()}},15000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.screen==='quiz')saveSess();if(document.hidden&&S.screen==='cards')saveToeicCardSess()});
 
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
@@ -597,7 +609,7 @@ function R(){
       case'auth':a.innerHTML=authHTML();bindAuth();break;
       case'admin':a.innerHTML=adminHTML();bindAdmin();break;
       case'home':a.innerHTML=homeHTML();bindHome();break;
-      case'weak':weakHTML().then(h=>{a.innerHTML=h;bindWeak()});break;
+      case'weak':weakHTML().then(h=>{if(S.screen!=='weak')return;a.innerHTML=h;bindWeak()});break;
       case'search':a.innerHTML=searchHTML();bindSearch();break;
       case'quiz':if(S.mode==='exam'){a.innerHTML=examHTML();bindExam()}else{a.innerHTML=quizHTML();bindQuiz()}break;
       case'mockres':a.innerHTML=mockResHTML();bindMockRes();break;
@@ -606,7 +618,7 @@ function R(){
     }
   }catch(e){
     console.error('Render error:',e);
-    a.innerHTML='<div style="padding:40px;text-align:center;color:var(--bad)"><h2>렌더링 오류</h2><p style="margin:10px 0;color:var(--t2);font-size:13px">'+e.message+'</p><button onclick="localStorage.clear();location.reload()" class="btn bgh" style="margin-top:16px">초기화 후 새로고침</button></div>';
+    a.innerHTML='<div style="padding:40px;text-align:center;color:var(--bad)"><h2>렌더링 오류</h2><p style="margin:10px 0;color:var(--t2);font-size:13px">'+e.message+'</p><button onclick="resetS();S.screen=\'home\';R()" class="btn bp" style="margin:16px 4px 0">홈으로</button><button onclick="location.reload()" class="btn bgh" style="margin:16px 4px 0">새로고침</button></div>';
   }
 }
 
@@ -938,6 +950,7 @@ function ch737HTML(sessions,history,cs){
         <span class="cn">${lead}</span>
         <span class="cm"><span class="cnm">${name}</span><span class="meta num">${n}문제${x&&x.wr?` · 틀린 ${x.wr}`:''}${ss?` · <span class="pri-t">이어서 ${prog}%</span>`:''}</span></span>
         ${scoreHTML(p,'내 정답률')}</button>
+      ${ss?`<button class="ib ib-q" data-start="${id}" title="처음부터" aria-label="${name} 처음부터">${I('redo','ico-s')}</button>`:''}
       <button class="ib ib-q" data-cards="${id}" title="카드로 보기" aria-label="${name} 카드로 보기">${I('cards','ico-s')}</button></div>`};
   const ord=C737.map((c,k)=>{const x=cs[c[0]],p=x?pctOf(x.c,x.w):null;return{c,k,p:p==null?101:p}});
   if(chSort()==='weak')ord.sort((a,b)=>a.p-b.p||a.k-b.k);
@@ -999,7 +1012,7 @@ function examHTML(){
       <button id="ex-submit" class="btn bg" style="padding:9px 14px;font-size:13px">제출</button></div>
       <div class="bar-prog"><i style="width:${done/total*100}%"></i></div></div>
     <div id="ex-ov" class="ovl" style="display:none"><div class="ovl-in" onclick="event.stopPropagation()">
-      <div style="font-weight:700;margin-bottom:10px">문제 목록 <span class="meta">· 파란색 = 답 고른 문제</span></div>
+      <div style="font-weight:700;margin-bottom:10px">문제 목록 <span class="meta">· 칠해진 번호 = 답 고른 문제</span></div>
       <div class="qgrid">${nav}</div></div></div>
     <div class="qwrap" style="flex:1;width:100%"><main>
       <div class="qhd"><div><div class="qno num">${S.cur+1}<small>/ ${total}</small></div><span class="qch">시험 모드 · 제출 전까지 정답이 안 보여요</span></div>
@@ -1015,8 +1028,8 @@ function examHTML(){
       <button id="ex-sk" class="btn bgh" aria-label="다음 문제" ${isLast?'disabled':''}>${I('cr')}</button></div></div></div>`;
 }
 function bindExam(){
-  $$('.eo').forEach(b=>{b.onclick=()=>{S.answers[S.cur]=+b.dataset.i;saveSess();
-    if(S.cur<S.quiz.questions.length-1){setTimeout(()=>{S.cur++;R()},180);R()}else R()}});
+  $$('.eo').forEach(b=>{b.onclick=()=>{const at=S.cur,qz=S.quiz;S.answers[at]=+b.dataset.i;saveSess();R();
+    if(at<qz.questions.length-1)setTimeout(()=>{if(S.quiz===qz&&S.cur===at&&S.screen==='quiz'){S.cur++;R()}},180)}});
   const go=d=>{S.cur=Math.min(S.quiz.questions.length-1,Math.max(0,S.cur+d));R()};
   $('#ex-pv').onclick=()=>go(-1);$('#ex-sk').onclick=()=>go(1);const nx=$('#ex-nx');if(nx)nx.onclick=()=>go(1);
   $('#ex-submit').onclick=submitMock;const s2=$('#ex-submit2');if(s2)s2.onclick=submitMock;
@@ -1113,7 +1126,7 @@ function bindWeak(){
   $$('.wk-i').forEach(b=>{b.onclick=()=>startWeak(L,+b.dataset.i)});
 }
 function homeHTML(){
-  const quizzes=userQuizList(),history=uHist(),sessions=uSess(),wrongs=uWrongs(),stars=uStars();
+  const quizzes=userQuizList(),history=uHist(),sessions=openSess(),wrongs=uWrongs(),stars=uStars();
   const wrongCount=Object.keys(wrongs).length,starCount=Object.keys(stars).length,weakCount=weakKeys(null).length;
   const vocabQuizzes=quizzes.filter(q=>q.id==='__toeic'),avaQuizzes=quizzes.filter(q=>q.id!=='__toeic');
   const has737=avaQuizzes.some(q=>q.id==='__737'),cs=has737?chStats():null;
@@ -1196,7 +1209,7 @@ function bindHome(){
   $$('[data-space-go]').forEach(b=>{b.onclick=()=>{if(b.dataset.spaceGo!==curSpace())setSpace(b.dataset.spaceGo)}});
   $$('[data-cs]').forEach(b=>{b.onclick=()=>{LC.set('chSort',b.dataset.cs);R()}});
   $$('[data-ht]').forEach(t=>{t.onclick=()=>{S.homeTab=t.dataset.ht;R()}});
-  $('#logout').onclick=()=>{flushU();currentUser=null;LC.del('currentUser');resetS();S.screen='auth';R()};
+  $('#logout').onclick=()=>{flushU(true);currentUser=null;LC.del('currentUser');resetS();S.screen='auth';R()};
   $('#btn-chpw').onclick=()=>{$('#pw-change').style.display='block';$('#pw-cur').value='';$('#pw-new').value='';$('#pw-confirm').value='';$('#pw-err').style.display='none'};
   $('#pw-cancel').onclick=()=>{$('#pw-change').style.display='none'};
   $('#pw-save').onclick=async()=>{
@@ -1464,7 +1477,7 @@ function bindQuiz(){
     const h=uHist();
     h.unshift({quizId:S.quizId,quizTitle:S.quiz.title,correct,total:qs.length,time:S.timer,date:Date.now(),mode:S.mode});
     if(h.length>100)h.length=100;
-    await saveU('hist',h);if(S.quizId.startsWith('__')){}else{await clearSess(S.quizId)}
+    await saveU('hist',h);if(S.checked.size>=qs.length||!S.quizId.startsWith('__'))await clearSess(S.quizId);
     resetS();S.screen='home';R();
   };
   // Star toggle
@@ -1477,7 +1490,7 @@ function bindQuiz(){
   const nav=$('#nov');$('#bnav').onclick=()=>{nav.style.display=nav.style.display==='none'?'block':'none'};nav.onclick=()=>{nav.style.display='none'};
   $$('.nq').forEach(b=>{b.onclick=e=>{e.stopPropagation();S.cur=+b.dataset.g;nav.style.display='none';R()}});
   $('#bpause').onclick=()=>{if(S.mode==='examReview'){resetS();S.screen='home';R();return}if(confirm('일시정지?')){saveSess();stopTimer();resetS();S.screen='home';R()}};
-  let tx=null;document.ontouchstart=e=>{tx=e.touches[0].clientX};document.ontouchend=e=>{if(tx===null)return;if(S.screen!=='quiz'||!S.quiz){tx=null;return}const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60){if(d<0&&S.cur<S.quiz.questions.length-1){S.cur++;R()}else if(d>0&&S.cur>0){S.cur--;R()}}tx=null};
+  let tx=null,ty=0;document.ontouchstart=e=>{tx=e.touches.length>1||e.target.closest('table,.qgrid,.ovl')?null:e.touches[0].clientX;ty=e.touches[0].clientY};document.ontouchend=e=>{if(tx===null)return;if(S.screen!=='quiz'||!S.quiz){tx=null;return}const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60&&Math.abs(d)>2*Math.abs(e.changedTouches[0].clientY-ty)){if(d<0&&S.cur<S.quiz.questions.length-1){S.cur++;R()}else if(d>0&&S.cur>0){S.cur--;R()}}tx=null};
 }
 
 // ═══ CARDS MODE ═══
@@ -1650,20 +1663,17 @@ function bindCards(){
   if(homeBtn)homeBtn.onclick=()=>{S.screen='home';R()};
 
   // 스와이프 지원
-  let tx=null;
-  document.ontouchstart=e=>{tx=e.touches[0].clientX};
+  let tx=null,ty=0;
+  document.ontouchstart=e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY};
   document.ontouchend=e=>{
     if(tx===null)return;
     const d=e.changedTouches[0].clientX-tx;
-    if(Math.abs(d)>70&&S.cardsFlipped){
+    if(Math.abs(d)>70&&Math.abs(d)>2*Math.abs(e.changedTouches[0].clientY-ty)&&S.cardsFlipped){
       if(d<0){// 왼쪽 = 몰라
         const dk=document.getElementById('c-dontknow');if(dk)dk.click();
       }else{// 오른쪽 = 알아
         const kn=document.getElementById('c-know');if(kn)kn.click();
       }
-    }else if(Math.abs(d)<10&&!S.cardsFlipped){
-      // 짧은 탭 = 뒤집기
-      const scene=document.getElementById('card-scene');if(scene)scene.click();
     }
     tx=null;
   };
