@@ -1,6 +1,5 @@
-밥플러스 ERROR URLError(TimeoutError('timed out'))
-밥플러스: 이전 데이터 유지
-naver 200 len=408832
+kakao 200 items=5
+naver 200 len=408829
 naver typenames {"Panorama": 1, "PlaceDetailBase": 1, "PlaceMenuItem": 1, "PlaceMenuCategory": 2, "FsasReview": 3, "VisitorReviewStatsResult": 1, "SubwayStationInfo": 1, "InnerRoute": 8, "BusStation": 6, "RestaurantSeatItems": 1, "InformationFacilities": 6, "PlaceDetailTopPhotoItem": 10, "PhotoViewerItemAuthor": 5, "Query": 1, "Feed": 1}
 naver rootq feeds({"blogCategoryNo":"","blogId":"","blogOffset":0,"businessId":"2004631119","feedOffset":0,"type":"all"})
 naver feed Feed:2004631119_23596120 {"title": "12월 31일 목요일 메뉴입니다🍱", "createdString": "20261231", "isPinned": true, "relativeCreated": "1일 전", "period": null}
